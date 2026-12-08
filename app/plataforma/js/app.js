@@ -1,0 +1,2002 @@
+// FlipKin · o app. Guarda o estado, desenha a tela da aba atual e trata os cliques (data-acao) e campos (data-campo).
+import * as D from './dados.js?v=a566e3f';
+import * as T from './telas.js?v=a566e3f';
+import { carregarTextos, catalogoAtual, t, linguaAtual, num } from './textos.js?v=a566e3f';
+import { cartuchosLiberados } from './recursos.mjs?v=a566e3f';
+import { apelidoValido } from './apelido.mjs?v=a566e3f';
+import { codigoDeFalha, lugarDoErro, marcar as marcarPonto } from './falha_codigo.mjs?v=a566e3f';
+import { abrirCaixa } from './caixa.mjs?v=a566e3f';
+import { inserir, lerDom, htmlDoCampo, paraMd, marcar, noNaPosicao, MARCAS, TETO_NOTA } from './editor.mjs?v=a566e3f';
+import { nivelDoVolume, alturas } from './ondas.mjs?v=a566e3f';
+import { alturaCoberta, rolagemParaVer } from './rolagem.mjs?v=a566e3f';
+import * as RR from './roteiro_rascunho.mjs?v=a566e3f';
+import { $, esc, abrirFolha, fecharFolha, aviso, avisoComAcao, dica, tirarDica, som, definirSons } from './ui.js?v=a566e3f';
+import { iniciarConsole, mostrarConsole, esconderConsole, tirarPilhas, alinharConsole, sincronizarCartucho, trocarCartucho, quadro, LARGURA } from './console.js?v=a566e3f';
+import { ESPECIES } from '../../pets/especies.mjs?v=a566e3f';
+import { cartucho, rotulo } from '../../cartucho/rotulo.mjs?v=a566e3f';
+import { iniciarTutorial, jaViu } from './tutorial.js?v=a566e3f';
+import * as Estojo from './estojo.js?v=a566e3f';
+import * as C from './conta.js?v=a566e3f';
+import { dadosDaImagem, gerarPng, compartilharPng } from './compartilhar.mjs?v=a566e3f';
+import { ALTURA as ALTURA_PET } from '../../pets/motor.mjs?v=a566e3f';
+import { lerPlanilha, previa, emLotes, chave as chaveTitulo, LIMITE_BYTES } from './importar.js?v=a566e3f';
+import { telaDaAjuda } from './ajuda.mjs?v=a566e3f';
+import { retangulosDoQuadro } from './mini.mjs?v=a566e3f';
+import { animacoesLigadas, guardarAnimacoes, aplicarAnimacoes } from './animacoes.mjs?v=a566e3f';
+import { ajustarCapinhas, reiniciarGiro, ligarArrasto, dicaPendente, marcarDica } from './capinha3d.mjs?v=a566e3f';
+import { sonsLigados, guardarSons, criarSom, somAntesDoMicrofone } from './sons.mjs?v=a566e3f';
+import { passosDaTela } from './guia.mjs?v=a566e3f';
+import * as AS from './assistente.js?v=a566e3f';
+import { trocarEncarte, lerChave, esquecerChave, buscarEstado, estadoMudou, mudarConsole, registrarLeitura, mudarLivro, fichaDoLivro, limparFichas, completarCapasDoBanco, capasOpcoesDoBanco, escolherCapaNoBanco, painelDeUso, consentimentosDoBanco, mudarConsentimento, transcreverNota, lerFotoIA, editarNota, anotar, favoritar, corCitacao, marcarCompartilhavel, apagarCitacaoNoBanco, apagarNotaNoBanco, moverLivro, mudarDesejo, mudarMetaAno, importarLivros, trocarApelido, apelidoLivre, editarPerfilNoBanco, editarCadastroNoBanco, editarRoteiroNoBanco, mudarTipoRoteiro, mudarUnidadeLivro, criarItem, buscarLivros, criarLivro, lerRevisao, incluirNoRoteiro, tirarDoRoteiro, criarRoteiroNoBanco, avisoDispensar, avisoReligar, roteiroParaLixeira, roteiroRestaurar, roteiroApagar, exportarDados, codigoDeAmigo, enviarCartucho, cartuchosRecebidos, aceitarCartucho, recusarCartucho, verCartucho, criarLinkCartucho, abrirLinkCartucho, linksCartucho, cancelarLinkCartucho } from './banco.js?v=a566e3f';
+
+let E = D.carregar(); E.especies = ESPECIES.map((e) => e.id);
+const V = { ma: null, desejo: '', aba: 'painel', sub: null, abaAntes: 'painel', rot: null, filtro: 'todos', busca: '', vista: 'capas', ordem: 'titulo', dir: 1, filtroMural: 'todas', sel: [], ed: null, imp: null, pf: null, ano: null, reg: null, novo: null, nova: null, cad: null, lx: null, capa: { pose: 'frente', escolhendo: false } };
+let textos = { lingua: 'pt', catalogo: {} };
+// Duas formas de ter conta: a chave do app de hoje (só quem já tem) ou a sessão de quem entrou por e-mail (Issue #268).
+// Livro que folheia na tela de espera (SVG pixelado; só se mexe para quem não pediu menos movimento, ver .livro-anim no CSS).
+const LIVRO_ABRINDO = '<svg class="livro-anim" viewBox="0 0 64 40" width="128" height="80" aria-hidden="true" style="shape-rendering:crispEdges"><rect x="1" y="5" width="62" height="32" fill="#2a2270"/><rect x="4" y="7" width="27" height="28" fill="#e9e6ff"/><rect x="33" y="7" width="27" height="28" fill="#c9c2ff"/><rect x="31" y="5" width="2" height="32" fill="#14122e"/>' + [0, 1, 2].map((i) => `<g class="fl" style="animation-delay:${i * 0.45}s"><rect x="33" y="7" width="27" height="28" fill="#fff"/><rect x="36" y="12" width="18" height="2" fill="#8f82ff"/><rect x="36" y="17" width="21" height="2" fill="#c9c2ff"/><rect x="36" y="22" width="15" height="2" fill="#c9c2ff"/></g>`).join('') + '</svg>';
+const comRenovacao = (a) => { if (a && a.sessao) a.renovar = () => C.renovar(a); return a; };
+// ?b=producao (ou ?b=teste) no endereço pede aquele banco: o acesso guardado de OUTRO banco não vale nele, então esta visita começa
+// pela tela de entrada daquele banco (o que está guardado no aparelho não é apagado) (#562).
+const bancoPedido = C.lerLink().banco || null;
+let acesso = lerChave() || comRenovacao(C.lerSessao());
+if (acesso && bancoPedido && acesso.banco !== bancoPedido) acesso = null;
+const tgEstado = { ligado: null, esperando: false }; let tgTimer = null;
+// Com a chave do banco, as mudanças do console (pilhas, ligar e hibernar, usar, cartucho encaixado) vão para o banco,
+// na ordem certa; o resto ainda fica só neste aparelho (Issue #135). Sem chave, tudo fica no aparelho.
+let noBanco = null, fila = Promise.resolve();
+const retrato = () => ({ pilhas: E.console.pilhas, ligado: E.console.ligado, usar: E.console.usar,
+  encaixado: (E.roteiros.find((r) => r.cartucho.no_console) || {}).id || null });
+function sincronizar() {
+  if (E.fonte !== 'banco' || !acesso || !noBanco) return;
+  const agora = retrato(), antes = noBanco, mudas = [];
+  if (agora.pilhas !== antes.pilhas) mudas.push(['pilhas', agora.pilhas]);
+  if (agora.ligado !== (antes.ligado && agora.pilhas) && agora.pilhas) mudas.push(['ligar', agora.ligado]);
+  if (agora.usar !== antes.usar) mudas.push(['usar', agora.usar]);
+  if (agora.encaixado !== antes.encaixado) mudas.push(['encaixar', agora.encaixado]);
+  if (!mudas.length) return;
+  noBanco = agora;
+  fila = fila.then(async () => { for (const [a, v] of mudas) await mudarConsole(acesso, a, v); })
+    .catch(() => aviso(t('app.banco.console_falhou')));
+}
+const salvar = () => { D.salvar(E); sincronizar(); };
+const CHAVE_NAO_AVISAR = 'teste:flipkin.nao_avisar_instalar';
+// Na conta (banco) a escolha vale em todos os aparelhos (pessoa.avisos_dispensados); sem conta fica só neste aparelho (#518).
+const naoAvisarInstalar = () => {
+  if (E.fonte === 'banco') return ((E.pessoa && E.pessoa.avisos_dispensados) || []).includes('instalar_roteiro');
+  try { return localStorage.getItem(CHAVE_NAO_AVISAR) === '1'; } catch (e) { return false; }
+};
+async function guardarNaoAvisar(dispensar) {
+  if (E.fonte === 'banco' && comBanco()) {
+    const x = await (dispensar ? avisoDispensar : avisoReligar)(acesso, { aviso: 'instalar_roteiro' });
+    if (x.erro) { aviso(t('app.aviso.falhou')); return false; }
+    const l = new Set((E.pessoa && E.pessoa.avisos_dispensados) || []); if (dispensar) l.add('instalar_roteiro'); else l.delete('instalar_roteiro');
+    E.pessoa.avisos_dispensados = [...l]; return true;
+  }
+  try { if (dispensar) localStorage.setItem(CHAVE_NAO_AVISAR, '1'); else localStorage.removeItem(CHAVE_NAO_AVISAR); } catch (e) { /* sem armazenamento */ }
+  return true;
+}
+async function gravarCompartilhavel(tipo, id, valor) {
+  if (gravando) return; gravando = true;
+  try {
+    const r = await marcarCompartilhavel(acesso, { tipo, id, valor });
+    if (r.erro) return aviso(t(r.erro === 'trecho_longo' ? 'app.compartilhar_trecho.nao_longo' : r.erro === 'trecho_sem_obra' ? 'app.compartilhar_trecho.nao_sem_livro' : 'app.banco.registro_falhou', { max: num(T.TRECHO_MAX) }));
+    await reler(); if (V.cit && tipo === 'citacao') abrirFolha(T.citacaoFolha(E, V.cit));
+    aviso(t(valor ? 'app.compartilhar_trecho.marcou' : 'app.compartilhar_trecho.desmarcou'));
+  } catch (e) { falhou(e); } finally { gravando = false; }
+}
+const nomeDe = (r) => (r && r.nome) || t('app.roteiro.sem_nome');
+// A arte do rótulo do roteiro no cartucho de trás do console (a mesma da estante).
+const rotuloDo = (r) => rotulo(T.dadosCartucho(E, r, textos));
+function sincronizarCartuchoDoConsole() { try { const r = D.noConsole(E); if (r) sincronizarCartucho(rotuloDo(r)); } catch (e) { /* o console segue com o cartucho que tem */ } }
+function instalarRoteiro(id) {
+  const antes = D.noConsole(E), novo = D.roteiro(E, id); if (!novo || antes.id === id) return;
+  D.porNoConsole(E, id); V.rot = id; trocarCartucho(rotuloDo(novo)); salvar(); desenhar();   // o console faz a animação da troca
+  avisoComAcao(t('app.roteiro.instalado', { nome: nomeDe(novo) }), t('app.roteiro.desfazer'), () => {
+    D.porNoConsole(E, antes.id); V.rot = antes.id; trocarCartucho(rotuloDo(antes)); salvar(); desenhar(); aviso(t('app.roteiro.desfeito', { nome: nomeDe(antes) }));
+  });
+}
+
+async function trocarLingua(l) {
+  const lingua = await carregarTextos(l); textos = { lingua, catalogo: catalogoAtual() };
+  E.pessoa.lingua = lingua; salvar(); desenhar();
+}
+
+// ---------- desenho ----------
+// Web (tela larga) ou celular: o mesmo app, em duas formas. Na web, o console fica fixo à direita quando em uso.
+const LARGA = matchMedia('(min-width: 1100px)');
+const naWeb = () => LARGA.matches;
+let dicaWeb = true, ocupado = false;
+LARGA.addEventListener('change', () => { if (V.aba === 'console' && naWeb()) V.aba = V.abaAntes || 'painel'; desenhar(); });
+
+// Até a entrada ser decidida (login guardado, link ou tela de cadastro) nada de app desenhado: antes, sem login, o app aparecia
+// com dados de exemplo por um instante e só depois vinha a tela de entrada (relato do Rodrigo, 06/12).
+let pronto = false;
+let telaChave = null, telaHtml = null;
+// O menu mínimo e o cartão de erro da tela (#931): só texto e botões que já existem (ir), com o código da falha (ponto + tipo do erro, nunca a mensagem).
+const menuMinimo = () => ['painel', 'roteiro'].map((k) => `<button role="tab" data-acao="ir" data-arg="${k}">${esc(t('app.erro_tela.' + k))}</button>`).join('');
+function telaDeErro(e) {
+  const codigo = codigoDeFalha('tela_' + String(V.aba || '').replace(/[^a-z]/g, ''), e);
+  return `<div class="miolo"><section class="cartao" role="alert"><p class="forte">${esc(t('app.erro_tela.titulo'))}</p><p class="fraco">${esc(t('app.erro_tela.texto'))}</p>
+    <p class="fraco">${esc(t('app.erro_tela.codigo', { codigo }))}</p></section>
+    <button class="btn cheio" data-acao="ir" data-arg="roteiro">${esc(t('app.erro_tela.roteiro'))}</button>
+    <button class="btn ghost" data-acao="ir" data-arg="painel">${esc(t('app.erro_tela.painel'))}</button></div>`;
+}
+function desenhar(manterRolagem = false) {
+  if (!pronto) return;
+  atualizarPilula();
+  const rolagem = manterRolagem ? $('#tela').scrollTop : 0;   // mexer na ordem não pode levar a pessoa de volta ao topo
+  sincronizarCartuchoDoConsole();   // o cartucho de trás do console é sempre o instalado
+  T.usarGoogle({ logado: !!(acesso && acesso.sessao), vinculado: contaInfo ? contaInfo.google === true : null, email: contaInfo ? contaInfo.email : null });
+  T.usarTelegram({ logado: !!(acesso && acesso.sessao), ligado: tgEstado.ligado, esperando: tgEstado.esperando, viaTelegram: !!(acesso && !acesso.sessao && comBanco()) });
+  const web = naWeb(); T.usarForma(web ? 'web' : 'celular'); document.body.classList.toggle('web', web);
+  if (web && V.aba === 'console') V.aba = V.abaAntes || 'painel';
+  if (!web && V.aba === 'estatisticas') { V.aba = 'mais'; V.sub = 'estatisticas'; }
+  // Rede de segurança (#931): o menu é desenhado antes da tela e, se a montagem dele falhar, sobra um menu mínimo; assim o app nunca fica sem saída.
+  try { $('#abas').innerHTML = T.abas(E, V.aba, V.sub); } catch (e) { $('#abas').innerHTML = menuMinimo(); }
+  $('#guardarConsole').lastChild.textContent = t('app.estojo.guardar');
+  document.body.classList.toggle('aba-console', !web && V.aba === 'console');
+  $('#registrar').classList.toggle('oculto', ((V.aba === 'mais' || (V.aba === 'roteiro' && V.sub === 'cartucho')) && !web) || (V.aba === 'roteiro' && V.sub === 'novo' && !web) || (V.aba === 'console' && !E.console.pilhas));
+  $('#registrar').lastChild.textContent = t('app.registro.botao');
+  if (V.aba === 'console' && !V.cad) { $('#tela').style.display = 'none'; mostrarConsole(); return; }
+  tirarDica(); $('#tela').style.display = '';
+  if (V.cad) esconderConsole();   // entrada/cadastro aberto: sem console nem a dica 'Sem pilhas' por cima
+  else if (web && E.console.usar) { mostrarConsole(dicaWeb); dicaWeb = false; } else esconderConsole();
+  document.body.classList.toggle('com-console', web && E.console.usar);
+  let html;
+  try { html = { painel: () => T.painel(E, recebidosN()), estante: () => T.estante(E, V), roteiro: () => (V.sub === 'novo' ? T.novoRoteiro(E, V.novo) : V.sub === 'cartucho' && T.cartuchoPagina(E, V.rot, textos, V.capa, recebidosN()) ? T.cartuchoPagina(E, V.rot, textos, V.capa, recebidosN()) : T.roteiroTela(E, V.rot, textos, recebidosN())),
+    mapa: () => T.mapa(E), estatisticas: () => T.estatisticas(E), mais: () => T.mais(E, V.sub, { ...V, conta: contaInfo, banco: bancoDoLink() }) }[V.aba](); }
+  catch (e) { V.rot = null; html = telaDeErro(e); }   // qualquer falha ao montar a tela do meio vira um cartão com saída, e o roteiro atual inválido é esquecido
+  // Sem tremida (#770): Perfil e Ajustes recebem várias leituras assíncronas (Telegram, uso, conta, aceites) e cada uma redesenhava a tela inteira,
+  // piscando e voltando ao topo. HTML idêntico não troca nada; na mesma tela (fora da Estante, onde filtrar volta ao topo) a rolagem fica onde estava.
+  const chaveTela = V.aba + '|' + V.sub, mesmaTela = chaveTela === telaChave && V.aba !== 'estante';
+  if (chaveTela === telaChave && html === telaHtml) pintarMini();
+  else { const topo = $('#tela').scrollTop; $('#tela').innerHTML = html; $('#tela').scrollTop = manterRolagem ? rolagem : mesmaTela ? topo : 0; pintarMini(); }
+  telaChave = chaveTela; telaHtml = html;
+  ajustarCapinhas();
+  const cDica = document.querySelector('.capinha[data-dica]');   // a dica de abrir (#803) pulsa algumas vezes e não volta
+  if (cDica) setTimeout(() => { marcarDica(localStorage); V.capa.dica = false; cDica.removeAttribute('data-dica'); }, 6500);
+  if (V.aba === 'estante') completarCapas();
+  guardarRascunho();
+}
+function ir(aba, sub = null, forcar = false) {
+  const saindoDoNovo = V.novo && V.aba === 'roteiro' && V.sub === 'novo' && !(aba === 'roteiro' && sub === 'novo');
+  if (saindoDoNovo && !forcar && !V.novo.criado && RR.comConteudo(V.novo)) { V.saida = { aba, sub }; abrirFolha(T.novoSairFolha()); return; }   // com rascunho, pede confirmação (#938)
+  if (saindoDoNovo) V.novo = null;
+  fecharFolha();
+  if (aba === 'estante' && V.aba !== 'estante') limparFichas();   // a ficha guardada vale enquanto a estante fica aberta; reabrir a estante consulta de novo (#750)
+  if (aba === 'console' && !E.console.usar) { D.usarConsole(E, true); salvar(); }
+  if (aba === 'console' && V.aba !== 'console') V.abaAntes = V.aba;
+  V.aba = aba; V.sub = sub; desenhar();
+  if (sub === 'ajustes') { lerTelegram(); lerPainel(); lerConta(); lerAceites(); }
+  if (sub === 'perfil') lerConta();
+}
+// Opções e escolha de capa (#628). Se a pessoa fechou a folha ou abriu outro livro enquanto isso, nada acontece.
+async function buscarOpcoesDeCapa() {
+  const c = V.capaOpc; if (!c) return;
+  try { const r = await capasOpcoesDoBanco(acesso, c.id, c.busca); if (V.capaOpc !== c) return; c.ok = !!r.ok; c.opcoes = Array.isArray(r.opcoes) ? r.opcoes : []; }
+  catch { if (V.capaOpc !== c) return; c.ok = false; c.opcoes = []; }
+  c.carregando = false;
+  if (document.querySelector('#folha #capa-busca')) abrirFolha(T.capaOpcoes(c));
+}
+async function gravarCapa(url, sem) {
+  const c = V.capaOpc; if (!c) return;
+  try { await escolherCapaNoBanco(acesso, c.id, url, sem); } catch { aviso(t('app.livro.capa_falha')); return; }
+  limparFichas(c.id);   // a ficha guardada diz qual capa é a da pessoa: com a capa nova ela precisa ser lida de novo
+  V.capaOpc = null; fecharFolha(); await reler(true); ACOES.livro(c.id); aviso(t('app.livro.capa_ok'));
+}
+// Capas da estante (#628): livros sem capa (ou com a imagem que não carregou) são completados pelo servidor, poucos por vez e em segundo plano.
+// Cada livro é tentado uma vez a cada 3 dias neste aparelho; livro que nenhuma fonte tem fica com a capa gerada.
+const CAPAS_TENTADAS = 'teste:flipkin.capas.tentadas3';   // 3: a v1.4.7 passou a completar livros com capa guardada que o app não mostra (#730), então os sem capa são tentados de novo
+const TRES_DIAS = 3 * 24 * 3600 * 1000;
+const capasQuebradas = new Set();
+let completandoCapas = false;
+const lerTentadas = () => { try { const o = JSON.parse(localStorage.getItem(CAPAS_TENTADAS) || '{}'); return o && typeof o === 'object' ? o : {}; } catch { return {}; } };
+const gravarTentadas = (o) => { try { localStorage.setItem(CAPAS_TENTADAS, JSON.stringify(o)); } catch { /* sem armazenamento: tenta de novo na próxima visita */ } };
+async function completarCapas() {
+  if (completandoCapas || !comBanco()) return;
+  const tentadas = lerTentadas(), agora = Date.now();
+  const ids = D.todosLivros(E).filter((l) => l.livro_id && (!T.capaReal(l) || capasQuebradas.has(l.livro_id)) && !(tentadas[l.livro_id] > agora - TRES_DIAS)).map((l) => l.livro_id).slice(0, 4);
+  if (!ids.length) return;
+  completandoCapas = true;
+  for (const id of ids) tentadas[id] = agora;
+  gravarTentadas(tentadas);
+  try {
+    const r = await completarCapasDoBanco(acesso, ids, linguaAtual());
+    for (const id of ids) capasQuebradas.delete(id);
+    if (r && r.guardadas > 0) await reler(true);
+  } catch {
+    const t2 = lerTentadas(); for (const id of ids) delete t2[id]; gravarTentadas(t2);   // falha de rede não conta como tentativa
+    completandoCapas = false; return;
+  }
+  completandoCapas = false;
+  if (V.aba === 'estante') setTimeout(completarCapas, 1500);   // os que sobraram; cada livro só é tentado uma vez, então termina
+}
+// Painel de uso (#574): só o dono recebe os números; para os demais o servidor responde como ação desconhecida e o cartão não aparece.
+let painelLido = false;
+async function lerPainel() {
+  if (!comBanco() || !acesso || painelLido) return;
+  painelLido = true;
+  try { T.usarPainel(await painelDeUso(acesso)); if (V.sub === 'ajustes') desenhar(); } catch { T.usarPainel(null); }
+}
+// Aceites dos recursos opcionais (#689): lidos do banco ao abrir os Ajustes (e depois de cada mudança); nada depende do Telegram.
+let aceitesLidos = false;
+async function lerAceites(forcar = false) {
+  if (!comBanco() || !acesso || (aceitesLidos && !forcar)) return;
+  aceitesLidos = true;
+  try {
+    const r = await consentimentosDoBanco(acesso);
+    T.usarAceites(r && r.recursos ? r : false);
+  } catch { T.usarAceites(false); aceitesLidos = false; }
+  if (V.sub === 'ajustes') desenhar(true);
+}
+// Quem é a conta (e-mail e forma de entrada), para o menu da conta e para Meu perfil; busca uma vez por sessão.
+function lerConta() {
+  if (contaInfo || !comBanco()) return;
+  C.minhaConta(acesso).then((c) => { contaInfo = c; if (V.aba === 'mais' && (V.sub === 'perfil' || V.sub === 'ajustes')) desenhar(true); }).catch(() => { /* sem a conta, a página segue sem e-mail */ });
+}
+// O pet pequeno na tira de LCD do Painel (o mesmo motor da tela de pontos).
+// Só desenha com a aba à vista (#846): o timer para quando a aba fica escondida e volta quando ela aparece.
+let tMini = 0, timerMini = 0;
+function pintarMini() {
+  const telas = document.querySelectorAll('.mini-lcd'); if (!telas.length) return;
+  const r = D.noConsole(E), esp = T.especie(r.cartucho.especie);   // uma vez por quadro, não por tela
+  const buf = quadro(esp, E.console.pilhas ? r.estado_app.pet.nFase || 0 : 0, 'parado', tMini % 12);
+  const retangulos = retangulosDoQuadro(buf, LARGURA);
+  telas.forEach((cv) => {
+    const c = cv.getContext('2d');
+    c.fillStyle = '#c9cfa0'; c.fillRect(0, 0, 88, 64); c.fillStyle = '#2f3a1f';
+    for (const [x, y, w, h] of retangulos) c.fillRect(x, y, w, h);
+  });
+  tMini++;
+}
+function ligarMini() { if (!timerMini && !document.hidden) timerMini = setInterval(pintarMini, 500); }
+function pararMini() { clearInterval(timerMini); timerMini = 0; }
+document.addEventListener('visibilitychange', () => (document.hidden ? pararMini() : ligarMini()));
+ligarMini();
+
+// ---------- registro ----------
+function abrirRegistro(livroId) {
+  const op = D.paraRegistrar(E), id = livroId || (op[0] && op[0].livro_id), l = id && D.livro(E, id);
+  V.reg = { livro: id, dia: 'hoje', crono: V.reg && V.reg.crono, pagina: l ? Math.min(l.paginas, (l.pagina_atual || 0) + 10) : 0 };
+  mostrarRegistro();
+}
+function mostrarRegistro() { abrirFolha(T.registro(E, V.reg)); atualizarResumo(); }
+function atualizarResumo() { const el = $('#regResumo'); if (el) el.textContent = T.resumoRegistro(E, V.reg, +$('#pagReg').value); }
+function avisoSalvo(livroId, n, marco) {
+  const l = D.livro(E, livroId), r = l && l.rot ? D.roteiro(E, l.rot) : null, pag = t('unidades.paginas', { n }, n);
+  const texto = D.petLigado(E) && r ? t('app.registro.salvo_pet', { paginas: pag, pet: T.especie(r.cartucho.especie).nome[linguaAtual()] }) : t('app.registro.salvo', { paginas: pag });
+  // a meta do ano cruzou 50%, 75% ou 100% neste registro (#383): o banco manda o marco, o app só comemora
+  const m = marco && [50, 75, 100].includes(Number(marco.marco)) ? t('app.registro.meta_ano_' + marco.marco) : '';
+  aviso(m ? texto + ' ' + m : texto);
+}
+const comBanco = () => E.fonte === 'banco' && !!acesso;
+let filaMover = Promise.resolve(), pendentesMover = 0;
+let sessaoCaiu = false;   // a sessão guardada foi recusada: a entrada explica (#436)
+// Nome de exibição no cadastro (opcional): a regra na hora e "em uso" depois de uma pausa; quem não preenche entra sem.
+function conferirApelidoCad() {
+  const msg = $('#cadApelidoMsg'), c = V.cad; if (!msg || !c) return;
+  clearTimeout(apelidoTimer);
+  const v = c.apelido || '', b = $('#cad [data-arg="3"]');
+  if (b) b.disabled = !(c.idade === 'adulto' && c.nome.trim() && (!v || apelidoValido(v)));
+  const labC = msg.closest('.campo'), vermC = (on) => { if (labC) labC.classList.toggle('erro', on); };
+  if (!v) { vermC(false); msg.textContent = t('app.perfil.apelido_dica'); return; }
+  if (!apelidoValido(v)) { vermC(true); msg.textContent = t('app.perfil.apelido_invalido'); return; }
+  vermC(false); msg.textContent = t('app.perfil.apelido_conferindo');
+  apelidoTimer = setTimeout(async () => {
+    try { const r = await apelidoLivre(acesso, { apelido: v }); if (!V.cad || V.cad.apelido !== v) return; vermC(!(r && r.livre)); msg.textContent = t(r && r.livre ? 'app.perfil.apelido_livre' : 'app.perfil.apelido_em_uso'); } catch (e) { msg.textContent = t('app.perfil.apelido_dica'); }
+  }, 450);
+}
+function pfMostrarAba(i) {
+  const pf = V.pf, f = $('#folha'); if (!pf || !f) return;
+  i = Math.max(0, Math.min(2, i)); pf.aba = i;
+  f.querySelectorAll('.pf-painel').forEach((el) => el.classList.toggle('on', Number(el.dataset.painel) === i));
+  f.querySelectorAll('.pf-abas [role="tab"]').forEach((el, k) => el.setAttribute('aria-selected', String(k === i)));
+  const nav = (k) => f.querySelector(`[data-nav="${k}"]`);
+  nav('volta').hidden = i === 0; nav('volta').dataset.arg = String(i - 1);
+  nav('proximo').hidden = i === 2; nav('proximo').dataset.arg = String(i + 1);
+  nav('salvar').hidden = i !== 2;
+  const campo = f.querySelector(`.pf-painel[data-painel="${i}"] input, .pf-painel[data-painel="${i}"] select`); if (campo && i !== 2) campo.focus({ preventScroll: true });
+}
+let gravando = false, salto = null, contaInfo = null, apelidoTimer = null;
+// Confere o nome de exibição enquanto a pessoa digita: a regra na hora, e "em uso" no banco depois de uma pausa.
+// Erro de campo: contorno vermelho e dica embaixo do próprio campo (aria-invalid + role=alert); some assim que a pessoa mexe nele.
+function marcarErro(seletor, msg, foco = true) {
+  const el = $(seletor), lab = el && el.closest('.campo'); if (!el || !lab) return aviso(msg);
+  lab.classList.add('erro'); el.setAttribute('aria-invalid', 'true');
+  let h = lab.querySelector('.hint-erro, small[id$="_msg"]');
+  if (!h) { h = document.createElement('small'); h.className = 'hint-erro'; lab.appendChild(h); }
+  h.setAttribute('role', 'alert'); h.textContent = msg; if (foco) el.focus({ preventScroll: true });
+}
+function limparErro(el) {
+  const lab = el && el.closest ? el.closest('.campo') : null; if (!lab || !lab.classList.contains('erro')) return;
+  lab.classList.remove('erro'); el.removeAttribute('aria-invalid'); const h = lab.querySelector('.hint-erro'); if (h) h.remove();
+}
+function conferirApelido() {
+  const msg = $('#pf_apelido_msg'), pf = V.pf; if (!msg || !pf) return;
+  clearTimeout(apelidoTimer);
+  const v = pf.apelido || '';
+  if (v === (pf.apelidoAntes || '')) { msg.textContent = t('app.perfil.apelido_dica'); const l0 = msg.closest('.campo'); if (l0) l0.classList.remove('erro'); return; }
+  const lab = msg.closest('.campo'), campoAp = lab && lab.querySelector('input'), vermelho = (on) => { if (!lab) return; lab.classList.toggle('erro', on); if (campoAp) { if (on) campoAp.setAttribute('aria-invalid', 'true'); else campoAp.removeAttribute('aria-invalid'); } };
+  if (!apelidoValido(v)) { vermelho(true); msg.textContent = t('app.perfil.apelido_invalido'); return; }
+  vermelho(false); msg.textContent = t('app.perfil.apelido_conferindo');
+  apelidoTimer = setTimeout(async () => {
+    try { const r = await apelidoLivre(acesso, { apelido: v }); if (!V.pf || V.pf.apelido !== v) return; vermelho(!(r && r.livre)); msg.textContent = t(r && r.livre ? 'app.perfil.apelido_livre' : 'app.perfil.apelido_em_uso'); }
+    catch (e) { /* sem rede: o banco confere de novo ao salvar */ }
+  }, 400);
+}
+let recebidos = [];   // cartuchos esperando abrir (só com o banco); lidos junto com o estado
+const recebidosN = () => recebidos.length;
+async function lerRecebidos() { if (!E.cartuchos) { recebidos = []; return; } try { const r = await cartuchosRecebidos(acesso); recebidos = (r && r.pendentes) || []; } catch (e) { recebidos = []; } }
+// Com a chave, o registro vale no banco (as regras do bot); o app relê o estado e mostra o que o banco calculou.
+async function salvarRegistroBanco(livroId, pagina) {
+  if (gravando) return; gravando = true;
+  try {
+    const r = await registrarLeitura(acesso, { livro: livroId, pagina, confirmado: !!(salto && salto.livro === livroId && salto.pagina === pagina) });
+    if (r.erro === 'pagina_menor') return aviso(t('app.registro.menor'));
+    if (r.erro === 'pagina_maior_que_livro') return aviso(t('app.banco.pagina_maior', { total: r.total }));
+    if (r.erro === 'salto_suspeito') { salto = { livro: livroId, pagina }; return aviso(t('app.banco.salto', { paginas: r.paginas })); }
+    if (r.erro) return aviso(t('app.banco.registro_falhou'));
+    salto = null; V.reg = null; fecharFolha(); await fila;
+    if (await lerDoBanco()) desenhar();
+    avisoSalvo(livroId, r.sessao, r.meta_ano_marco);
+  } catch (e) { falhou(e); } finally { gravando = false; }
+}
+function salvarRegistro() {
+  const livroId = V.reg.livro, pagina = +$('#pagReg').value;
+  if (comBanco()) return salvarRegistroBanco(livroId, pagina);
+  const res = D.registrar(E, { livroId, pagina });
+  if (res.erro === 'igual') return aviso(t('app.registro.nada_novo'));
+  if (res.erro === 'menor') return aviso(t('app.registro.menor'));
+  if (res.erro) return;
+  salvar(); V.reg = null; fecharFolha(); desenhar(); avisoSalvo(livroId, res.n);
+}
+// Status do livro no banco: lido → terminar, abandonado → abandonar, lendo → comecar (abre o ciclo ou retoma o pausado); "a ler" ainda não volta pelo banco.
+const ACAO_STATUS = { lido: 'terminar', abandonado: 'abandonar', lendo: 'comecar' };
+async function mudarStatusBanco(id, status) {
+  if (!ACAO_STATUS[status]) return aviso(t('app.banco.status_nao'));
+  try {
+    const r = await mudarLivro(acesso, id, ACAO_STATUS[status]);
+    if (r.erro) return aviso(t(r.erro === 'nada_pausado' || r.erro === 'nao_esta_lendo' ? 'app.banco.status_nao' : 'app.banco.registro_falhou'));
+    fecharFolha(); await fila;
+    if (await lerDoBanco()) desenhar();
+    aviso(t('app.estante.atualizada'));
+  } catch (e) { falhou(e); }
+}
+
+// Depois de gravar no banco: espera o console, relê o estado e redesenha.
+async function recusarEntrega(id, bloquear) {
+  if (!comBanco() || gravando) return; gravando = true;
+  try {
+    const r = await recusarCartucho(acesso, { entrega: id, bloquear });
+    await lerRecebidos(); desenhar();
+    if (recebidos.length) abrirFolha(T.recebidosFolha(recebidos)); else fecharFolha();
+    aviso(t(r.erro ? 'app.cartucho.nao_achou' : bloquear ? 'app.cartucho.bloqueado' : 'app.cartucho.recusado'));
+  } catch (e) { falhou(e); } finally { gravando = false; }
+}
+// Grava a unidade e o intervalo só dos livros que mudaram em relação ao estado (#473). Devolve { ok } ou o primeiro { erro }.
+async function gravarUnidades(ed) {
+  const r = D.roteiro(E, ed.id); let ult = { ok: true };
+  for (const l of r.estado_app.livros) {
+    const u = ed.unidades[l.livro_id]; if (!u) continue;
+    const antes = [l.secao || '', l.pag_de ? String(l.pag_de) : '', l.pag_ate ? String(l.pag_ate) : ''], agora = [u.unidade.trim(), u.de, u.ate];
+    if (antes.join('|') === agora.join('|')) continue;
+    ult = await mudarUnidadeLivro(acesso, { livro: l.livro_id, unidade: agora[0] || null, de: agora[1] ? +agora[1] : null, ate: agora[2] ? +agora[2] : null });
+    if (ult.erro) return ult;
+  }
+  return ult;
+}
+async function reler(manterRolagem = false) { await fila; if (await lerDoBanco()) desenhar(manterRolagem); }
+
+// Sincronia automática entre dispositivos (sem botão): ao voltar para a tela, ao voltar a rede e de tempos em tempos com a tela à vista.
+// Em silêncio (sem aviso se falhar) e sem atrapalhar: não roda gravando, com folha aberta, editando campo, roteiro novo/editor ou sem sessão pronta.
+const SINCRONIA_MIN = 30000, SINCRONIA_CICLO = 120000;
+let sincEm = 0, sincSinal = null, sincRodando = false;
+const semVez = () => gravando || sincRodando || document.hidden || !!$('#folha.on') || V.novo || V.ed || V.cad
+  || /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName || '');
+async function sincAuto(forcar = false) {
+  if (!comBanco() || !acesso || semVez() || (!forcar && Date.now() - sincEm < SINCRONIA_MIN)) return false;
+  sincRodando = true; sincEm = Date.now();
+  try {
+    // Só o hash vai e volta: 304 = nada mudou (sem corpo, sem comparar o pacote). Mudou mas a tela está ocupada: guarda o hash antigo e tenta no próximo ciclo.
+    const r = await estadoMudou(acesso, sincSinal);
+    if (sincSinal === null || r.igual || r.hash === sincSinal) { sincSinal = r.hash; return false; }
+    if (semVez()) return false;
+    await reler(true); sincSinal = r.hash; return true;
+  } catch (e) { /* silêncio: tenta de novo no próximo ciclo */ } finally { sincRodando = false; }
+  return false;
+}
+document.addEventListener('visibilitychange', () => { if (!document.hidden) sincAuto(); });
+window.addEventListener('online', () => sincAuto(true));
+window.addEventListener('focus', () => sincAuto());
+setInterval(() => sincAuto(true), SINCRONIA_CICLO);
+const falhou = (e) => aviso(t(e && e.codigo === 'chave' ? 'app.ajustes.chave_recusada' : e && e.codigo === 'somente_leitura' ? 'app.banco.somente_leitura' : 'app.banco.registro_falhou'));
+
+// ---------- roteiro novo ----------
+// Rascunho (#938): guardado neste aparelho a cada mudança; o roteiro só nasce em "Criar roteiro".
+const novoModelo = () => ({ passo: 1, nome: '', prazo: '', livros: [], secoes: RR.secoesIniciais(), busca: '', tipo: 'leitura', materia: '', curso: '', semestre: '', item: null });
+const acharParaRascunho = (id) => { const b = D.livro(E, id) || E.catalogo.find((x) => x.id === id); return b ? { titulo: b.titulo, autor: b.autor, paginas: b.paginas, pais: b.pais } : null; };
+function guardarRascunho() { if (V.novo && !V.novo.criado && V.aba === 'roteiro' && V.sub === 'novo') RR.guardar(localStorage, V.novo); }
+// Redesenha a tela e, se a folha "Adicionar livro" está aberta, ela também (sem perder a rolagem nem o cursor da busca).
+function reabrirAdicionar(foco) {
+  const f = $('#folha'), st = f.scrollTop; abrirFolha(T.novoAdicionarFolha(E, V.novo)); f.scrollTop = st;
+  if (foco) { const c = $(`#folha [data-campo="${foco.c}"]`); if (c) { c.focus(); c.setSelectionRange(foco.p, foco.p); } }
+}
+function redesNovo(foco) { desenhar(true); if (V.novo && V.novo.folha && $('#folha.on')) reabrirAdicionar(foco); }
+const livroDoCatalogo = (id) => { const l = D.livro(E, id), c = E.catalogo.find((x) => x.id === id), b = l || c; return b ? { id, titulo: b.titulo, autor: b.autor, paginas: b.paginas, pais: b.pais } : null; };
+// Adicionar livro no passo "Livros" (#624): cria o livro avulso no banco, traz as páginas e a capa da busca e já o escolhe para o roteiro.
+async function adicionarLivro(d) {
+  const n = V.novo; if (!n || gravando || !comBanco()) return;
+  const paginas = +d.paginas;
+  if (!String(d.titulo || '').trim()) return marcarErro('[data-campo="novo_item_titulo"]', t('app.novo.item_invalido'));
+  if (!Number.isInteger(paginas) || paginas < 1 || paginas > 20000) return marcarErro('[data-campo="novo_item_paginas"]', t('app.novo.item_invalido'));
+  gravando = true;
+  try {
+    const r = await criarLivro(acesso, { titulo: d.titulo.trim(), autor: String(d.autor || '').trim() || null, paginas, isbn13: d.isbn13 || null });
+    if (r.erro && r.erro !== 'ja_existe') return aviso(t('app.novo.item_invalido'));
+    await reler();
+    if (r.livro) { const l = D.livro(E, r.livro); if (l) RR.adicionarLivro(n, { id: r.livro, titulo: l.titulo, autor: l.autor, paginas: l.paginas, pais: l.pais }, n.alvo); }
+    // País do autor pela ficha por IA (#801): o livro novo passa pela mesma ficha (o servidor confere o aceite de IA e só preenche obra sem país).
+    if (r.livro) { const l0 = D.livro(E, r.livro); if (l0 && !l0.pais_autor) fichaDoLivro(acesso, r.livro, linguaAtual()).then((f) => { const l = D.livro(E, r.livro); if (f && f.pais_autor_ia && l && !l.pais_autor) { l.pais_autor = f.pais_autor_ia; l.pais = f.pais_autor_ia; l.pais_autor_fonte = 'ia'; const x = V.novo && V.novo.livros.find((y) => y.id === r.livro); if (x) x.pais = f.pais_autor_ia; } }).catch(() => {}); }
+    n.achar = null; n.busca = ''; aviso(t(r.erro === 'ja_existe' ? 'app.novo.add_ja_existe' : 'app.novo.add_feito')); redesNovo();
+  } catch (e) { falhou(e); } finally { gravando = false; }
+}
+async function criarRoteiro() {
+  let r;
+  if (comBanco()) {
+    if (gravando) return;
+    if (V.novo.tipo === 'estudo' && !V.novo.materia.trim()) return aviso(t('app.editor.sem_materia'));
+    gravando = true;
+    try {
+      const res = await criarRoteiroNoBanco(acesso, { nome: V.novo.nome.trim() || null, prazo: V.novo.prazo || null, livros: V.novo.livros.map((l) => l.id) });
+      if (res.erro) return aviso(t(res.erro === 'prazo_passado' ? 'app.banco.prazo_passado' : 'app.banco.registro_falhou'));
+      V.novo.criado = true; RR.descartar(localStorage);   // o roteiro existe: o rascunho não vale mais
+      for (const g of RR.secoesParaGravar(V.novo)) { const u = await mudarUnidadeLivro(acesso, g); if (u.erro) { aviso(t('app.banco.registro_falhou')); break; } }   // as seções do passo 2
+      if (V.novo.tipo === 'estudo') {   // #471: o tipo vai logo depois de criar (a matéria é obrigatória no estudo)
+        const ti = await mudarTipoRoteiro(acesso, { roteiro: res.roteiro, tipo: 'estudo', materia: V.novo.materia.trim(), curso: V.novo.curso.trim() || null, semestre: V.novo.semestre.trim() || null });
+        if (ti.erro) aviso(t('app.banco.registro_falhou'));
+      }
+      await fila; if (!(await lerDoBanco())) return; r = D.roteiro(E, res.roteiro); if (!r) return aviso(t('app.banco.registro_falhou'));
+    } catch (e) { return falhou(e); } finally { gravando = false; }
+  } else { r = D.criarRoteiro(E, V.novo); salvar(); V.novo.criado = true; RR.descartar(localStorage); }
+  if (!E.console.pilhas) { V.novo = null; V.rot = r.id; ir('roteiro'); return aviso(t('app.novo.criado')); }
+  const caixa = $('#sorteio'), btn = $('#criarBtn'); btn.disabled = true;
+  for (let k = 0; k < 15; k++) {                                   // o sorteio do pet: cartuchos passando, e o lacrado fica
+    caixa.innerHTML = cartucho({ ...T.dadosCartucho(E, r, textos), especie: ESPECIES[k % ESPECIES.length], semente: r.cartucho.semente + k });
+    await new Promise((ok) => setTimeout(ok, 110));
+  }
+  caixa.innerHTML = cartucho(T.dadosCartucho(E, r, textos));
+  btn.outerHTML = `<button class="btn cheio" data-acao="ver_novo" data-arg="${r.id}">${esc(t('app.novo.ver'))}</button>`;
+  aviso(t('app.novo.lacrado', { n: String(r.cartucho.numero).padStart(3, '0') }));
+}
+
+// ---------- notas e citações ----------
+const ESPERA_APAGAR = 5000;   // ms: o aviso de apagar citação fica pelo menos 5 s antes de o botão acender (#810)
+// Contador de caracteres da citação (teto de 1.000): avisa perto do teto, sem esperar o salvar.
+// Guardar só acende com texto; o aviso diz por quê (#811).
+function avisoNotaVazia() {
+  if (!V.nova || V.nova.tipo !== 'nota') return;
+  const n = String(V.nova.texto || '').trim().length, vazio = !n, longa = n > TETO_NOTA, b = $('#folha [data-acao="salvar_nova"]'), msg = $('#nova_aviso');
+  if (b) b.disabled = vazio || longa;
+  if (msg) {   // cartão com ícone "i" só quando há o que dizer; a região segue no lugar para o leitor de tela anunciar
+    const txt = vazio ? t('app.nova.guardar_vazio') : longa ? t('app.nova.nota_longa', { n: num(n), max: num(TETO_NOTA) }) : '';
+    if (txt !== (msg.dataset.txt || '')) { msg.dataset.txt = txt; msg.innerHTML = txt ? `<span class="ed-i" aria-hidden="true">${T.icone('info', '#c9cfa0')}</span><span></span>` : ''; if (txt) msg.lastChild.textContent = txt; }
+    msg.hidden = !txt; msg.classList.toggle('erro', longa);
+  }
+}
+function contarCitacao() {
+  const el = $('#folha [data-contador="nova_texto"]'); if (!el || !V.nova) return;
+  const n = String(V.nova.texto || '').length; el.textContent = t('app.nova.contador', { n: num(n), max: num(D.TETO_CITACAO) });
+  el.classList.toggle('erro', n > D.TETO_CITACAO);
+}
+// ---------- nota por voz e editor (#811) ----------
+// O áudio só existe na memória desta folha: vai à função plataforma, que devolve o texto, e some quando a nota recebe o texto,
+// quando a pessoa cancela ou fecha a folha. Se a transcrição falha, ele fica para "Tentar de novo" sem gravar outra vez.
+// As ondas (#891) só leem o volume do microfone (AudioContext + AnalyserNode, sem destino de saída) para mexer nas barras;
+// nenhuma amostra é guardada nem enviada. O contexto nasce no gesto do clique (iOS) e fecha junto com o microfone.
+const MAX_VOZ_S = 60;
+let gravador = null, contextoVoz = null;
+// Sons de início e fim da gravação (#912): contexto próprio, criado/retomado no clique; respeita o interruptor Sons de Ajustes.
+const somVoz = criarSom({ criarContexto: () => new (globalThis.AudioContext || globalThis.webkitAudioContext)(), ligado: () => sonsLigados(globalThis.localStorage) });
+function abrirContextoVoz() {   // chamado direto do clique, antes de qualquer await: no iOS o contexto só toca se nasce no gesto
+  if (contextoVoz) return;
+  const AC = globalThis.AudioContext || globalThis.webkitAudioContext; if (!AC) return;
+  try { contextoVoz = new AC(); if (contextoVoz.resume) contextoVoz.resume().catch(() => {}); } catch (e) { contextoVoz = null; return; }
+  vigiarFolhaVoz();
+}
+let vigiaFolhaVoz = null;   // um contexto só por vez; se a folha fecha sem gravar (ou parada no aceite), ele fecha junto
+function vigiarFolhaVoz() {
+  const f = globalThis.MutationObserver && $('#folha'); if (!f || vigiaFolhaVoz) return;
+  vigiaFolhaVoz = new MutationObserver(() => { if (!f.classList.contains('on') && !gravador && contextoVoz) fecharContextoVoz(contextoVoz); });
+  vigiaFolhaVoz.observe(f, { attributes: true, attributeFilter: ['class'] });
+}
+function fecharContextoVoz(c) { if (c === contextoVoz) contextoVoz = null; try { if (c && c.state !== 'closed') c.close().catch(() => {}); } catch (e) { /* já fechado */ } }
+const semMovimento = () => !!(globalThis.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+function capturarBarras() { if (gravador) gravador.barras = [...document.querySelectorAll('#folha .voz-ondas i')]; }
+function pararOndas(g) { if (g && g.raf) { cancelAnimationFrame(g.raf); g.raf = 0; } }
+function animarOndas(g) {
+  pararOndas(g);
+  if (!g || !g.analisador || semMovimento()) return;
+  const dados = new Uint8Array(g.analisador.fftSize);
+  const passo = (agora) => {
+    if (gravador !== g || g.rec.state !== 'recording') { g.raf = 0; return; }
+    g.analisador.getByteTimeDomainData(dados);
+    g.nivel = Math.max(nivelDoVolume(dados), (g.nivel || 0) * 0.85);   // sobe na hora e desce devagar
+    const h = alturas(g.nivel, agora);
+    (g.barras || []).forEach((b, i) => { if (b.isConnected) b.style.transform = `scaleY(${h[i].toFixed(3)})`; });
+    g.raf = requestAnimationFrame(passo);
+  };
+  g.raf = requestAnimationFrame(passo);
+}
+function redesenharNova(focar = false) {
+  if (!V.nova) return;
+  if (V.nova.foto) { V.nova.foto.temFoto = !!fotoCf; V.nova.foto.vista = vistaCf(V.nova.foto); }
+  abrirFolha(T.novaNota(E, V.nova));
+  capturarBarras();   // o redesenho troca os elementos: as barras novas entram na animação
+  if (V.nova.foto) {
+    montarFoto();
+    const chavePasso = V.nova.foto.passo + ':' + (V.nova.foto.ia ? V.nova.foto.ia.estado : '');
+    if (chavePasso !== passoCfVisto) { passoCfVisto = chavePasso; const h = $('#cfTitulo'); if (h) h.focus({ preventScroll: true }); }   // o leitor de tela anuncia o passo novo
+  }
+  if (V.nova.voz && V.nova.voz.estado === 'erro') cartaoDeErroVisivel(true); else folhaSemReserva();
+  if (focar) { const c = campoNota(); if (c) { c.focus({ preventScroll: true }); const fim = lerDom(c).doc.s.length, s = V.nova.sel || { ini: fim, fim }; posicionar(c, s.ini, s.fim); } }
+}
+// O cartão de erro da voz (Gravar de novo, Prefiro escrever) não pode ficar sob o teclado nem sob a barra do iOS (#917):
+// fecha o teclado, reserva embaixo o espaço que a janela visível perdeu e rola o cartão para dentro da área visível.
+function folhaSemReserva() { const f = $('#folha'); if (f) f.style.paddingBottom = ''; }
+function cartaoDeErroVisivel(fechar) {
+  const f = $('#folha'), cartao = f && f.querySelector('.voz-caixa.erro'); if (!cartao) return folhaSemReserva();
+  if (fechar) { const a = document.activeElement; if (a && f.contains(a) && a !== f && a.blur && (a.isContentEditable || /^(INPUT|SELECT|TEXTAREA)$/.test(a.tagName))) a.blur(); }
+  const vv = globalThis.visualViewport;
+  const coberta = alturaCoberta(innerHeight, vv);
+  f.style.paddingBottom = coberta ? `calc(26px + ${coberta}px)` : '';
+  const d = rolagemParaVer(cartao.getBoundingClientRect(), vv ? { offsetTop: vv.offsetTop, height: vv.height } : { offsetTop: 0, height: innerHeight });
+  if (d) f.scrollTop += d;
+}
+if (globalThis.visualViewport) { const ajusta = () => { if (V.nova && V.nova.voz && V.nova.voz.estado === 'erro') cartaoDeErroVisivel(false); }; visualViewport.addEventListener('resize', ajusta); visualViewport.addEventListener('scroll', ajusta); }
+// ---------- campo editável da nota (#892) ----------
+// O campo é um contenteditable com b, i e u de verdade. O que se grava é o markdown (**, *, ++): lerDom lê só texto e as três marcas.
+// Colar e soltar entram só como texto puro; Enter vira <br>; desfazer e refazer são os do navegador (execCommand mantém a pilha).
+const campoNota = () => $('#folha [data-campo="nova_texto"]');
+const selecaoDe = (c) => {
+  const sel = globalThis.getSelection && getSelection(); if (!c || !sel || !sel.rangeCount || !c.contains(sel.anchorNode)) return null;
+  const r = lerDom(c, [{ no: sel.anchorNode, desloc: sel.anchorOffset }, { no: sel.focusNode, desloc: sel.focusOffset }]).pos;
+  return { ini: Math.min(r[0], r[1]), fim: Math.max(r[0], r[1]) };
+};
+function posicionar(c, ini, fim) {
+  const sel = globalThis.getSelection && getSelection(); if (!sel) return;
+  const a = noNaPosicao(c, ini), b = noNaPosicao(c, fim), r = document.createRange();
+  try { r.setStart(a.no, a.desloc); r.setEnd(b.no, b.desloc); sel.removeAllRanges(); sel.addRange(r); } catch (e) { /* posição fora do campo: o cursor fica onde está */ }
+}
+function lembrarSelecao() { const c = campoNota(), s = selecaoDe(c); if (s && V.nova) V.nova.sel = s; }
+const LISTA_BRANCA = 'b,strong,i,em,u,br,div,p,span';
+function sincronizarNota(c) {   // lê o campo, grava o markdown e atualiza o aviso; elemento fora da lista branca (soltou ou o navegador criou) refaz o campo
+  if (!V.nova || !c) return;
+  const s = selecaoDe(c), { doc } = lerDom(c);
+  V.nova.texto = paraMd(doc); if (s) V.nova.sel = s;
+  if (c.querySelector(`*:not(${LISTA_BRANCA.split(',').join('):not(')})`)) { const sx = V.nova.sel; c.innerHTML = htmlDoCampo(doc); if (sx) posicionar(c, sx.ini, sx.fim); }
+  if (!doc.s && c.firstChild) c.textContent = '';   // sem texto o campo fica vazio de verdade (aparece a dica)
+  limparErro(c); avisoNotaVazia(); atualizarBarra(); cursorVisivel(c);
+}
+function atualizarBarra() {
+  for (const b of document.querySelectorAll('#folha .ed-marca')) {
+    let on = false; try { on = document.queryCommandState({ negrito: 'bold', italico: 'italic', sublinhado: 'underline' }[b.dataset.arg]); } catch (e) { on = false; }
+    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+  }
+}
+function inserirTexto(c, texto) {   // texto puro, linha a linha (a quebra é <br>, nunca um bloco)
+  const partes = String(texto || '').replace(/\r\n?/g, '\n').split('\n');
+  partes.forEach((p, k) => { if (k) document.execCommand('insertLineBreak'); if (p) document.execCommand('insertText', false, p); });
+}
+// Teclado aberto: o campo rola até o cursor e, se o teclado cobre o cursor, a folha rola também (visualViewport onde existe).
+function cursorVisivel(c) {
+  const sel = globalThis.getSelection && getSelection(); if (!c || !sel || !sel.rangeCount || !c.contains(sel.anchorNode)) return;
+  const r0 = sel.getRangeAt(0).cloneRange(); r0.collapse(false);
+  let r = r0.getBoundingClientRect();
+  if (!r.height) { const e = sel.anchorNode.nodeType === 1 ? sel.anchorNode : sel.anchorNode.parentElement; if (!e) return; r = e.getBoundingClientRect(); }
+  const cr = c.getBoundingClientRect();
+  if (r.bottom > cr.bottom - 4) c.scrollTop += r.bottom - cr.bottom + 8; else if (r.top < cr.top + 4) c.scrollTop -= cr.top - r.top + 8;
+  const vv = globalThis.visualViewport, base = vv ? vv.offsetTop + vv.height : innerHeight, f = $('#folha');
+  const r2 = (() => { const q = r0.getBoundingClientRect(); return q.height ? q : r; })();
+  if (f && r2.bottom > base - 8) f.scrollTop += r2.bottom - base + 16;
+}
+if (globalThis.visualViewport) visualViewport.addEventListener('resize', () => { const c = campoNota(); if (c && document.activeElement === c) cursorVisivel(c); });
+let faixaNota = null;   // a seleção do campo, para o botão acionado pelo teclado ou pelo toque (que podem tirá-la do campo)
+let toqueNaBarra = 0;   // instante do último toque num botão B I U: a seleção que o iOS desfaz nesse toque não vale como nova
+const noBotaoFmt = (e) => e.target && e.target.closest && e.target.closest('.ed-barra [data-acao="ed_fmt"]');
+function guardarFaixa() {
+  const c = campoNota(), sel = globalThis.getSelection && getSelection();
+  if (c && sel && sel.rangeCount && c.contains(sel.anchorNode)) faixaNota = sel.getRangeAt(0).cloneRange();
+}
+document.addEventListener('selectionchange', () => {
+  if (Date.now() - toqueNaBarra < 700) return;   // o toque no botão não troca a seleção guardada
+  const c = campoNota(), sel = globalThis.getSelection && getSelection();
+  if (c && sel && sel.rangeCount && c.contains(sel.anchorNode)) { guardarFaixa(); atualizarBarra(); }
+});
+// O botão não tira o foco nem a seleção do campo. No iOS o preventDefault de mousedown e pointerdown não basta: o toque
+// desfaz a seleção antes do clique. Por isso a seleção é guardada no primeiro sinal do toque (touchstart, pointerdown, mousedown),
+// e ed_fmt a devolve ao campo antes do execCommand.
+for (const ev of ['touchstart', 'pointerdown', 'mousedown']) document.addEventListener(ev, (e) => {
+  if (!noBotaoFmt(e)) return;
+  if (ev !== 'mousedown' || Date.now() - toqueNaBarra >= 700) guardarFaixa();   // o mousedown do iOS vem depois do toque, com a seleção já desfeita
+  toqueNaBarra = Date.now();
+  if (ev !== 'touchstart' && e.cancelable) e.preventDefault();
+}, { passive: false, capture: true });
+document.addEventListener('beforeinput', (e) => {
+  const c = e.target.closest && e.target.closest('.ed-campo'); if (!c) return;
+  if (e.inputType === 'insertParagraph') { e.preventDefault(); document.execCommand('insertLineBreak'); }
+});
+document.addEventListener('paste', (e) => {
+  const c = e.target.closest && e.target.closest('.ed-campo'); if (!c) return;
+  e.preventDefault(); const txt = e.clipboardData && e.clipboardData.getData('text/plain'); if (txt) inserirTexto(c, txt);   // nada de HTML: só o texto
+});
+for (const ev of ['drop', 'dragover']) document.addEventListener(ev, (e) => { if (e.target.closest && e.target.closest('.ed-campo')) e.preventDefault(); });
+const segundosGravados = (g) => (g ? g.acumulado + (g.rec.state === 'recording' ? (Date.now() - g.desde) / 1000 : 0) : 0);
+function soltarMicrofone(g) {
+  if (!g) return; clearInterval(g.timer); pararOndas(g); fecharContextoVoz(g.contexto); sessaoAudio('auto');
+  try { g.stream.getTracks().forEach((x) => x.stop()); } catch (e) { /* já parado */ }
+  if (gravador === g) gravador = null;
+}
+function cancelarGravacao() {
+  const g = gravador; if (!g) return fecharContextoVoz(contextoVoz); g.cancelado = true;
+  if (g.rec.state !== 'inactive') g.rec.stop(); else soltarMicrofone(g);
+}
+// Como o console: o iOS só deixa o microfone abrir com a sessão de áudio em play-and-record, e volta a "auto" ao soltar (o som do app sai no alto-falante).
+function sessaoAudio(tipo) { try { if (navigator.audioSession && navigator.audioSession.type !== tipo) navigator.audioSession.type = tipo; } catch (e) { /* Safari antigo */ } }
+async function comecarGravacao() {
+  const n = V.nova; if (!n) return;
+  const md = globalThis.navigator && navigator.mediaDevices;
+  if (!md || !md.getUserMedia || typeof MediaRecorder === 'undefined') { fecharContextoVoz(contextoVoz); n.voz = { estado: 'erro', codigo: 'sem_suporte', motivo: !md || !md.getUserMedia ? 'mic_semapi' : 'rec_semapi' }; return redesenharNova(); }
+  const espera = { estado: 'preparando' }; n.voz = espera; redesenharNova();   // sinal na hora: o navegador pode demorar a perguntar do microfone
+  let stream;
+  try { stream = await somAntesDoMicrofone(somVoz, () => { sessaoAudio('play-and-record'); return md.getUserMedia({ audio: true }); }); } catch (e) { sessaoAudio('auto'); fecharContextoVoz(contextoVoz); if (V.nova === n && n.voz === espera) { n.voz = { estado: 'erro', codigo: 'microfone', motivo: codigoDeFalha('mic', e) }; redesenharNova(); } return; }
+  if (V.nova !== n || n.voz !== espera) { stream.getTracks().forEach((x) => x.stop()); sessaoAudio('auto'); fecharContextoVoz(contextoVoz); return; }   // a pessoa cancelou ou fechou a folha enquanto o microfone abria
+  let rec;   // o mesmo gravador do console, que funciona no iPhone: formato e taxa do próprio aparelho, sem mimeType forçado
+  try { rec = new MediaRecorder(stream); } catch (e) { stream.getTracks().forEach((x) => x.stop()); sessaoAudio('auto'); fecharContextoVoz(contextoVoz); n.voz = { estado: 'erro', codigo: 'sem_suporte', motivo: codigoDeFalha('rec_criar', e) }; return redesenharNova(); }
+  const g = { rec, stream, contexto: null, analisador: null, barras: [], raf: 0, nivel: 0, partes: [], desde: Date.now(), acumulado: 0, timer: null, cancelado: false };
+  rec.ondataavailable = (e) => { if (e.data && e.data.size) g.partes.push(e.data); };
+  rec.onstop = () => {
+    soltarMicrofone(g);
+    if (g.cancelado || V.nova !== n) return;
+    somVoz.tocar('fim');   // depois de o microfone ser solto: nunca entra no áudio; a transcrição não espera por ele
+    enviarVoz(new Blob(g.partes, { type: (g.partes[0] && g.partes[0].type) || (rec.mimeType || 'audio/webm').split(';')[0] }));   // o tipo do primeiro pedaço, como o console
+  };
+  rec.onerror = (ev) => { const era = gravador === g; soltarMicrofone(g); if (era && V.nova === n && !g.cancelado) { n.voz = { estado: 'erro', codigo: 'sem_suporte', motivo: codigoDeFalha('rec_erro', ev && ev.error) }; redesenharNova(); } };
+  try { rec.start(); } catch (e) { soltarMicrofone(g); n.voz = { estado: 'erro', codigo: 'sem_suporte', motivo: codigoDeFalha('rec_iniciar', e) }; return redesenharNova(); }   // sem isto o gravador ficava preso e a tela não reagia mais
+  gravador = g;
+  try {   // ondas: sem o contexto a gravação segue igual, só sem as barras mexendo
+    abrirContextoVoz(); g.contexto = contextoVoz;
+    if (g.contexto) { g.analisador = g.contexto.createAnalyser(); g.analisador.fftSize = 256; g.contexto.createMediaStreamSource(stream).connect(g.analisador); }
+  } catch (e) { g.analisador = null; }
+  n.voz = { estado: 'gravando', segundos: 0, max: MAX_VOZ_S }; redesenharNova(); animarOndas(g);
+  g.timer = setInterval(() => {
+    if (V.nova !== n || !$('#folha.on')) return cancelarGravacao();   // a folha fechou: nada é enviado
+    const s = segundosGravados(g), el = $('#vozTempo'); n.voz.segundos = s;
+    if (el) el.textContent = `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+    if (s >= MAX_VOZ_S && rec.state !== 'inactive') rec.stop();
+  }, 500);
+}
+const ESPERA_AVISO_MS = 20000, ESPERA_MIN_MS = 700, ESPERA_MAX_MS = 60000;   // o "escrevendo" fica visível ao menos 0,7 s (o erro não pisca sem a pessoa ver que tentou) e nunca mais de 60 s
+// Código curto do porquê da falha, para o cartão de erro (nunca texto livre): o do servidor (lista fechada), senão onde quebrou aqui.
+// Sem motivo do banco.js: a conversão do áudio quebrou aqui (e.ponto: audio_ler, audio_decodificar, audio_reamostrar, audio_wav, audio_base64...) ou é erro do próprio app (app_<tipo>); sempre ponto + error.name, nunca "rede".
+const motivoDeFalha = (e, passo) => (e && /^[a-z0-9_]{1,24}$/.test(String(e.motivo || '')) ? e.motivo : e && e.status ? 'http_' + e.status : passo === 'audio_wav' ? codigoDeFalha(e && e.ponto && /^[a-z0-9_]+$/.test(e.ponto) ? e.ponto : 'audio_wav', e) : codigoDeFalha('app', e));
+const dormir = (ms) => new Promise((ok) => setTimeout(ok, ms));
+async function enviarVoz(blob) {
+  const n = V.nova; if (!n || (n.voz && n.voz.estado === 'escrevendo')) return;   // toque duplo não manda duas vezes
+  const envio = { estado: 'escrevendo', blob }; n.voz = envio; redesenharNova();
+  // Depois de ~20 s o estado avisa e oferece Cancelar (#936); o pedido em curso não é repetido nem some a fala.
+  const avisoDemora = setTimeout(() => { if (V.nova === n && n.voz === envio) { envio.demora = true; redesenharNova(); } }, ESPERA_AVISO_MS);
+  const t0 = Date.now(); let r, passo = 'audio_wav';
+  try {
+    r = await Promise.race([
+      // O Gemini aceita WAV, não o webm/mp4 do MediaRecorder: a nota vai como o console manda (WAV 8 kHz mono, #891). Sem fala o servidor devolve "vazio".
+      import('./audio_wav.mjs').catch((e) => { throw marcarPonto('audio_modulo', e); }).then((m) => m.blobParaWav(blob, { exigirVoz: false })).then((w) => { passo = 'rede'; return transcreverNota(acesso, { audio: w.b64, mime: 'audio/wav' }); }),
+      dormir(ESPERA_MAX_MS).then(() => ({ erro: 'transcricao', motivo: 'tempo_' + passo })),   // sem resposta: volta ao normal com Tentar de novo, nunca fica preso
+    ]);
+  } catch (e) { const m = motivoDeFalha(e, passo); r = { erro: e && e.codigo === 'sessao' ? 'sessao' : 'transcricao', motivo: m, lugar: /^(app|audio_)/.test(m) ? lugarDoErro(e) : '' }; }   // o lugar (app.js:660) só para falha daqui, nunca para a do servidor
+  clearTimeout(avisoDemora);
+  if (!(r && r.texto) && Date.now() - t0 < ESPERA_MIN_MS) await dormir(ESPERA_MIN_MS - (Date.now() - t0));
+  if (V.nova !== n || n.voz !== envio) return;   // cancelada na espera (voz_parar_espera): a resposta tardia é descartada
+  if (r && r.texto) {
+    const s = n.sel || { ini: String(n.texto || '').length, fim: String(n.texto || '').length }, ins = inserir(n.texto, s.ini, s.fim, r.texto);
+    n.texto = ins.texto; n.sel = { ini: ins.ini, fim: ins.fim }; n.voz = null; n.escrever = true;
+    return redesenharNova(true);
+  }
+  const erro = (r && r.erro) || 'transcricao';
+  if (erro === 'consentimento') n.voz = { estado: 'aceite', faltam: r.faltam || ['voz', 'ia'], blob };
+  else n.voz = { estado: 'erro', codigo: erro, blob: erro === 'transcricao' || erro === 'sessao' ? blob : null, max: r && r.max, motivo: r && r.motivo, lugar: r && r.lugar };   // longa: a fala passa do teto da nota e não é cortada
+  redesenharNova();
+}
+// ---------- citação por foto (#812, etapa 2a) ----------
+// A citação nasce só da foto. O motor (leitura_foto.mjs, citacao_foto.mjs) só é carregado quando a folha abre, e o tesseract.js
+// (com o núcleo WASM e os dados de idioma, servidos do nosso domínio) só quando a pessoa escolhe a foto.
+// A FOTO NÃO É GUARDADA: o arquivo vira um ImageBitmap e depois o canvas endireitado, só na memória desta folha; nada vai para
+// localStorage, IndexedDB, cache, service worker, log ou relatório de erro (nem a imagem, nem o texto lido). Ao fechar a folha,
+// ao trocar de foto ou ao concluir, o canvas é zerado e o leitor encerrado. A IA (conferir e plano B) vem na etapa 2b.
+let LF = null, CF = null, passoCfVisto = null, leitorCf = null, fotoCf = null, progressoCf = null, arrastoCf = null;
+async function motorCf() {
+  if (!CF) [LF, CF] = await Promise.all([import('./leitura_foto.mjs'), import('./citacao_foto.mjs')]);
+}
+function soltarFoto() {
+  if (fotoCf) { try { fotoCf.width = 0; fotoCf.height = 0; } catch (e) { /* já solto */ } fotoCf = null; }
+  arrastoCf = null;
+}
+function encerrarLeitorCf() {
+  const l = leitorCf; leitorCf = null; progressoCf = null;
+  if (l) l.then((x) => x && x.encerrar()).catch(() => {});
+}
+function vistaCf(cf) {
+  if (cf && cf.textoIA != null && CF) return { texto: cf.textoIA, n: cf.textoIA.split(/\s+/).filter(Boolean).length, caracteres: cf.textoIA.length, teto: D.TETO_CITACAO, longo: false, podeConcluir: !!cf.textoIA.trim(), duvidas: [], pedacos: [{ t: cf.textoIA, duvida: false }], ajustes: [] };   // lido pela IA (#812, 2b)
+  if (!CF || !cf || !cf.linhas) return null;
+  const r = CF.resumo(cf);
+  return { texto: r.texto, n: r.n, caracteres: r.caracteres, teto: r.teto, longo: r.longo, podeConcluir: r.podeConcluir && !cf.erro, duvidas: r.qualidade.duvidas,
+    pedacos: CF.pedacosComDuvidas(r.texto, r.palavras, r.qualidade.duvidas), ajustes: CF.ajustesParaMostrar(r.ajustes) };
+}
+// Fim de um gesto (arrasto, toque na lista, Aumentar/Diminuir): é aqui, e só aqui, que a leitura ruim vira erro.
+function fimDoGesto(cf) {
+  cf.erro = cf.marcadas.size && CF.resumo(cf).qualidade.erro ? 'ruim' : null;
+}
+async function abrirCitacaoFoto(n) {
+  try { await motorCf(); } catch (e) { return aviso(t('app.cfoto.erro_leitor')); }
+  if (V.nova !== n) return;
+  n.foto = CF.novoEstado(n.livro); passoCfVisto = null;
+  redesenharNova();
+}
+function focarCf() {
+  const cf = V.nova && V.nova.foto; if (!cf) return;
+  const b = cf.lista ? $(`#folha .cf-pal[data-arg="${cf.foco ?? ''}"]`) || $('#folha .cf-pal') : null;
+  if (b) b.focus();
+}
+// Fotos grandes (12 MP) deixam a leitura lenta e pesam na memória: o lado maior fica em até 2.000 px. Foto pequena (de
+// mensagem, recortada) é ampliada até 2 vezes: letra miúda o leitor erra muito.
+function reduzirFoto(bmp) {
+  const lado = Math.max(bmp.width, bmp.height), esc2 = Math.min(2, 2000 / lado);
+  if (Math.abs(esc2 - 1) < 0.05) return bmp;
+  const c = document.createElement('canvas'); c.width = Math.round(bmp.width * esc2); c.height = Math.round(bmp.height * esc2);
+  c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height);
+  return c;
+}
+// Endireita e, para a leitura, tira a cor: cada ponto fica com o canal mais claro, então o grifo de marca-texto (amarelo,
+// verde, rosa, azul) vira papel e a letra preta continua preta. A cópia com cor (corCf) é a que aparece e a que acha o grifo.
+let corCf = null;
+function endireitarCf(fonte) {
+  const r = LF.endireitarCanvas(fonte), cor = r.canvas, c = document.createElement('canvas');
+  c.width = cor.width; c.height = cor.height;
+  const ctx = c.getContext('2d', { willReadFrequently: true }); ctx.drawImage(cor, 0, 0);
+  const img = ctx.getImageData(0, 0, c.width, c.height), d = img.data;
+  for (let i = 0; i < d.length; i += 4) { const m = Math.max(d[i], d[i + 1], d[i + 2]); d[i] = d[i + 1] = d[i + 2] = m; }
+  ctx.putImageData(img, 0, 0);
+  if (corCf) corCf.width = 0;
+  corCf = cor;
+  return { canvas: c, graus: r.graus };
+}
+async function lerFotoCf(arquivo) {
+  const n = V.nova; if (!n || !n.foto || n.foto.lendo || !CF) return;
+  soltarFoto();
+  n.foto = { ...CF.novoEstado(n.livro), pagina: n.foto.pagina, lendo: true }; redesenharNova();
+  const erro = (codigo) => { if (V.nova !== n) return; n.foto = { ...CF.novoEstado(n.livro), erro: codigo }; redesenharNova(); };
+  if (arquivo.type && !arquivo.type.startsWith('image/')) return erro('imagem');
+  if (arquivo.size > 40 * 1024 * 1024) return erro('grande');   // acima disso o aparelho pode travar ao abrir a foto
+  let bmp, fonte;
+  try { bmp = await createImageBitmap(arquivo, { imageOrientation: 'from-image' }); fonte = reduzirFoto(bmp); } catch (e) { return erro('imagem'); }
+  if (fonte !== bmp) bmp.close();
+  progressoCf = (m) => {
+    if (!m || m.status !== 'recognizing text' || V.nova !== n || !n.foto.lendo) return;
+    n.foto.progresso = m.progress || 0; const el = $('#folha .cf-lendo');
+    if (el) el.lastChild.textContent = t('app.cfoto.lendo', { pct: num(Math.round(n.foto.progresso * 100)) });
+  };
+  let r;
+  try {
+    if (!leitorCf) { const p = LF.criarLeitor(linguaAtual(), { aoProgresso: (m) => progressoCf && progressoCf(m), endireitar: endireitarCf }); leitorCf = p; p.catch(() => { if (leitorCf === p) leitorCf = null; }); }
+    const leitor = await leitorCf;
+    r = await leitor.ler(fonte);
+  } catch (e) {   // o leitor não abriu: a foto (sem endireitar) fica na memória só para a IA poder tentar
+    try { const c = document.createElement('canvas'); c.width = fonte.width; c.height = fonte.height; c.getContext('2d').drawImage(fonte, 0, 0); fotoCf = c; } catch (e2) { /* sem foto: sem IA */ }
+    if (fonte.close) fonte.close(); else if (fonte !== fotoCf) { fonte.width = 0; }
+    return erro('leitor');
+  }
+  if (fonte.close) fonte.close(); else if (fonte !== r.imagem) fonte.width = 0;
+  const cor = corCf; corCf = null; r.imagem.width = 0;   // a cópia sem cor só serviu à leitura
+  if (V.nova !== n || !cor) { if (cor) cor.width = 0; return; }
+  const w = cor.width, h = cor.height;
+  let achadas = new Set();
+  try { achadas = CF.trechoJaMarcado(cor.getContext('2d', { willReadFrequently: true }).getImageData(0, 0, w, h).data, w, h, r.linhas); } catch (e) { /* sem grifo achado: a pessoa marca */ }
+  fotoCf = cor;
+  n.foto = CF.comLeitura(n.foto, { linhas: r.linhas, largura: w, altura: h, achadas });
+  redesenharNova();   // erro 'vazia': a foto fica na memória só para a pessoa poder escolher "Tentar com a IA"
+}
+// Põe a foto (canvas) no lugar e liga o gesto. O canvas é o mesmo objeto em memória; só muda de lugar a cada desenho.
+function montarFoto() {
+  const cf = V.nova && V.nova.foto, caixa = $('#cfFoto'), palco = $('#cfPalco');
+  if (!cf || !caixa || !palco || !fotoCf) return;
+  fotoCf.classList.add('cf-canvas'); fotoCf.setAttribute('aria-hidden', 'true');
+  $('#cfQuadro').prepend(fotoCf);
+  ajustarFoto();
+  const ponto = (ev) => { const b = $('#cfQuadro').getBoundingClientRect(); return [((ev.clientX - b.left) * cf.largura) / b.width, ((ev.clientY - b.top) * cf.altura) / b.height]; };
+  const folga = () => { const hs = cf.linhas.flatMap((l) => l.palavras).map((p) => p.caixa.h).sort((a, b) => a - b); return (hs[Math.floor(hs.length / 2)] || 20) * 0.6; };
+  const svg = $('#cfMarcas'), vivo = $('#cfVivo'), textoVivo = $('#cfTextoVivo');
+  const pintar = (previa, sobre) => {
+    svg.innerHTML = T.cfMarcasSvg(cf, previa, sobre);
+    if (previa) { const r = CF.resumo({ ...cf, marcadas: previa }); vivo.textContent = r.n ? t('app.cfoto.marcadas', { n: num(r.n) }, r.n) : t('app.cfoto.nada'); if (textoVivo) textoVivo.textContent = r.texto; }
+  };
+  palco.onpointerdown = (ev) => {
+    if (ev.button > 0 || !ev.isPrimary) return;
+    const [x, y] = ponto(ev), id = CF.palavraNoPonto(cf.linhas, x, y, folga()); if (id == null) return;
+    ev.preventDefault(); palco.setPointerCapture(ev.pointerId);
+    arrastoCf = { inicio: id, previa: CF.arrastoAte(cf.linhas, cf.marcadas, id, id) }; pintar(arrastoCf.previa);
+  };
+  palco.onpointermove = (ev) => {
+    const [x, y] = ponto(ev);
+    if (!arrastoCf) { if (ev.pointerType === 'mouse') pintar(null, CF.palavraNoPonto(cf.linhas, x, y, folga())); return; }   // prévia mais clara antes de apertar
+    const id = CF.palavraNoPonto(cf.linhas, x, y, folga() * 3); if (id == null) return;
+    arrastoCf.previa = CF.arrastoAte(cf.linhas, cf.marcadas, arrastoCf.inicio, id); pintar(arrastoCf.previa);
+  };
+  const soltar = () => {
+    if (!arrastoCf) return;
+    cf.marcadas = arrastoCf.previa; cf.ancora = null; arrastoCf = null; cf.achado = false; fimDoGesto(cf);
+    redesenharNova();
+  };
+  palco.onpointerup = soltar; palco.onpointercancel = () => { arrastoCf = null; pintar(null); };
+  palco.onpointerleave = (ev) => { if (!arrastoCf && ev.pointerType === 'mouse') pintar(null); };
+}
+// Mostra só o recorte em volta do texto, o maior que couber; o quadro (foto + marcas) anda junto, então o toque continua certo.
+function ajustarFoto() {
+  const cf = V.nova && V.nova.foto, caixa = $('#cfFoto'), palco = $('#cfPalco'), quadro = $('#cfQuadro');
+  if (!cf || !caixa || !palco || !quadro || !cf.largura) return;
+  const r = CF.recorteDoTexto(cf.linhas, cf.largura, cf.altura), k = Math.min(palco.clientWidth / r.w, palco.clientHeight / r.h) || 0;
+  caixa.style.width = Math.floor(r.w * k) + 'px'; caixa.style.height = Math.floor(r.h * k) + 'px';
+  Object.assign(quadro.style, { width: cf.largura * k + 'px', height: cf.altura * k + 'px', left: -r.x * k + 'px', top: -r.y * k + 'px' });
+}
+addEventListener('resize', () => ajustarFoto());
+// A folha fechou ou passou a mostrar outra coisa: a foto e o texto lido somem da memória, e o leitor é encerrado.
+new MutationObserver(() => {
+  const f = $('#folha'); if (!f) return;
+  if (f.classList.contains('on') && f.querySelector('.cf')) return;
+  if (fotoCf || leitorCf || (V.nova && V.nova.foto)) { soltarFoto(); encerrarLeitorCf(); if (V.nova && V.nova.foto) V.nova = null; }
+}).observe($('#folha'), { attributes: true, attributeFilter: ['class'], childList: true });
+// ---------- a IA na citação por foto (#812, etapa 2b) ----------
+// Opcional e sempre depois do aviso. O recorte (só a área do trecho, JPEG) é feito aqui e vai no pedido; não é guardado em lugar nenhum
+// (nem aqui, nem no servidor). O texto da IA nunca vai para o registro de erros. Sem login (só o app de exemplo) não há IA.
+async function iaAbrir() {
+  const n = V.nova, cf = n && n.foto; if (!cf || !fotoCf || (cf.ia && cf.ia.estado === 'enviando')) return;
+  if (!comBanco() || !acesso.sessao) return aviso(t('app.cfoto.ia_sem_conta'));
+  const ia = { estado: 'aviso' }; cf.ia = ia; redesenharNova();
+  try {
+    const r = await consentimentosDoBanco(acesso);
+    if (V.nova !== n || cf.ia !== ia) return;
+    if (r && r.menor) { cf.ia = { estado: 'erro', codigo: 'menor' }; return redesenharNova(); }
+    ia.aceitou = !!(r && r.recursos && r.recursos.ia && r.recursos.ia.ativo); redesenharNova();
+  } catch (e) { /* sem saber: aceitou fica sem valor e a tela mostra o aceite, como se não tivesse aceitado */ }
+}
+async function iaEnviar() {
+  const n = V.nova, cf = n && n.foto, ia = cf && cf.ia; if (!cf || !fotoCf || !ia || ia.estado !== 'aviso' || ia.ocupado) return;
+  ia.ocupado = true; redesenharNova();
+  const sair = (codigo, extra) => { if (V.nova === n && cf.ia === ia) { cf.ia = { estado: 'erro', codigo, ...(extra || {}) }; redesenharNova(); } };
+  let imagem;
+  try {
+    const r = await consentimentosDoBanco(acesso);
+    if (r && r.menor) return sair('menor');
+    if (!(r && r.recursos && r.recursos.ia && r.recursos.ia.ativo)) {
+      // só aceita se a tela já mostrou o aceite; senão mostra e espera o clique
+      if (ia.aceitou === true) { ia.aceitou = false; ia.ocupado = false; return redesenharNova(); }
+      const a = await mudarConsentimento(acesso, 'ia', 'aceitar');
+      if (a && a.erro) return sair(a.erro === 'menor' ? 'menor' : 'consentimento');
+      aceitesLidos = false;
+    }
+    if (V.nova !== n || cf.ia !== ia) return;
+    const { recorteJpegBase64 } = await import('./recorte_ia.mjs');
+    imagem = await recorteJpegBase64(fotoCf, CF.recorteParaIA(cf.linhas, cf.marcadas, fotoCf.width, fotoCf.height));
+  } catch (e) { return sair(e && e.codigo === 'sessao' ? 'sessao' : e && e.message === 'recorte' ? 'leitura' : 'rede'); }
+  if (V.nova !== n || cf.ia !== ia) return;
+  const envio = { estado: 'enviando' }; cf.ia = envio; redesenharNova();
+  const ehConferir = cf.passo === 'conferir' && cf.linhas && cf.marcadas.size;
+  const rascunho = ehConferir ? CF.resumo(cf).texto.slice(0, 1000) : null;   // a leitura do aparelho serve só de pista; na falha, não há pista boa
+  let r, e = null;
+  try { r = await Promise.race([lerFotoIA(acesso, { imagem, mime: 'image/jpeg', ...(rascunho ? { rascunho } : {}) }), dormir(45000).then(() => ({ erro: 'leitura' }))]); } catch (x) { e = x; }
+  if (V.nova !== n || cf.ia !== envio) return;   // cancelou ou fechou a folha: a resposta é descartada
+  if (!e && r && typeof r.texto === 'string' && r.texto.trim()) {
+    cf.textoIA = r.texto.trim(); cf.passo = 'conferir'; cf.erro = null; cf.ia = null; return redesenharNova();
+  }
+  cf.ia = { estado: 'erro', codigo: CF.erroDaIA(r, e), max: r && r.max }; redesenharNova();
+}
+async function concluirCitacao() {
+  const n = V.nova, cf = n && n.foto; if (!cf || (!cf.linhas && cf.textoIA == null) || gravando) return;
+  const r = cf.textoIA != null ? { texto: cf.textoIA, podeConcluir: !!cf.textoIA.trim() && cf.textoIA.length <= D.TETO_CITACAO, qualidade: {} } : CF.resumo(cf);   // a IA já confere o teto no servidor
+  if (r.qualidade.erro) { cf.erro = 'ruim'; return redesenharNova(); }
+  if (!r.podeConcluir) return;
+  const pos = D.posicaoDaCitacao(n.pagina);
+  if (comBanco()) {
+    gravando = true;
+    try {
+      const res = await anotar(acesso, { livro: n.livro, tipo: 'citacao', texto: r.texto, pagina: pos.pagina, cor: n.cor || 'amarelo', origem: 'foto_app', ...(pos.posicao ? { posicao: pos.posicao } : {}) });
+      if (res.erro === 'citacao_longa') return aviso(t('app.nova.longa', { max: num(D.TETO_CITACAO) }));
+      if (res.erro) return aviso(t('app.banco.registro_falhou'));
+      V.nova = null; fecharFolha(); await fila; await lerDoBanco(); ir('mais', 'mural'); aviso(t('app.nova.guardada'));
+    } catch (e) { falhou(e); } finally { gravando = false; }
+    return;
+  }
+  const item = D.guardarNota(E, { tipo: 'citacao', livroId: n.livro, texto: r.texto, pagina: n.pagina, cor: n.cor || 'amarelo' });
+  if (!item) return aviso(t('app.banco.registro_falhou'));
+  item.origem = 'foto_app'; V.nova = null; salvar(); fecharFolha(); ir('mais', 'mural'); aviso(t('app.nova.guardada'));
+}
+document.addEventListener('change', (ev) => {
+  if (ev.target.dataset && ev.target.dataset.campo === 'cf_arquivo') { const arq = ev.target.files && ev.target.files[0]; ev.target.value = ''; if (arq) lerFotoCf(arq); }
+});
+// Lista sem arrastar: setas andam de palavra em palavra; Shift com as setas aumenta ou diminui o trecho.
+document.addEventListener('keydown', (ev) => {
+  if (!ev.target.classList || !ev.target.classList.contains('cf-pal')) return;
+  const cf = V.nova && V.nova.foto; if (!cf || !cf.linhas || !['ArrowRight', 'ArrowLeft', 'ArrowUp', 'ArrowDown', 'Home', 'End'].includes(ev.key)) return;
+  ev.preventDefault();
+  const r = CF.tecla(cf.linhas, cf.marcadas, +ev.target.dataset.arg, ev);
+  const mudou = r.marcadas !== cf.marcadas; cf.foco = r.foco;
+  if (mudou) { cf.marcadas = r.marcadas; cf.ancora = null; fimDoGesto(cf); redesenharNova(); }
+  else { $('#folha .cf-pal[tabindex="0"]')?.setAttribute('tabindex', '-1'); }
+  const b = $(`#folha .cf-pal[data-arg="${r.foco}"]`); if (b) { b.setAttribute('tabindex', '0'); b.focus(); }
+});
+function abrirNotaGuardada(id) {
+  const x = E.notas.find((k) => k.id === id); if (!x) return;
+  V.nova = { tipo: 'nota', id: x.id, livro: x.livro_id, texto: x.texto || '', pagina: x.pagina || '', cor: 'amarelo', linhas: [], escrever: true };
+  redesenharNova(true);
+}
+function abrirNova(tipo) {
+  const livros = D.todosLivros(E).filter((l) => l.status !== 'a_ler');
+  V.nova = { tipo, livro: (livros.find((l) => l.status === 'lendo') || livros[0] || {}).livro_id, cor: 'amarelo', linhas: [], texto: '', pagina: '' };
+  if (tipo === 'citacao') return abrirCitacaoFoto(V.nova);
+  abrirFolha(T.novaNota(E, V.nova));
+}
+
+// ---------- Telegram (Issue #241): um botão, sem chave nem configuração ----------
+async function lerTelegram() {
+  if (!acesso || !acesso.sessao) return;
+  try { const ligado = await C.telegramLigado(acesso); if (ligado !== tgEstado.ligado) { tgEstado.ligado = ligado; if (V.sub === 'ajustes') desenhar(); } } catch (e) { /* segue sem saber: o botão continua */ }
+}
+function esperarTelegram() {
+  clearInterval(tgTimer);
+  const fim = Date.now() + 10 * 60 * 1000;   // o código do botão vale 10 minutos
+  tgTimer = setInterval(async () => {
+    if (Date.now() > fim || !acesso || !acesso.sessao) { clearInterval(tgTimer); tgEstado.esperando = false; desenhar(); return; }
+    try {
+      if (await C.telegramLigado(acesso)) { clearInterval(tgTimer); tgEstado.ligado = true; tgEstado.esperando = false; desenhar(); if ($('#as')) abrirAssistente(); aviso(t('app.tg.ligou_agora')); }
+    } catch (e) { /* tenta de novo no próximo ciclo */ }
+  }, 3000);
+}
+document.addEventListener('visibilitychange', () => { if (!document.hidden && tgEstado.esperando) lerTelegram().then(() => { if (tgEstado.ligado) { tgEstado.esperando = false; clearInterval(tgTimer); desenhar(); if ($('#as')) abrirAssistente(); aviso(t('app.tg.ligou_agora')); } }); });
+// O código do botão do bot (?vincular=) espera a pessoa entrar; com a conta pronta, liga este chat a ela.
+async function resgatarVincular() {
+  const c = C.lerVincular();
+  if (!c || !acesso || !acesso.sessao) return;
+  C.esquecerVincular();
+  try {
+    const r = await C.entrarComCodigo(acesso, c);
+    if (r && r.ok) { tgEstado.ligado = true; aviso(t('app.tg.ligou_agora')); }
+    else aviso(t(r && r.erro === 'duas_contas' ? 'app.tg.duas_contas' : 'app.tg.codigo_invalido'));
+  } catch (e) { aviso(t('app.tg.erro')); }
+}
+// Link de cartucho: espera a pessoa entrar (guardado na aba); aí vira uma entrega nos Recebidos e a caixa já abre.
+async function resgatarCartucho() {
+  const seg = C.lerCartucho();
+  if (!seg || !acesso || !acesso.sessao || !E.cartuchos) return;
+  C.esquecerCartucho();
+  try {
+    const r = await abrirLinkCartucho(acesso, { segredo: seg });
+    if (r.erro) return aviso(t('app.cartucho.erro.' + (r.erro === 'caixa_cheia' ? 'caixa_cheia' : 'link_invalido')));
+    await lerRecebidos(); desenhar(); aviso(t('app.cartucho.link_aberto')); await ACOES.cart_abrir(r.entrega);
+  } catch (e) { aviso(t('app.cartucho.erro.link_invalido')); }
+}
+const bancoDoLink = () => (acesso && acesso.banco) || bancoPedido || C.bancoSalvo();
+const cadastroNovo = (lingua) => ({ passo: 2, nome: '', lingua: lingua || linguaAtual(), idade: null, pet: null, termos: false });
+// A pessoa tocou no link do e-mail: troca o token por sessão. Conta que já existe entra direto; conta nova faz o cadastro.
+async function entrarPeloGoogle(g) {
+  try {
+    const r = await C.entrarComSessao(g);
+    acesso = comRenovacao(r.acesso);
+    if (r.pessoa) { contaInfo = null; await lerDoBanco(); await resgatarVincular(); aviso(t('app.cad.entrou')); }
+    else V.cad = cadastroNovo(r.pessoa && r.pessoa.lingua);
+  } catch (e) { aviso(t(e.codigo === 'rede' ? 'app.banco.falhou' : 'app.cad.google_falhou')); }
+}
+// Link de confirmação do e-mail novo (#626): só vale para a mesma pessoa, já logada neste aparelho.
+async function confirmarEmailDoLink(token) {
+  if (!acesso || !(acesso.sessao || acesso.chave)) return aviso(t('app.email.abra_logado'));
+  try { await C.confirmarEmail(acesso, token); lerConta(); aviso(t('app.email.confirmado')); }
+  catch (e) { aviso(t(e.codigo === 'em_uso' ? 'app.email.em_uso' : e.codigo === 'rede' ? 'app.banco.falhou' : 'app.email.link_velho')); }
+}
+async function entrarPeloLink(l) {
+  try {
+    const r = await C.verificarLink(l);
+    acesso = comRenovacao(r.acesso);
+    if (r.pessoa) { await lerDoBanco(); await resgatarVincular(); await resgatarCartucho(); aviso(t('app.cad.entrou')); }
+    else V.cad = cadastroNovo(l.lingua || (r.pessoa && r.pessoa.lingua));
+  } catch (e) { aviso(t(e.codigo === 'rede' ? 'app.banco.falhou' : 'app.cad.link_velho')); }
+}
+
+// Aberto pelo botão do bot, dentro do Telegram: a conta ligada a este chat entra sozinha. Sem conta ligada, segue o fluxo normal.
+async function entrarPeloTelegram(link) {
+  try {
+    const r = await C.entrarPeloTelegram({ initData: link.telegram, banco: link.banco || C.bancoSalvo() });
+    if (!r) return;
+    acesso = comRenovacao(r.acesso);
+    if (r.pessoa) { tgEstado.ligado = true; await lerDoBanco(); }
+  } catch (e) { aviso(t('app.banco.falhou')); }
+}
+
+// ---------- cadastro ----------
+// Sem conta nem chave, quem abre o app vê primeiro a entrada (link por e-mail); "só ver o exemplo" vale até fechar a aba.
+const exemploEscolhido = () => { try { return sessionStorage.getItem('teste:fk_exemplo') === '1'; } catch (e) { return false; } };
+// ---------- Assistente do primeiro login (#690) ----------
+function abrirAssistente(passo) {
+  if (!acesso || !acesso.sessao) return;
+  V.as = V.as || { passo: 5, meta: E.meta_ano ? { tipo: E.meta_ano.tipo, valor: E.meta_ano.meta } : { tipo: 'livros', valor: '' } };
+  if (passo) V.as.passo = Math.min(Math.max(passo, 5), AS.TOTAL);
+  let el = $('#as'); if (!el) { el = document.createElement('div'); el.id = 'as'; el.className = 'cad as'; $('#app').append(el); }
+  el.innerHTML = AS.htmlPasso(V.as.passo, { nome: E.pessoa.nome, meta: V.as.meta, pet: AS.lerDestino() === 'console', tg: tgEstado,
+    fez: { roteiro: (E.roteiros || []).length > 0, meta: !!E.meta_ano, tg: !!tgEstado.ligado } }, t, num);
+  AS.guardarPasso(V.as.passo); atualizarPilula(); el.scrollTop = 0;
+}
+function irPassoAssistente(n) { if (n > AS.TOTAL) return ACOES.as_fim(); abrirAssistente(Math.max(n, 5)); }
+// A pessoa vai montar o roteiro (ou importar): o assistente fecha, guarda o próximo passo e a pílula volta ao assistente quando ela quiser.
+function saidaDoAssistente(proximo) { V.as.passo = proximo; AS.guardarPasso(proximo); const el = $('#as'); if (el) el.remove(); atualizarPilula(); }
+function atualizarPilula() {
+  const velha = $('#asPill'), p = AS.lerPasso(), quer = !!(p && !$('#as') && !$('#cad') && acesso && acesso.sessao && E && E.pessoa && E.pessoa.cadastrado !== false);
+  if (velha) velha.remove();
+  if (quer) $('#app').insertAdjacentHTML('beforeend', AS.pilula(p, t));
+}
+function abrirCadastro() {
+  V.cad = V.cad || { passo: 1, modo: 'entrar', nome: '', apelido: '', lingua: linguaAtual(), idade: null, pet: null, termos: false };
+  let el = $('#cad'); if (!el) { el = document.createElement('div'); el.id = 'cad'; el.className = 'cad'; $('#app').append(el); }
+  const c = V.cad, passos = `<div class="as-topo"><div class="passos" role="img" aria-label="${c.passo}/${AS.TOTAL}">${Array.from({ length: AS.TOTAL }, (_, i) => `<i class="${i < c.passo ? 'on' : ''}"></i>`).join('')}</div><button class="as-ajuda" data-acao="as_ajuda" aria-label="${esc(t('app.assistente.ajuda_rotulo'))}">?</button></div>`;
+  const h1 = (k) => `<h1>${esc(t(k))}</h1>`;
+  el.innerHTML = ({
+    1: `<button class="as-ajuda as-ajuda-solta" data-acao="as_ajuda" aria-label="${esc(t('app.assistente.ajuda_rotulo'))}">?</button><div class="logo"><p class="word">FlipKin</p><span class="bars"><i></i><i></i><i></i><i></i></span></div><p class="lema">${esc(t('app.cad.lema'))}</p>
+      <h1 class="grande">${esc(t(c.modo === 'registrar' ? 'app.cad.chamada' : 'app.cad.entrar_titulo'))}</h1><p class="fraco">${esc(t(c.modo === 'registrar' ? 'app.cad.sub' : 'app.cad.entrar_sub'))}</p>
+      ${sessaoCaiu && !c.enviado ? `<div class="aviso-lcd" role="status">${esc(t('app.cad.sessao_caiu'))}</div>` : ''}
+      ${c.enviado ? `<div class="aviso-lcd" role="status">${esc(t('app.cad.link_enviado'))}</div>` : `<button class="btn cheio" data-alvo="entrar_google" data-acao="cad_google"><span class="g-selo"><svg class="g-logo" viewBox="0 0 48 48" width="22" height="22" aria-hidden="true" focusable="false"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.5 5.8c4.4-4.1 7.1-10.1 7.1-17.5z"/><path fill="#FBBC05" d="M10.5 28.7c-.5-1.4-.8-3-.8-4.7s.3-3.3.8-4.7l-7.9-6.1C.9 16.4 0 20.1 0 24s.9 7.6 2.6 10.8l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.5-5.8c-2.1 1.4-4.9 2.3-8.4 2.3-6.3 0-11.6-4.1-13.5-9.8l-7.9 6.1C6.5 42.6 14.6 48 24 48z"/></svg></span>${esc(t(c.modo === 'registrar' ? 'app.cad.google_criar' : 'app.cad.google'))}</button><button class="btn cheio ghost" data-alvo="entrar_modo" data-acao="cad_modo" data-arg="${c.modo === 'registrar' ? 'entrar' : 'registrar'}">${esc(t(c.modo === 'registrar' ? 'app.cad.ja_tenho' : 'app.cad.criar_conta'))}</button>
+      <p class="ou" aria-hidden="true"><span>${esc(t('app.cad.ou'))}</span></p>
+      <label class="campo" data-alvo="entrar_email"><span class="rot">${esc(t('app.cad.email'))}</span><input class="lcdin" data-campo="cad_email" type="email" autocomplete="email" inputmode="email"></label>
+      <p class="fraco">${esc(t('app.cad.email_ajuda'))}</p>
+      <button class="btn cheio ghost" data-acao="cad_email">${esc(t(c.modo === 'registrar' ? 'app.cad.receber_link_criar' : 'app.cad.receber_link'))}</button>`}
+      <button class="cad-exemplo" data-acao="cad_exemplo">${esc(t('app.cad.ver_exemplo'))}</button>`,
+    2: `${passos}${h1('app.cad.sobre')}
+      <label class="campo" data-alvo="nome"><span class="rot">${esc(t('app.cad.nome'))}</span><input class="lcdin" data-campo="cad_nome" value="${esc(c.nome)}"></label>
+      <label class="campo" data-alvo="apelido"><span class="rot">${esc(t('app.perfil.apelido'))} · ${esc(t('app.assistente.opcional'))}</span><input class="lcdin" data-campo="cad_apelido" value="${esc(c.apelido)}" maxlength="20" autocapitalize="off" autocomplete="off" spellcheck="false"><small class="fraco" id="cadApelidoMsg" role="status">${esc(t('app.perfil.apelido_dica'))}</small></label>
+      <div class="campo" data-alvo="lingua"><span class="rot">${esc(t('app.ajustes.lingua'))}</span><div class="seg">${[['pt', 'PORTUGUÊS'], ['en', 'ENGLISH'], ['es', 'ESPAÑOL']].map(([k, n]) => `<button aria-pressed="${c.lingua === k}" data-acao="cad_lingua" data-arg="${k}">${n}</button>`).join('')}</div></div>
+      <div class="campo" data-alvo="idade"><span class="rot">${esc(t('app.cad.idade'))}</span><div class="seg"><button aria-pressed="${c.idade === 'adulto'}" data-acao="cad_idade" data-arg="adulto">${esc(t('app.cad.adulto'))}</button><button aria-pressed="${c.idade === 'menor'}" data-acao="cad_idade" data-arg="menor">${esc(t('app.cad.menor'))}</button></div></div>
+      ${c.idade === 'menor' ? `<div class="aviso-lcd">${esc(t('app.cad.menor_texto'))}</div>` : ''}
+      <button class="btn cheio" data-acao="cad_passo" data-arg="3" ${c.idade === 'adulto' && c.nome.trim() && (!c.apelido || apelidoValido(c.apelido)) ? '' : 'disabled'}>${esc(t('app.geral.continuar'))}</button>`,
+    3: `${passos}${h1('app.cad.quer_pet')}<p class="fraco">${esc(t('app.cad.quer_pet_texto'))}</p>
+      <div class="escolha" data-alvo="pet"><button aria-pressed="${c.pet === true}" data-acao="cad_pet" data-arg="1"><canvas class="mini-lcd" width="88" height="64"></canvas><b>${esc(t('app.cad.quero_pet'))}</b><small>${esc(t('app.cad.quero_pet_sub'))}</small></button>
+      <button aria-pressed="${c.pet === false}" data-acao="cad_pet" data-arg="0"><b>${esc(t('app.cad.so_leitura'))}</b><small>${esc(t('app.cad.so_leitura_sub'))}</small></button></div>
+      <button class="btn cheio" data-acao="cad_passo" data-arg="4" ${c.pet === null ? 'disabled' : ''}>${esc(t('app.geral.continuar'))}</button>`,
+    4: `${passos}${h1('app.cad.combinado')}<section class="cartao"><p>${esc(t('app.cad.lgpd_1'))}</p><p>${esc(t('app.cad.lgpd_2'))}</p><p>${esc(t('app.cad.lgpd_3'))}</p></section>
+      <label class="linha" data-alvo="termos"><input type="checkbox" data-campo="cad_termos" ${c.termos ? 'checked' : ''}> <span>${esc(t('app.cad.aceito'))}<a href="https://flipkin.com.br/termos.html?lang=${esc(c.lingua)}" target="_blank" rel="noopener">${esc(t('app.cad.aceito_termos_link'))}</a>${esc(t('app.cad.aceito_e'))}<a href="https://flipkin.com.br/privacidade.html?lang=${esc(c.lingua)}" target="_blank" rel="noopener">${esc(t('app.cad.aceito_link'))}</a>.</span></label>
+      <button class="btn cheio" data-acao="cad_fim">${esc(t('app.cad.comecar'))}</button>`,
+  })[c.passo] + (c.passo > 1 ? `<button class="btn ghost sm sem-borda" data-acao="cad_passo" data-arg="${c.passo - 1}">${esc(t('app.geral.voltar'))}</button>` : '');
+  pintarMini();
+}
+
+// Página do cartucho (#587, #634): V.capa guarda a posição (frente | verso | aberta) e se a pessoa está escolhendo a arte do encarte.
+const naPaginaDoCartucho = () => V.aba === 'roteiro' && V.sub === 'cartucho';
+const redesenharCartucho = () => { if (naPaginaDoCartucho()) desenhar(true); };
+function poseDaCapinha(pose) {
+  const antes = V.capa.pose; V.capa.pose = pose;
+  const c = document.querySelector('.cartucho-pg .capinha'); if (!c) return;
+  c.dataset.pose = pose; reiniciarGiro(c); ajustarCapinhas(c);
+  if (pose === 'aberta') { marcarDica(localStorage); V.capa.dica = false; c.removeAttribute('data-dica'); }   // já achou como abrir
+  if ((antes === 'aberta') !== (pose === 'aberta')) som(pose === 'aberta' ? 'capa_abre' : 'capa_fecha');
+  c.querySelectorAll('[data-acao="capinha_pose"]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.arg === pose)));
+}
+
+// ---------- cliques ----------
+// "Buscando o país…" (#905) some quando a IA responde ou falha.
+const tirarEsperaPais = () => document.querySelectorAll('[data-pais-espera]').forEach((x) => x.remove());
+const ACOES = {
+  sinopse_abrir: () => { const c = document.querySelector('.sinopse-caixa'), b = c?.querySelector('.sinopse-mais'); if (!c || !b) return; const abrir = c.classList.contains('recolhida'); c.classList.toggle('recolhida', !abrir); b.setAttribute('aria-expanded', String(abrir)); b.setAttribute('aria-label', abrir ? b.dataset.ariaFechar : b.dataset.ariaAbrir); },
+  // "Não é essa capa" (#628): a escolha vale só para esta pessoa; nada sobe, só se escolhe entre capas das duas fontes.
+  capa_errada: (a) => { const l = D.livro(E, a); if (!l || !comBanco()) return; V.capaOpc = { id: a, busca: [l.titulo, l.autor].filter(Boolean).join(' '), carregando: true, ok: true, opcoes: [], pessoal: !!l.capa_pessoal }; abrirFolha(T.capaOpcoes(V.capaOpc)); buscarOpcoesDeCapa(); },
+  capa_buscar: () => { if (!V.capaOpc) return; const c = document.querySelector('#folha #capa-busca'); if (c) V.capaOpc.busca = c.value; V.capaOpc.carregando = true; abrirFolha(T.capaOpcoes(V.capaOpc)); buscarOpcoesDeCapa(); },
+  capa_pick: (a) => { const o = V.capaOpc?.opcoes[+a]; if (o) gravarCapa(o.url, false); },
+  capa_sem: () => gravarCapa(null, true),
+  capa_auto: () => gravarCapa(null, false),
+  ir: (a) => ir(a), sub: (a) => ir('mais', a), filtro: (a) => { V.filtro = a; desenhar(); }, fmural: (a) => { V.filtroMural = a; desenhar(); }, ano: (a) => { V.ano = a; desenhar(); },
+  rot: (a) => { const r = D.roteiro(E, a); V.rot = a; if (r && E.console.pilhas) { V.capa = { pose: (r.cartucho.encarte ? 'frente' : 'aberta'), escolhendo: false, dica: dicaPendente(localStorage) }; V.sub = 'cartucho'; } desenhar(); }, livro: (a) => {
+    abrirFolha(T.fichaLivro(E, a));
+    if (!comBanco()) return;
+    // Ano e sinopse chegam depois da ficha abrir (#537); se a pessoa já fechou ou abriu outro livro, o lugar não existe mais e nada acontece.
+    const lugar = () => [...document.querySelectorAll('[data-ficha]')].find((x) => x.dataset.ficha === a);
+    fichaDoLivro(acesso, a, linguaAtual()).then((f) => {
+      { const lv0 = D.livro(E, a); if (lv0) lv0.capa_pessoal = f && f.capa_pessoal || null; }   // a ficha diz se a capa é escolha da pessoa (para oferecer "usar a automática")
+      if (f && f.capa) {   // capa nova do Google Books: vale já na ficha aberta e nas listas, sem recarregar
+        const lv = D.livro(E, a); if (lv) { lv.capa = f.capa; lv.capa_fonte = 'googlebooks'; const m = document.querySelector('#folha .capa-mini'); if (m) m.outerHTML = T.capaMini(a, 70, 96, lv); desenhar(); }
+      }
+      // País do autor pela IA (#801): a obra acabou de ganhar país; a ficha aberta e o Mapa já mostram, sem recarregar.
+      if (f && f.pais_autor_ia) { const lv = D.livro(E, a); if (lv && !lv.pais_autor) { lv.pais_autor = f.pais_autor_ia; lv.pais = f.pais_autor_ia; lv.pais_autor_fonte = 'ia'; if (lugar()) abrirFolha(T.fichaLivro(E, a)); desenhar(); } }
+      const l = lugar(); if (l) l.innerHTML = T.fichaExtra(f);
+      tirarEsperaPais();
+    }).catch(() => { const l = lugar(); if (l) l.innerHTML = ''; tirarEsperaPais(); });
+  }, fechar: () => fecharFolha(),
+  status: (a) => { const [id, s] = a.split(':'); if (comBanco()) return mudarStatusBanco(id, s); D.mudarStatus(E, id, s); salvar(); fecharFolha(); desenhar(); aviso(t('app.estante.atualizada')); },
+  // Ordem do roteiro (#598): a tela muda NA HORA (otimista) e o banco é avisado em seguida, uma troca de cada vez e na ordem dos toques.
+  // Se o banco recusar ou falhar, a tela volta ao que o banco tem. A rolagem não se mexe.
+  mover: (a) => {
+    const [id, i, d] = a.split(':');
+    if (!comBanco()) { if (D.mover(E, id, +i, +d)) { salvar(); desenhar(true); } return; }
+    const l = D.roteiro(E, id).estado_app.livros[+i]; if (!l) return;
+    const livro = l.livro_id;
+    if (!D.mover(E, id, +i, +d)) return;
+    desenhar(true);
+    pendentesMover++;
+    filaMover = filaMover.then(async () => {
+      let sync = false;
+      try { const r = await moverLivro(acesso, { livro, delta: +d }); if (r.erro) { sync = true; if (r.erro !== 'nao_pode_mover') aviso(t('app.banco.registro_falhou')); } } catch (e) { sync = true; falhou(e); }
+      pendentesMover--;
+      if (sync || !pendentesMover) await reler(true);   // sem erro, relê só quando a fila esvazia (para não desfazer toques que ainda estão a caminho)
+    });
+  },
+  // Editor do roteiro (só web)
+  editar_roteiro: (a) => { const r = D.roteiro(E, a); V.ed = { id: a, nome: r.nome || '', prazo: r.estado_app.painel.meta || '', incluir: [], tipo: r.tipo || 'leitura', materia: r.materia || '', curso: r.curso || '', semestre: r.semestre || '',
+    unidades: Object.fromEntries(r.estado_app.livros.map((l) => [l.livro_id, { unidade: l.secao || '', de: l.pag_de ? String(l.pag_de) : '', ate: l.pag_ate ? String(l.pag_ate) : '' }])) }; abrirFolha(T.editarRoteiro(E, V.ed)); },
+  ed_marcar: (a) => { const i = V.ed.incluir.indexOf(a); if (i < 0) V.ed.incluir.push(a); else V.ed.incluir.splice(i, 1); },
+  ed_tirar: async (a) => {
+    if (!comBanco() || gravando) return; gravando = true;
+    try { const r = await tirarDoRoteiro(acesso, { livro: a }); if (r.erro) aviso(t('app.editor.recusado')); else { await reler(); abrirFolha(T.editarRoteiro(E, V.ed)); } } catch (e) { falhou(e); } finally { gravando = false; }
+  },
+  ed_salvar: async () => {
+    // Antes de gravar: intervalo só vale com os dois lados, inteiros e na ordem (#473).
+    if (V.ed && V.ed.tipo === 'estudo' && comBanco() && Object.values(V.ed.unidades || {}).some((u) => (!!u.de !== !!u.ate) || (u.de && +u.ate < +u.de) || (u.de && +u.de < 1))) return aviso(t('app.editor.intervalo_invalido'));
+    const ed = V.ed; if (!ed || gravando) return;
+    if (!ed.nome.trim()) return marcarErro('[data-campo="ed_nome"]', t('app.editor.sem_nome'));
+    if (!comBanco()) { const r = D.editarRoteiro(E, ed.id, ed); if (r.erro) return aviso(t(r.erro === 'prazo_passado' ? 'app.banco.prazo_passado' : 'app.editor.sem_nome')); salvar(); fecharFolha(); desenhar(); return aviso(t('app.editor.salvo')); }
+    if (comBanco() && ed.tipo === 'estudo' && !ed.materia.trim()) return aviso(t('app.editor.sem_materia'));
+    gravando = true;
+    try {
+      let r = await editarRoteiroNoBanco(acesso, { roteiro: ed.id, nome: ed.nome.trim(), prazo: ed.prazo || null });
+      if (!r.erro) r = await mudarTipoRoteiro(acesso, { roteiro: ed.id, tipo: ed.tipo, materia: ed.materia.trim() || null, curso: ed.curso.trim() || null, semestre: ed.semestre.trim() || null });
+      if (!r.erro && ed.tipo === 'estudo') r = await gravarUnidades(ed);
+      if (!r.erro && ed.incluir.length) r = await incluirNoRoteiro(acesso, { roteiro: ed.id, livros: ed.incluir });
+      if (r.erro) { aviso(t(r.erro === 'prazo_passado' ? 'app.banco.prazo_passado' : 'app.editor.recusado')); if (r.erro !== 'prazo_passado') await reler(); return; }
+      await reler(); fecharFolha(); aviso(t('app.editor.salvo'));
+    } catch (e) { falhou(e); } finally { gravando = false; }
+  },
+  // Perfil (só web)
+  // Cartuchos compartilhados (#443)
+  cart_enviar_abrir: (a) => { if (!comBanco()) return; V.cart = { rot: a, codigo: '', modo: 'vazio', trechos: [] }; abrirFolha(T.enviarCartucho(E, V.cart)); },
+  cart_trecho: (a) => {
+    if (!V.cart) return; const l = V.cart.trechos = V.cart.trechos || [], i = l.indexOf(a);
+    if (i >= 0) l.splice(i, 1); else if (l.length < T.TRECHOS_MAX) l.push(a);
+    abrirFolha(T.enviarCartucho(E, V.cart));
+  },
+  cart_modo: (a) => { if (!V.cart) return; V.cart.modo = a; abrirFolha(T.enviarCartucho(E, V.cart)); },
+  cart_enviar: async () => {
+    const c = V.cart; if (!c || gravando || !comBanco()) return;
+    if (!c.codigo.trim()) return marcarErro('[data-campo="cart_codigo"]', t('app.cartucho.sem_codigo'));
+    gravando = true;
+    try {
+      const r = await enviarCartucho(acesso, { codigo: c.codigo.trim(), roteiro: c.rot, modo: c.modo, ...T.trechosParaEnvio(c) });
+      if (r.erro) return aviso(t('app.cartucho.erro.' + (['codigo_invalido', 'ja_enviado', 'roteiro_nao_concluido', 'muitos_envios', 'caixa_cheia', 'roteiro_nao_encontrado', 'trecho_longo', 'trecho_nao_encontrado', 'trechos'].includes(r.erro) ? r.erro : 'geral')));
+      fecharFolha(); aviso(t('app.cartucho.enviado'));
+    } catch (e) { falhou(e); } finally { gravando = false; }
+  },
+  // Envio por link: gera o segredo (só aparece agora), monta o endereço com ?r2=1 e deixa copiar ou compartilhar.
+  cart_link: async () => {
+    const c = V.cart; if (!c || gravando || !comBanco()) return;
+    gravando = true;
+    try {
+      const r = await criarLinkCartucho(acesso, { roteiro: c.rot, modo: c.modo, ...T.trechosParaEnvio(c) });
+      if (r.erro) return aviso(t('app.cartucho.erro.' + (['muitos_links', 'roteiro_nao_concluido', 'roteiro_nao_encontrado', 'trecho_longo', 'trecho_nao_encontrado', 'trechos'].includes(r.erro) ? r.erro : 'geral')));
+      const url = `${location.origin}${location.pathname}?r2=1#cartucho=${r.segredo}`;
+      abrirFolha(T.linkFolha(url, r.expira_em));
+    } catch (e) { falhou(e); } finally { gravando = false; }
+  },
+  cart_link_copiar: async (a) => {
+    try { await navigator.clipboard.writeText(a); aviso(t('app.cartucho.link_copiado')); } catch (e) { const i = $('[data-campo="cart_url"]'); if (i) { i.focus(); i.select(); } }
+  },
+  cart_link_enviar: async (a) => {
+    try { if (navigator.share) await navigator.share({ title: 'FlipKin', url: a }); else await ACOES.cart_link_copiar(a); } catch (e) { /* a pessoa fechou a folha de compartilhar */ }
+  },
+  cart_links: async () => {
+    if (!comBanco() || gravando) return; gravando = true;
+    try { const r = await linksCartucho(acesso); abrirFolha(T.linksFolha((r && r.links) || [])); } catch (e) { falhou(e); } finally { gravando = false; }
+  },
+  cart_link_cancelar: async (a) => {
+    if (!comBanco() || gravando) return; gravando = true;
+    try {
+      const r = await cancelarLinkCartucho(acesso, { link: a }); if (r.erro) aviso(t('app.cartucho.erro.geral')); else aviso(t('app.cartucho.link_cancelado'));
+      abrirFolha(T.linksFolha(((await linksCartucho(acesso)) || {}).links || []));
+    } catch (e) { falhou(e); } finally { gravando = false; }
+  },
+  // Estante vazia (#518): receber um cartucho colando o link (…#cartucho=…) ou o código de 64 letras e números.
+  receber_abrir: () => { if (!comBanco()) return; V.rc = { texto: '' }; abrirFolha(T.receberFolha(V.rc)); },
+  receber_ok: async () => {
+    if (!comBanco() || gravando || !V.rc) return;
+    const m = String(V.rc.texto || '').toLowerCase().match(/[0-9a-f]{64}/);
+    if (!m) return aviso(t('app.cartucho.erro.link_invalido'));
+    gravando = true;
+    try {
+      const r = await abrirLinkCartucho(acesso, { segredo: m[0] });
+      if (r.erro) return aviso(t('app.cartucho.erro.' + (r.erro === 'caixa_cheia' ? 'caixa_cheia' : 'link_invalido')));
+      fecharFolha(); V.rc = null; await lerRecebidos(); desenhar(); aviso(t('app.cartucho.link_aberto')); await ACOES.cart_abrir(r.entrega);
+    } catch (e) { falhou(e); } finally { gravando = false; }
+  },
+  cart_codigo: async () => {
+    if (!comBanco() || gravando) return; gravando = true;
+    try { abrirFolha(T.meuCodigo(await codigoDeAmigo(acesso))); } catch (e) { falhou(e); } finally { gravando = false; }
+  },
+  cart_recebidos: async () => {
+    if (!comBanco() || gravando) return; gravando = true;
+    try { await lerRecebidos(); abrirFolha(T.recebidosFolha(recebidos)); } catch (e) { falhou(e); } finally { gravando = false; }
+  },
+  cart_abrir: async (a) => {
+    if (!comBanco() || gravando) return; gravando = true;
+    try {
+      const r = await verCartucho(acesso, { entrega: a });
+      if (r.erro) { aviso(t('app.cartucho.nao_achou')); await lerRecebidos(); abrirFolha(T.recebidosFolha(recebidos)); return; }
+      V.caixa = { id: a, de_nome: r.de_nome, pacote: r.pacote, som: V.caixa ? V.caixa.som : true, cancelar: null };
+      abrirFolha(T.caixaFolha(E, V.caixa, textos, false));
+    } catch (e) { falhou(e); } finally { gravando = false; }
+  },
+  cart_som: () => { const c = V.caixa; if (!c) return; c.som = c.som === false; abrirFolha(T.caixaFolha(E, c, textos, false)); },
+  cart_caixa_abrir: () => {
+    const c = V.caixa; if (!c) return;
+    const raiz = $('#folha'), reduz = !!(globalThis.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+    const botao = $('#cxAbrir'); if (botao) botao.disabled = true;
+    c.cancelar = abrirCaixa(raiz, { estado: c.pacote.estado_arte === 'em_andamento' ? 'andamento' : c.pacote.estado_arte, som: c.som !== false, reduz, aoTerminar: () => {
+      if (!V.caixa || V.caixa !== c || !$('#cxPalco')) return; abrirFolha(T.caixaFolha(E, c, textos, true)); aviso(t('app.cartucho.caixa_aberta')); } });
+  },
+  cart_aceitar: async (a) => {
+    if (!comBanco() || gravando) return; gravando = true;
+    try {
+      const r = await aceitarCartucho(acesso, { entrega: a });
+      if (r.erro) { aviso(t(r.erro === 'todos_ja_em_roteiro' ? 'app.cartucho.todos_em_roteiro' : 'app.cartucho.nao_achou')); await lerRecebidos(); abrirFolha(T.recebidosFolha(recebidos)); return; }
+      await reler(); await lerRecebidos(); fecharFolha();
+      aviso(t('app.cartucho.guardado') + (r.ficaram_de_fora ? ' ' + t('app.cartucho.fora', { n: r.ficaram_de_fora }) : ''));
+    } catch (e) { falhou(e); } finally { gravando = false; }
+  },
+  cart_recusar: (a) => recusarEntrega(a, false),
+  cart_bloquear: (a) => recusarEntrega(a, true),
+  licencas: () => abrirFolha(T.licencas()),
+  privacidade: () => abrirFolha(T.privacidadeFolha(E)),
+  // Apagar a conta e os dados (#178): confirma digitando a palavra; apaga no servidor; some a sessão e o app volta ao começo.
+  // Adicionar e-mail real à conta do Telegram (#626): o servidor manda o link; ao tocar nele neste aparelho, o e-mail é confirmado.
+  email_abrir: () => { if (!comBanco() || !acesso || !(acesso.sessao || acesso.chave)) return; V.em = { email: '', enviado: false, fazendo: false }; abrirFolha(T.emailFolha(V.em)); },
+  email_enviar: async () => {
+    const em = V.em; if (!em || em.fazendo || !acesso) return;
+    const email = (em.email || '').trim();
+    if (!/^[^\s@]{1,64}@[^\s@]{1,255}\.[^\s@]{2,}$/.test(email)) return marcarErro('[data-campo="em_email"]', t('app.email.invalido'));
+    em.fazendo = true; abrirFolha(T.emailFolha(em));
+    try { await C.pedirEmail(acesso, email, linguaAtual()); em.enviado = true; em.email = email; em.fazendo = false; abrirFolha(T.emailFolha(em)); }
+    catch (e) { em.fazendo = false; abrirFolha(T.emailFolha(em)); aviso(e.codigo === 'ja_tem' && e.dados && e.dados.email ? t('app.email.ja_tem_com', { email: e.dados.email }) : t(e.codigo === 'ja_tem' ? 'app.email.ja_tem' : 'app.email.falhou')); }
+  },
+  apagar_abrir: () => { if (!comBanco()) return; V.ap = { palavra: '', fazendo: false }; abrirFolha(T.apagarFolha(E, V.ap)); },
+  apagar_confirmar: async () => {
+    const ap = V.ap; if (!ap || ap.fazendo || !comBanco()) return;
+    if (ap.palavra.trim().toLocaleUpperCase(linguaAtual()) !== t('app.apagar.palavra').toLocaleUpperCase(linguaAtual())) return marcarErro('[data-campo="ap_palavra"]', t('app.apagar.palavra_errada'));
+    ap.fazendo = true; abrirFolha(T.apagarFolha(E, ap));
+    try {
+      await C.apagarConta(acesso);
+      fecharFolha(); ACOES.sair(); V.ap = null; aviso(t('app.apagar.feito'));   // volta à tela de entrada, como em Sair (#824)
+    } catch (e) { ap.fazendo = false; abrirFolha(T.apagarFolha(E, ap)); aviso(t('app.apagar.falhou')); }
+  },
+  // Imagem do progresso (#364): desenhada aqui no aparelho; nada vai ao servidor.
+  compartilhar: async () => {
+    if (gravando) return; gravando = true;
+    try {
+      const r = D.noConsole(E), d = dadosDaImagem(E, r); if (!d) return;
+      const buf = quadro(T.especie(r.cartucho.especie), E.console.pilhas ? r.estado_app.pet.nFase || 0 : 0, 'parado', 0);
+      const res = await compartilharPng(await gerarPng(d, { buf, largura: LARGURA, altura: ALTURA_PET }));
+      if (res === 'baixou') aviso(t('app.compartilhar.baixou'));
+    } catch (e) { aviso(t('app.compartilhar.falhou')); } finally { gravando = false; }
+  },
+  // Meta do ano (#363)
+  meta_ano_abrir: () => { const m = E.meta_ano; V.ma = { tipo: m ? m.tipo : 'livros', valor: m ? m.meta : '' }; abrirFolha(T.metaAnoFolha(V.ma, !!m)); },
+  ma_tipo: (a) => { V.ma.tipo = a; abrirFolha(T.metaAnoFolha(V.ma, !!E.meta_ano)); },
+  ma_salvar: async () => {
+    const valor = Math.floor(Number(V.ma.valor)); if (gravando || !comBanco()) return; if (!(valor >= 1)) return marcarErro('[data-campo="ma_valor"]', t('app.meta_ano.valor_errado')); gravando = true;
+    try { const r = await mudarMetaAno(acesso, { tipo: V.ma.tipo, valor }); if (r && r.erro) aviso(t('app.meta_ano.recusou')); else { fecharFolha(); await reler(); aviso(t('app.meta_ano.salvou')); } }
+    catch (e) { falhou(e); } finally { gravando = false; }
+  },
+  ma_apagar: async () => {
+    if (gravando || !comBanco()) return; gravando = true;
+    try { const r = await mudarMetaAno(acesso, { tipo: null, valor: null }); if (r && r.erro) aviso(t('app.meta_ano.recusou')); else { fecharFolha(); await reler(); aviso(t('app.meta_ano.apagou')); } }
+    catch (e) { falhou(e); } finally { gravando = false; }
+  },
+  // Lista de Desejos (#365): adicionar pelo título e tirar pela ficha do livro.
+  desejo_add: async () => {
+    const titulo = String(V.desejo || '').trim(); if (!titulo || gravando || !comBanco()) return; gravando = true;
+    try { const r = await mudarDesejo(acesso, { acao: 'adicionar', titulo }); if (r && r.erro) aviso(t('app.desejos.recusou')); else { V.desejo = ''; await reler(); aviso(t('app.desejos.adicionou')); } }
+    catch (e) { falhou(e); } finally { gravando = false; }
+  },
+  desejo_tirar: async (a) => {
+    if (gravando || !comBanco()) return; gravando = true;
+    try { const r = await mudarDesejo(acesso, { acao: 'tirar', livro: a }); if (r && r.erro) aviso(t('app.desejos.recusou')); else { fecharFolha(); await reler(); aviso(t('app.desejos.tirou')); } }
+    catch (e) { falhou(e); } finally { gravando = false; }
+  },
+  // Menu da conta (#525): selo do nível + nome de exibição no canto de cada tela.
+  conta_menu: () => {
+    abrirFolha(T.contaFolha(E, contaInfo, bancoDoLink()));
+    if (comBanco() && (acesso.sessao || acesso.chave) && !contaInfo) C.minhaConta(acesso).then((c) => { contaInfo = c; if ($('#folha.on .conta-topo')) abrirFolha(T.contaFolha(E, contaInfo, bancoDoLink())); }).catch(() => { /* sem a conta, o menu segue sem e-mail */ });
+  },
+  perfil_pagina: () => { fecharFolha(); ir('mais', 'perfil'); },
+  ajustes_abrir: () => { fecharFolha(); ir('mais', 'ajustes'); },
+  sair_menu: () => { fecharFolha(); contaInfo = null; ACOES.sair(); },
+  perfil_abrir: () => { const p = E.pessoa; V.pf = { nome: p.nome || '', apelido: p.apelido || '', apelidoAntes: p.apelido || '', nascimento: p.nascimento || '', pais: p.pais || '', cidade: p.cidade || '', lingua: p.lingua, fuso: p.fuso || 'America/Sao_Paulo', meta: p.meta_minutos_dia || '', lembrete: D.horaDoLembrete(p) ?? '' }; abrirFolha(T.perfilFolha(E, V.pf)); },
+  // Edição do perfil em três abas em sequência (Você, Lugar, Rotina): troca na própria folha, sem redesenhar, para não perder o foco nem o que foi digitado.
+  pf_aba: (a) => pfMostrarAba(Number(a)),
+  pf_lingua: (a) => { V.pf.lingua = a; abrirFolha(T.perfilFolha(E, V.pf)); },
+  pf_meta_rapida: (a) => { V.pf.meta = Number(a) ? String(a) : ''; abrirFolha(T.perfilFolha(E, V.pf)); },
+  // Meta diária nos Ajustes: um toque e vale (sem Salvar); na tela aparece na hora e, se o banco recusar, volta como estava.
+  meta_rapida: async (a) => {
+    const m = Number(a) || null, p = E.pessoa; if ((p.meta_minutos_dia || null) === m || gravando) return;
+    const rol = $('#tela').scrollTop, antes = p.meta_minutos_dia ?? null;
+    const v = { nome: p.nome || '', lingua: p.lingua, fuso: p.fuso || 'America/Sao_Paulo', meta: m, lembrete: D.horaDoLembrete(p) ?? null };
+    const redesenhar = () => { desenhar(); $('#tela').scrollTop = rol; };
+    if (!comBanco()) { if (D.editarPerfil(E, v).erro) return; salvar(); redesenhar(); return aviso(t('app.ajustes.meta_salva')); }
+    p.meta_minutos_dia = m; redesenhar(); gravando = true;
+    try {
+      const r = await editarPerfilNoBanco(acesso, v);
+      if (r.erro) { p.meta_minutos_dia = antes; redesenhar(); return aviso(t('app.perfil.recusado')); }
+      aviso(t('app.ajustes.meta_salva'));
+    } catch (e) { p.meta_minutos_dia = antes; redesenhar(); falhou(e); } finally { gravando = false; }
+  },
+  pf_salvar: async () => {
+    const pf = V.pf; if (!pf || gravando) return;
+    const v = { nome: pf.nome.trim(), lingua: pf.lingua, fuso: pf.fuso, meta: pf.meta === '' ? null : Number(pf.meta), lembrete: pf.lembrete === '' ? null : Number(pf.lembrete) };
+    if (!v.nome) { pfMostrarAba(0); return marcarErro('[data-campo="pf_nome"]', t('app.perfil.sem_nome')); }
+    const novoApelido = comBanco() && (pf.apelido || '') !== (pf.apelidoAntes || '');
+    if (novoApelido && !apelidoValido(pf.apelido)) { pfMostrarAba(0); return marcarErro('[data-campo="pf_apelido"]', t('app.perfil.apelido_invalido')); }
+    if (v.meta != null && (!Number.isInteger(v.meta) || v.meta < 1 || v.meta > 1440)) { pfMostrarAba(2); return marcarErro('[data-campo="pf_meta"]', t('app.perfil.meta_invalida')); }
+    const mudouLingua = v.lingua !== E.pessoa.lingua;
+    if (!comBanco()) { D.editarPerfil(E, v); salvar(); if (mudouLingua) await trocarLingua(v.lingua); fecharFolha(); desenhar(); return aviso(t('app.perfil.salvo')); }
+    gravando = true;
+    try {
+      if (novoApelido) { const a = await trocarApelido(acesso, { apelido: pf.apelido }); if (a.erro) { pfMostrarAba(0); return marcarErro('[data-campo="pf_apelido"]', t(a.erro === 'apelido_em_uso' ? 'app.perfil.apelido_em_uso' : 'app.perfil.apelido_invalido')); } }
+      const r = await editarPerfilNoBanco(acesso, v);
+      if (r.erro) return aviso(t('app.perfil.recusado'));
+      const cad = await editarCadastroNoBanco(acesso, { nascimento: pf.nascimento || '', pais: (pf.pais || '').trim(), cidade: (pf.cidade || '').trim() });
+      if (cad.erro) { if (cad.erro === 'nascimento') { pfMostrarAba(0); return marcarErro('[data-campo="pf_nascimento"]', t('app.perfil.nascimento_invalido')); } return aviso(t('app.perfil.recusado')); }
+      await reler(); if (mudouLingua) await trocarLingua(v.lingua); fecharFolha(); desenhar(); aviso(t('app.perfil.salvo'));
+    } catch (e) { falhou(e); } finally { gravando = false; }
+  },
+  // Importar livros de uma planilha (só web, com os dados conectados)
+  importar_abrir: () => { if (!comBanco()) return; V.imp = { msg: null, pre: null, lido: null, nome: '', fazendo: false, feito: 0 }; abrirFolha(T.importar(E, V.imp)); },
+  importar_aplicar: async () => {
+    const imp = V.imp; if (!imp || !imp.pre || imp.fazendo || gravando || !comBanco()) return;
+    gravando = imp.fazendo = true; imp.feito = 0; abrirFolha(T.importar(E, imp));
+    let id = null, lidos = 0, quero = 0;
+    try {
+      for (const lote of emLotes(imp.pre.novos)) {
+        const r = await importarLivros(acesso, { fonte: imp.lido.fonte, itens: lote, importacao: id, arquivo: imp.nome });
+        if (r.erro) { imp.msg = 'falhou'; break; }
+        id = r.importacao; lidos += r.lidos; quero += r.quero; imp.feito += lote.length; abrirFolha(T.importar(E, imp));
+      }
+      await reler();
+      if (imp.msg) { imp.fazendo = false; imp.pre = null; abrirFolha(T.importar(E, imp)); } else { fecharFolha(); aviso(t('app.importar.feito', { lidos: num(lidos), quero: num(quero) })); }
+    } catch (e) { imp.fazendo = false; falhou(e); } finally { gravando = false; imp.fazendo = false; }
+  },
+  // Capinha (#587): virar a capa, escolher a posição, criar, trocar ou tirar o encarte.
+  capinha_virar: () => poseDaCapinha(V.capa.pose === 'frente' ? 'verso' : 'frente'),
+  capinha_pose: (a) => poseDaCapinha(a),
+  encarte_escolher: () => { V.capa.escolhendo = true; redesenharCartucho(); const e = document.querySelector('.cartucho-pg .cp-escolha'); if (e) e.scrollIntoView({ block: 'nearest' }); },
+  mapa_pais: (a) => abrirFolha(T.mapaPais(E, a)),   // #865: os livros que marcaram o país
+  cartucho_livros: () => { const e = $('#cpLivros'); if (e) e.scrollIntoView({ behavior: 'smooth', block: 'start' }); },
+  encarte_cancelar: () => { V.capa.escolhendo = false; redesenharCartucho(); },
+  encarte_definir: async (a) => {
+    const rotId = V.rot, r = rotId && D.roteiro(E, rotId); if (!r || gravando) return;
+    const estilo = a === 'nenhum' ? null : a;
+    try {
+      gravando = true;
+      if (comBanco()) { const x = await trocarEncarte(acesso, { roteiro: rotId, estilo }); if (x.erro) { aviso(t('app.capinha.erro') + ' (' + x.erro + ')'); return; } r.cartucho.encarte = x.encarte || null; }
+      else { const x = D.definirEncarte(E, rotId, estilo); if (x.erro) { aviso(t('app.capinha.erro')); return; } salvar(); }
+      V.capa = { pose: estilo ? 'frente' : 'aberta', escolhendo: false, dica: dicaPendente(localStorage) };
+      if (V.rot === rotId) { redesenharCartucho(); }
+      aviso(t(estilo ? 'app.capinha.salvo' : 'app.capinha.tirado'));
+    } catch (e) { falhou(e); } finally { gravando = false; }
+  },
+  // Lixeira de roteiros (#518): colocar (com DESFAZER), ver, restaurar e apagar de vez (digitando a palavra).
+  lixeira_abrir: (a) => abrirFolha(T.lixeiraConfirmar(E, a)),
+  lixeira_ok: async (a) => {
+    if (gravando) return; const r = D.roteiro(E, a); if (!r) return;
+    try {
+      gravando = true;
+      if (comBanco()) { const x = await roteiroParaLixeira(acesso, { roteiro: a }); if (x.erro) { aviso(t('app.lixeira.falhou')); return; } await reler(); }
+      else { D.colocarNaLixeira(E, a); salvar(); }
+      V.rot = null; if (naPaginaDoCartucho()) V.sub = null; fecharFolha(); desenhar(); som('lixeira');
+      avisoComAcao(t('app.lixeira.colocado', { nome: nomeDe(r) }), t('app.lixeira.desfazer'), () => ACOES.lixeira_restaurar(a, null, true));
+    } catch (e) { falhou(e); } finally { gravando = false; }
+  },
+  lixeira_ver: () => abrirFolha(T.lixeiraFolha(E)),
+  lixeira_restaurar: async (a, _el, calado) => {
+    if (gravando) return; const r = D.roteiro(E, a); if (!r) return;
+    try {
+      gravando = true;
+      if (comBanco()) { const x = await roteiroRestaurar(acesso, { roteiro: a }); if (x.erro) { aviso(t('app.lixeira.falhou')); return; } await reler(); }
+      else { D.restaurarDaLixeira(E, a); salvar(); }
+      if (!calado) fecharFolha(); desenhar(); aviso(t('app.lixeira.restaurado', { nome: nomeDe(r) }));
+    } catch (e) { falhou(e); } finally { gravando = false; }
+  },
+  lixeira_apagar_abrir: (a) => { V.lx = { id: a, palavra: '', fazendo: false }; abrirFolha(T.lixeiraApagarFolha(E, V.lx)); },
+  lixeira_apagar_ok: async () => {
+    const ap = V.lx; if (!ap || ap.fazendo || gravando) return;
+    if (ap.palavra.trim().toLocaleUpperCase(linguaAtual()) !== t('app.lixeira.palavra').toLocaleUpperCase(linguaAtual())) return marcarErro('[data-campo="lx_palavra"]', t('app.lixeira.palavra_errada'));
+    try {
+      gravando = true; ap.fazendo = true;
+      if (comBanco()) { const x = await roteiroApagar(acesso, { roteiro: ap.id }); if (x.erro) { ap.fazendo = false; aviso(t('app.lixeira.falhou')); return; } await reler(); }
+      else { D.apagarDeVez(E, ap.id); salvar(); }
+      V.lx = null; desenhar(); abrirFolha(T.lixeiraFolha(E)); aviso(t('app.lixeira.apagado'));
+    } catch (e) { ap.fazendo = false; falhou(e); } finally { gravando = false; }
+  },
+  // Instalar (#518): vira o roteiro atual (o cartucho encaixado). Primeira vez, avisa que o atual fica guardado; depois, só DESFAZER.
+  instalar: (a) => { if (naoAvisarInstalar()) instalarRoteiro(a); else abrirFolha(T.instalarFolha(E, a)); },
+  instalar_ok: async (a) => { const lembrar = V.instNaoAvisar; V.instNaoAvisar = false; fecharFolha(); instalarRoteiro(a); if (lembrar) { await guardarNaoAvisar(true); desenhar(); } },
+  // Ajustes: religar (ou desligar) o aviso do Instalar.
+  aceite_abrir: (a) => { if (!comBanco() || !T.RECURSOS_OPCIONAIS.includes(a) || !T.aceiteLido()) return; const r = T.aceiteEstado(a); abrirFolha(T.aceiteFolha(a, !r.ativo)); },
+  aceite_confirmar: async (a) => {
+    const [rec, acao] = String(a).split(':');
+    if (!comBanco() || !T.RECURSOS_OPCIONAIS.includes(rec) || (acao !== 'aceitar' && acao !== 'retirar')) return;
+    abrirFolha(T.aceiteFolha(rec, acao === 'aceitar', true));
+    try {
+      const r = await mudarConsentimento(acesso, rec, acao);
+      if (!r || r.erro) { aviso(t(r && r.erro === 'menor' ? 'app.recursos.menor' : 'app.recursos.erro_mudar')); abrirFolha(T.aceiteFolha(rec, acao === 'aceitar')); return; }
+      fecharFolha();
+      aviso(t(acao === 'aceitar' ? 'app.recursos.ligou' : 'app.recursos.desligou', { recurso: t('app.recursos.' + rec + '_t') }));
+    } catch (e) { aviso(t('app.recursos.erro_mudar')); abrirFolha(T.aceiteFolha(rec, acao === 'aceitar')); return; }
+    await lerAceites(true);
+  },
+  animacoes_alternar: () => {
+    const reduzido = !!(globalThis.matchMedia && globalThis.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    const nova = !animacoesLigadas(localStorage, reduzido);
+    guardarAnimacoes(nova, localStorage); aplicarAnimacoes(document, nova); desenhar();
+  },
+  sons_alternar: () => { const nova = !sonsLigados(localStorage); guardarSons(nova, localStorage); definirSons(nova); if (nova) som('chave'); desenhar(); },
+  aviso_instalar_alternar: async () => { await guardarNaoAvisar(!naoAvisarInstalar()); desenhar(); },
+  // O estojo: guardar (o console entra no estojo, que voa para o menu) e tirar (o estojo volta, abre e o console sobe).
+  guardar_console: async () => {
+    if (ocupado) return; ocupado = true; tirarDica();
+    await Estojo.guardar(document.querySelector('iframe.console:not(.fora)'), () => {
+      D.usarConsole(E, false); salvar(); if (V.aba === 'console') V.aba = V.abaAntes && V.abaAntes !== 'console' ? V.abaAntes : 'painel'; desenhar();
+    }, () => document.querySelector('nav.abas .estojo'));
+    ocupado = false;
+  },
+  tirar_console: async (a, el) => {
+    if (ocupado) return; ocupado = true;
+    await Estojo.tirar(el, () => {
+      D.usarConsole(E, true); salvar(); if (!naWeb()) { V.abaAntes = V.aba; V.aba = 'console'; } desenhar();
+    }, () => document.querySelector('iframe.console:not(.fora)'));
+    ocupado = false;
+  },
+  // O [?] acende, um a um, os elementos da tela em que a pessoa está (#609); no último passo, "Ver em texto" abre a folha da ajuda (#588), que também tem o passeio geral.
+  ajuda: () => {
+    const tela = telaDaAjuda(V.aba, V.sub); fecharFolha();
+    const passos = passosDaTela(tela, t);
+    if (!passos.length) return abrirFolha(T.ajudaFolha(tela));
+    iniciarTutorial(passos, null, { marcar: false, rotuloFim: t('app.ajuda.entendi'), extra: { rotulo: t('app.ajuda.ver_texto'), fn: () => abrirFolha(T.ajudaFolha(tela)) } });
+  },   // a ajuda é da tela em que a pessoa está (#588); o passeio geral fica dentro dela
+  passeio_ver: () => passeio(),
+  agora_nao: () => { tirarDica(); if (!naWeb()) ir(V.abaAntes || 'painel'); },
+  vista: (a) => { V.vista = a; desenhar(); },
+  // edição em lote (web, estante em tabela): marca livros e muda o status de todos de uma vez
+  sel: (a) => { V.sel = V.sel.includes(a) ? V.sel.filter((x) => x !== a) : [...V.sel, a]; desenhar(); },
+  sel_todos: (a) => { const ids = a ? a.split(',') : [], todos = ids.length && ids.every((i) => V.sel.includes(i)); V.sel = todos ? V.sel.filter((x) => !ids.includes(x)) : [...new Set([...V.sel, ...ids])]; desenhar(); },
+  sel_limpar: () => { V.sel = []; desenhar(); },
+  lote: async (status) => {
+    if (gravando || !V.sel.length) return; gravando = true;
+    let feitos = 0, pulados = 0;
+    try {
+      for (const id of V.sel) {
+        if (comBanco()) {
+          const acao = ACAO_STATUS[status]; if (!acao) { pulados++; continue; }
+          const r = await mudarLivro(acesso, id, acao); if (r.erro) pulados++; else feitos++;
+        } else if (D.mudarStatus(E, id, status)) feitos++; else pulados++;
+      }
+      if (!comBanco()) salvar(); else { await fila; await lerDoBanco(); }
+      V.sel = []; desenhar(); aviso(t('app.estante.lote_feito', { n: feitos, p: pulados }));
+    } catch (e) { if (comBanco()) { await lerDoBanco(); desenhar(); } falhou(e); } finally { gravando = false; }
+  },
+  ordenar: (a) => { V.dir = V.ordem === a ? -V.dir : 1; V.ordem = a; desenhar(); },
+  // registro
+  registrar: (a) => abrirRegistro(a), reglivro: (a) => abrirRegistro(a),
+  pag: (a) => { const p = $('#pagReg'); p.value = Math.max(0, +p.value + +a); V.reg.pagina = +p.value; atualizarResumo(); },
+  maispag: (a) => { const l = D.livro(E, V.reg.livro), p = $('#pagReg'); p.value = Math.min(l.paginas, (l.pagina_atual || 0) + +a); V.reg.pagina = +p.value; atualizarResumo(); },
+  fimlivro: () => { const p = $('#pagReg'); p.value = D.livro(E, V.reg.livro).paginas; V.reg.pagina = +p.value; atualizarResumo(); },
+  dia: (a) => { V.reg.dia = a; V.reg.pagina = +$('#pagReg').value; mostrarRegistro(); },
+  crono: () => { V.reg.pagina = +$('#pagReg').value; V.reg.crono = V.reg.crono ? null : Date.now(); mostrarRegistro(); aviso(t(V.reg.crono ? 'app.registro.crono_ligado' : 'app.registro.crono_parado')); },
+  salvar: salvarRegistro,
+  // roteiro novo
+  revisao: async (a) => {
+    if (!comBanco() || gravando) return; gravando = true;
+    try { const m = await lerRevisao(acesso, { roteiro: a }); if (m.erro) return aviso(t('app.revisao.falhou')); abrirFolha(T.muralRevisao(E, m)); } catch (e) { falhou(e); } finally { gravando = false; }
+  },
+  novo_tipo: (a) => { V.novo.tipo = a === 'estudo' ? 'estudo' : 'leitura'; if (V.novo.tipo === 'estudo' && !V.novo.item) V.novo.item = { forma: 'apostila', titulo: '', autor: '', paginas: '' }; desenhar(); },
+  nv_buscar: async () => {
+    const n = V.novo, q = n && n.busca.trim(); if (!n || !comBanco() || q.length < 2 || (n.achar && n.achar.carregando)) return;
+    n.achar = { carregando: true, lista: null, manual: null, erro: false }; redesNovo();
+    try { const r = await buscarLivros(acesso, { titulo: q, lingua: linguaAtual() }); n.achar = { carregando: false, lista: (r && r.candidatos) || [], manual: null, erro: false }; }
+    catch (e) { n.achar = { carregando: false, lista: null, manual: null, erro: true }; }
+    redesNovo();
+  },
+  nv_manual: () => { const n = V.novo; if (!n) return; n.achar = { ...(n.achar || {}), carregando: false, manual: { titulo: n.busca.trim(), autor: '', paginas: '', isbn13: '' } }; redesNovo(); },
+  nv_manual_fechar: () => { const n = V.novo; if (n && n.achar) { n.achar.manual = null; redesNovo(); } },
+  nv_manual_add: () => { const n = V.novo; if (n && n.achar && n.achar.manual) adicionarLivro(n.achar.manual); },
+  nv_add: (a) => {
+    const n = V.novo, c = n && n.achar && n.achar.lista && n.achar.lista[+a]; if (!c) return;
+    if (c.paginas > 0) adicionarLivro({ titulo: c.titulo, autor: c.autor, paginas: c.paginas, isbn13: c.isbn13 });
+    else { n.achar.manual = { titulo: c.titulo, autor: c.autor || '', paginas: '', isbn13: '' }; redesNovo(); }   // a busca não achou as páginas: a pessoa informa, e como o número é dela o livro fica só dela (sem ISBN do catálogo comum)
+  },
+  item_forma: (a) => { if (V.novo && V.novo.item && ['apostila', 'lista', 'artigo'].includes(a)) { V.novo.item.forma = a; desenhar(); } },
+  // Cria apostila, lista ou artigo (só nome, autor e páginas, #474) e já o escolhe para o roteiro.
+  item_criar: async () => {
+    const n = V.novo, it = n && n.item; if (!it || gravando || !comBanco()) return;
+    const paginas = +it.paginas;
+    if (!it.titulo.trim()) return marcarErro('[data-campo="novo_item_titulo"]', t('app.novo.item_invalido'));
+    if (!Number.isInteger(paginas) || paginas < 1 || paginas > 20000) return marcarErro('[data-campo="novo_item_paginas"]', t('app.novo.item_invalido'));
+    gravando = true;
+    try {
+      const r = await criarItem(acesso, { forma: it.forma, titulo: it.titulo.trim(), autor: it.autor.trim() || null, paginas });
+      if (r.erro && r.erro !== 'ja_existe') return aviso(t('app.novo.item_invalido'));
+      await reler();
+      if (r.livro) { const l = D.livro(E, r.livro); if (l) RR.adicionarLivro(n, { id: r.livro, titulo: l.titulo, autor: l.autor, paginas: l.paginas, pais: l.pais }, n.alvo); }
+    // País do autor pela ficha por IA (#801): o livro novo passa pela mesma ficha (o servidor confere o aceite de IA e só preenche obra sem país).
+    if (r.livro) { const l0 = D.livro(E, r.livro); if (l0 && !l0.pais_autor) fichaDoLivro(acesso, r.livro, linguaAtual()).then((f) => { const l = D.livro(E, r.livro); if (f && f.pais_autor_ia && l && !l.pais_autor) { l.pais_autor = f.pais_autor_ia; l.pais = f.pais_autor_ia; l.pais_autor_fonte = 'ia'; const x = V.novo && V.novo.livros.find((y) => y.id === r.livro); if (x) x.pais = f.pais_autor_ia; } }).catch(() => {}); }
+      if (r.erro === 'ja_existe') aviso(t('app.novo.item_ja_existe')); else n.item = { forma: it.forma, titulo: '', autor: '', paginas: '' };
+      redesNovo();
+    } catch (e) { falhou(e); } finally { gravando = false; }
+  },
+  ed_tipo: (a) => { if (!V.ed) return; V.ed.tipo = a === 'estudo' ? 'estudo' : 'leitura'; abrirFolha(T.editarRoteiro(E, V.ed)); },
+  novo: () => {
+    const r = RR.ler(localStorage, acharParaRascunho);
+    if (r) { V.rasc = r; abrirFolha(T.novoRascunhoFolha(r)); return; }   // rascunho de outra vez: continuar ou descartar
+    V.novo = novoModelo(); ir('roteiro', 'novo');
+  },
+  n_rasc_continuar: () => { if (!V.rasc) return; V.novo = V.rasc.novo; V.rasc = null; ir('roteiro', 'novo'); },
+  n_rasc_descartar: () => { V.rasc = null; RR.descartar(localStorage); V.novo = novoModelo(); ir('roteiro', 'novo'); aviso(t('app.novo.rascunho_descartado')); },
+  n_sair_sair: () => { const d = V.saida || { aba: 'roteiro', sub: null }; V.saida = null; V.novo = null; ir(d.aba, d.sub, true); },
+  n_sair_descartar: () => { const d = V.saida || { aba: 'roteiro', sub: null }; V.saida = null; RR.descartar(localStorage); V.novo = null; ir(d.aba, d.sub, true); aviso(t('app.novo.rascunho_descartado')); },
+  passo: (a) => { V.novo.passo = +a; desenhar(); }, criar: criarRoteiro, ver_novo: (a) => { V.novo = null; V.rot = a; ir('roteiro'); },
+  escolher: (a) => { const n = V.novo, i = n.livros.findIndex((x) => x.id === a); if (i >= 0) RR.removerLivro(n, a); else { const l = livroDoCatalogo(a); if (l) RR.adicionarLivro(n, l, n.alvo); } redesNovo(); },
+  n_add_abrir: (a) => { const n = V.novo; n.alvo = a; n.busca = ''; n.achar = null; n.folha = true; abrirFolha(T.novoAdicionarFolha(E, n)); },
+  n_remover: (a) => { RR.removerLivro(V.novo, a); desenhar(true); },
+  nmover: (a) => {
+    const k = a.lastIndexOf(':'), id = a.slice(0, k), d = +a.slice(k + 1); RR.moverLivro(V.novo, id, d); desenhar(true);
+    const quer = $(`[data-acao="nmover"][data-arg="${id}:${d}"]:not([disabled])`) || $(`[data-acao="nmover"][data-arg="${id}:${-d}"]:not([disabled])`); if (quer) quer.focus();   // o foco acompanha o livro
+  },
+  n_mover_abrir: (a) => abrirFolha(T.novoMoverFolha(V.novo, a)),
+  n_mover_para: (a) => { const k = a.lastIndexOf(':'), n = V.novo; if (RR.moverPara(n, a.slice(0, k), a.slice(k + 1))) { const s = n.secoes.find((x) => x.id === a.slice(k + 1)); fecharFolha(); desenhar(true); aviso(t('app.novo.mover_ok', { secao: s.nome || t('app.novo.sec_sem_nome') })); } else fecharFolha(); },
+  n_sec_renomear: (a) => { const s = V.novo.secoes.find((x) => x.id === a); if (!s) return; V.novo.edSec = { id: a, nome: s.nome, erro: null }; abrirFolha(T.novoSecaoFolha(V.novo.edSec)); const c = $('#folha [data-campo="novo_sec_nome"]'); if (c) c.focus(); },
+  n_sec_nova: () => { V.novo.edSec = { id: null, nome: '', erro: null }; abrirFolha(T.novoSecaoFolha(V.novo.edSec)); const c = $('#folha [data-campo="novo_sec_nome"]'); if (c) c.focus(); },
+  n_sec_salvar: () => {
+    const n = V.novo, ed = n && n.edSec; if (!ed) return;
+    const r = ed.id ? RR.renomearSecao(n, ed.id, ed.nome) : RR.novaSecao(n, ed.nome);
+    if (r.erro) { ed.erro = r.erro; abrirFolha(T.novoSecaoFolha(ed)); const c = $('#folha [data-campo="novo_sec_nome"]'); if (c) { c.focus(); c.setSelectionRange(ed.nome.length, ed.nome.length); } return; }
+    n.edSec = null; fecharFolha(); desenhar(true);
+  },
+  n_sec_remover: (a) => { RR.removerSecaoVazia(V.novo, a); desenhar(true); },
+  // notas e citações
+  fav: async (a) => {
+    if (!comBanco()) { const on = D.favoritar(E, a); salvar(); desenhar(); return aviso(t(on ? 'app.mural.virou_favorita' : 'app.mural.deixou_favorita')); }
+    if (gravando) return; gravando = true;
+    try { const r = await favoritar(acesso, { citacao: a }); if (r.erro) return aviso(t('app.banco.registro_falhou')); await reler(); aviso(t(r.favorita ? 'app.mural.virou_favorita' : 'app.mural.deixou_favorita')); } catch (e) { falhou(e); } finally { gravando = false; }
+  },
+  // Interruptor de compartilhar nota/citação (#831). A primeira marcação mostra o aviso (dispensável, guardado na conta); o servidor é a barreira.
+  trecho_comp: (a) => {
+    const [tipo, id] = a.split(':'), x = (tipo === 'nota' ? E.notas : E.citacoes).find((y) => y.id === id); if (!x || !comBanco()) return;
+    if (x.compartilhavel === true) return gravarCompartilhavel(tipo, id, false);
+    if (T.motivoNaoCompartilha(x)) return aviso(t('app.compartilhar_trecho.nao_' + T.motivoNaoCompartilha(x), { max: num(T.TRECHO_MAX) }));
+    if (((E.pessoa && E.pessoa.avisos_dispensados) || []).includes('compartilhar_trecho')) return gravarCompartilhavel(tipo, id, true);
+    abrirFolha(T.compartilharAvisoFolha(E, tipo, id));
+  },
+  trecho_comp_ok: async (a) => {
+    const [tipo, id] = a.split(':'); fecharFolha();
+    try { const x = await avisoDispensar(acesso, { aviso: 'compartilhar_trecho' }); if (!x.erro && E.pessoa) E.pessoa.avisos_dispensados = [...new Set([...(E.pessoa.avisos_dispensados || []), 'compartilhar_trecho'])]; } catch (e) { /* o aviso volta na próxima; marcar segue */ }
+    return gravarCompartilhavel(tipo, id, true);
+  },
+  // Citação de texto fixo (#810): opções = cor e apagar; não há caminho para editar o texto (para corrigir: apagar e guardar de novo).
+  cit_opcoes: (a) => { V.cit = { id: a }; abrirFolha(T.citacaoFolha(E, V.cit)); },
+  cit_cor: async (a) => {
+    const c = V.cit && E.citacoes.find((x) => x.id === V.cit.id); if (!c || c.cor === a) return;
+    if (!comBanco()) { D.mudarCorCitacao(E, c.id, a); salvar(); desenhar(); abrirFolha(T.citacaoFolha(E, V.cit)); return aviso(t('app.mural.cor_mudou', { cor: t('app.mural.cor_nome.' + a) })); }
+    if (gravando) return; gravando = true;
+    try { const r = await corCitacao(acesso, { citacao: c.id, cor: a }); if (r.erro) return aviso(t('app.banco.registro_falhou')); await reler(); if (V.cit) abrirFolha(T.citacaoFolha(E, V.cit)); aviso(t('app.mural.cor_mudou', { cor: t('app.mural.cor_nome.' + a) })); } catch (e) { falhou(e); } finally { gravando = false; }
+  },
+  // Confirmação com espera: o botão de apagar só acende depois de ESPERA_APAGAR (o aviso fica pelo menos esse tempo na tela).
+  cit_apagar_abrir: () => {
+    if (!V.cit) return; const id = V.cit.id; V.cit.apagar = { desde: Date.now() }; abrirFolha(T.citacaoApagarFolha(E, V.cit, ESPERA_APAGAR / 1000));
+    const tic = () => {
+      if (!V.cit || V.cit.id !== id || !V.cit.apagar) return;
+      const resta = Math.ceil((ESPERA_APAGAR - (Date.now() - V.cit.apagar.desde)) / 1000), b = $('#folha [data-acao="cit_apagar_ok"]'); if (!b) return;
+      b.disabled = resta > 0; b.textContent = resta > 0 ? t('app.mural.apagar_espera', { n: num(resta) }) : t('app.mural.apagar_sim');
+      if (resta > 0) setTimeout(tic, 250);
+    };
+    setTimeout(tic, 250);
+  },
+  cit_apagar_ok: async () => {
+    if (!V.cit || !V.cit.apagar || Date.now() - V.cit.apagar.desde < ESPERA_APAGAR) return;
+    const id = V.cit.id;
+    if (!comBanco()) { D.apagarCitacao(E, id); V.cit = null; salvar(); fecharFolha(); desenhar(); return aviso(t('app.mural.apagada')); }
+    if (gravando) return; gravando = true;
+    try { const r = await apagarCitacaoNoBanco(acesso, { citacao: id }); if (r.erro && r.erro !== 'citacao_nao_encontrada') return aviso(t('app.banco.registro_falhou')); V.cit = null; fecharFolha(); await reler(); aviso(t('app.mural.apagada')); } catch (e) { falhou(e); } finally { gravando = false; }
+  },
+  // Excluir nota (#937): mesma espera da citação; apaga de vez (sem desfazer); Cancelar volta ao editor com o texto como estava.
+  nota_apagar_abrir: () => {
+    const n = V.nova; if (!n || !n.id) return; const id = n.id; n.apagar = { desde: Date.now() }; abrirFolha(T.notaApagarFolha(E, n, ESPERA_APAGAR / 1000));
+    const tic = () => {
+      if (!V.nova || V.nova.id !== id || !V.nova.apagar) return;
+      const resta = Math.ceil((ESPERA_APAGAR - (Date.now() - V.nova.apagar.desde)) / 1000), b = $('#folha [data-acao="nota_apagar_ok"]'); if (!b) return;
+      b.disabled = resta > 0; b.textContent = resta > 0 ? t('app.nova.excluir_espera', { n: num(resta) }) : t('app.nova.excluir_sim');
+      if (resta > 0) setTimeout(tic, 250);
+    };
+    setTimeout(tic, 250);
+  },
+  nota_apagar_voltar: () => { const n = V.nova; if (!n) return fecharFolha(); n.apagar = null; redesenharNova(true); },
+  nota_apagar_ok: async () => {
+    const n = V.nova; if (!n || !n.id || !n.apagar || Date.now() - n.apagar.desde < ESPERA_APAGAR) return;
+    const id = n.id;
+    if (!comBanco()) { D.apagarNota(E, id); V.nova = null; salvar(); fecharFolha(); desenhar(); return aviso(t('app.nova.excluida')); }
+    if (gravando) return; gravando = true;
+    try {
+      const r = await apagarNotaNoBanco(acesso, { nota: id });
+      if (r.erro && r.erro !== 'nota_nao_encontrada') return aviso(t('app.banco.registro_falhou'));
+      V.nova = null; fecharFolha(); await fila; await lerDoBanco(); aviso(t(r.erro ? 'app.nova.ja_apagada' : 'app.nova.excluida'));
+    } catch (e) { falhou(e); } finally { gravando = false; }
+  },
+  // Nota por voz e editor (#811)
+  voz: async () => {
+    const n = V.nova; if (!n || gravador || (n.voz && (n.voz.estado === 'preparando' || n.voz.estado === 'escrevendo'))) return;
+    lembrarSelecao();
+    if (!comBanco() || !acesso.sessao) return aviso(t('app.voz.sem_conta'));
+    somVoz.preparar(); abrirContextoVoz();
+    const espera = { estado: 'preparando' }; n.voz = espera; redesenharNova();   // o clique responde na hora, mesmo antes do aceite e do microfone
+    const parou = () => V.nova !== n || n.voz !== espera;   // a pessoa cancelou enquanto esperava
+    let r;
+    try { r = await consentimentosDoBanco(acesso); } catch (e) { fecharContextoVoz(contextoVoz); if (parou()) return; n.voz = { estado: 'erro', codigo: 'transcricao' }; return redesenharNova(); }
+    if (parou()) return fecharContextoVoz(contextoVoz);
+    if (r && r.menor) { fecharContextoVoz(contextoVoz); n.voz = { estado: 'erro', codigo: 'menor' }; return redesenharNova(); }
+    const faltam = ['voz', 'ia'].filter((k) => !(r && r.recursos && r.recursos[k] && r.recursos[k].ativo));
+    if (faltam.length) { n.voz = { estado: 'aceite', faltam }; return redesenharNova(); }
+    await comecarGravacao();
+  },
+  voz_aceitar: async () => {
+    const n = V.nova; if (!n || !n.voz || n.voz.ocupado) return;
+    const v = n.voz; v.ocupado = true; redesenharNova();   // botão ocupado: sem toque duplo, e volta ao normal em qualquer erro
+    if (!v.blob) { somVoz.preparar(); abrirContextoVoz(); }
+    try {
+      for (const k of v.faltam || ['voz', 'ia']) {
+        const r = await mudarConsentimento(acesso, k, 'aceitar');
+        if (r && r.erro) { fecharContextoVoz(contextoVoz); if (V.nova === n) { n.voz = { estado: 'erro', codigo: r.erro === 'menor' ? 'menor' : 'transcricao' }; redesenharNova(); } return; }
+      }
+    } catch (e) { fecharContextoVoz(contextoVoz); if (V.nova === n) { n.voz = { estado: 'erro', codigo: 'transcricao' }; redesenharNova(); } return; }
+    aceitesLidos = false;
+    if (V.nova !== n) return;
+    if (v.blob) return enviarVoz(v.blob);
+    await comecarGravacao();
+  },
+  voz_escrever: () => { cancelarGravacao(); if (!V.nova) return; V.nova.voz = null; V.nova.escrever = true; redesenharNova(true); },
+  voz_cancelar: () => { cancelarGravacao(); if (V.nova) { V.nova.voz = null; redesenharNova(); } },
+  voz_pausar: () => {
+    const g = gravador, n = V.nova; if (!g || !n) return;
+    if (g.rec.state === 'recording') { g.acumulado = segundosGravados(g); g.rec.pause(); pararOndas(g); g.nivel = 0; n.voz.estado = 'pausado'; }
+    else if (g.rec.state === 'paused') { g.desde = Date.now(); g.rec.resume(); n.voz.estado = 'gravando'; }
+    n.voz.segundos = segundosGravados(g); redesenharNova(); if (n.voz.estado === 'gravando') animarOndas(g);
+  },
+  voz_pronto: () => { somVoz.preparar(); const g = gravador; if (g && g.rec.state !== 'inactive') g.rec.stop(); },
+  // Cancelar a espera (#936): a fala fica no cartão com Tentar de novo; a resposta do pedido antigo é descartada (n.voz já não é o "envio").
+  voz_parar_espera: () => { const n = V.nova, v = n && n.voz; if (!v || v.estado !== 'escrevendo') return; n.voz = { estado: 'erro', codigo: 'transcricao', blob: v.blob }; redesenharNova(); },
+  voz_reenviar: () => { const b = V.nova && V.nova.voz && V.nova.voz.blob; if (b) enviarVoz(b); },
+  ed_fmt: (a) => {
+    const c = campoNota(), bit = MARCAS[a]; if (!c || !V.nova || !bit) return;
+    if (document.activeElement !== c) c.focus({ preventScroll: true });
+    const sel = getSelection(), f = faixaNota;   // devolve a seleção guardada se o toque a desfez ou a encolheu
+    if (f && c.contains(f.startContainer) && c.contains(f.endContainer)) {
+      const atual = sel.rangeCount ? sel.getRangeAt(0) : null;
+      const igual = atual && c.contains(atual.startContainer) && atual.compareBoundaryPoints(Range.START_TO_START, f) === 0 && atual.compareBoundaryPoints(Range.END_TO_END, f) === 0;
+      if (!igual) { sel.removeAllRanges(); sel.addRange(f); }
+    }
+    const cmd = { negrito: 'bold', italico: 'italic', sublinhado: 'underline' }[a]; let ok = false;
+    try { ok = document.execCommand(cmd); } catch (e) { ok = false; }   // com execCommand o desfazer e refazer são os do navegador
+    if (!ok) {   // plano B: a função pura refaz o campo com a marca; sem seleção ou se falhar, o texto fica como está e a pessoa é avisada
+      try {
+        const s = selecaoDe(c) || V.nova.sel, atual = lerDom(c).doc;
+        if (s && s.fim > s.ini) { const d = marcar(atual, s.ini, s.fim, bit); c.innerHTML = htmlDoCampo(d); posicionar(c, s.ini, s.fim); ok = true; }
+      } catch (e) { ok = false; }
+      if (!ok) aviso(t('app.nova.fmt_falhou'));
+    }
+    sincronizarNota(c); guardarFaixa();
+  },
+  nota_abrir: (a) => abrirNotaGuardada(a),
+  nova: (a) => abrirNova(a),
+  // Citação por foto (#812): os passos foto → marcar → conferir.
+  cf_outra: () => { const n = V.nova; if (!n || !n.foto) return; soltarFoto(); n.foto = CF.irPara(n.foto, 'foto'); redesenharNova(); },
+  cf_limpar: () => { const cf = V.nova && V.nova.foto; if (!cf) return; cf.marcadas = new Set(); cf.ancora = null; cf.erro = null; redesenharNova(); },
+  cf_lista: () => { const cf = V.nova && V.nova.foto; if (!cf) return; cf.lista = !cf.lista; redesenharNova(); focarCf(); },
+  cf_conferir: () => { const n = V.nova; if (!n || !n.foto) return; n.foto = CF.irPara(n.foto, 'conferir'); redesenharNova(); },
+  cf_refazer: () => {
+    const n = V.nova; if (!n || !n.foto) return;
+    if (n.foto.textoIA != null && !n.foto.linhas) { soltarFoto(); n.foto = CF.irPara(n.foto, 'foto'); return redesenharNova(); }   // só a IA leu: não há o que marcar
+    n.foto = CF.irPara({ ...n.foto, textoIA: null }, 'marcar'); redesenharNova();
+  },
+  // A IA (#812, 2b): "Tentar com a IA" (leitura ruim) e "Conferir com a IA" abrem a tela do aviso; só a foto recortada vai, só ao Enviar.
+  cf_ia: () => iaAbrir(),
+  cf_ia_aviso: () => iaAbrir(),
+  cf_ia_enviar: () => iaEnviar(),
+  cf_ia_cancelar: () => { const cf = V.nova && V.nova.foto; if (!cf) return; cf.ia = null; redesenharNova(); },
+  cf_ia_voltar: () => { const n = V.nova; if (!n || !n.foto || !n.foto.linhas) return; n.foto = CF.irPara({ ...n.foto, textoIA: null }, 'conferir'); redesenharNova(); },
+  cf_ponta: (a) => {
+    const cf = V.nova && V.nova.foto, p = { mais_inicio: ['inicio', 1], menos_inicio: ['inicio', -1], mais_fim: ['fim', 1], menos_fim: ['fim', -1] }[a];
+    if (!cf || !cf.linhas || !p) return; cf.marcadas = LF.moverPonta(cf.linhas, cf.marcadas, p[0], p[1]); cf.ancora = null; fimDoGesto(cf);
+    redesenharNova(); const b = $(`#folha [data-acao="cf_ponta"][data-arg="${a}"]`); if (b) b.focus();
+  },
+  cf_palavra: (a) => {
+    const cf = V.nova && V.nova.foto; if (!cf || !cf.linhas) return;
+    const r = CF.tocar(cf.linhas, cf.marcadas, cf.ancora, +a); cf.marcadas = r.marcadas; cf.ancora = r.ancora; cf.foco = +a; fimDoGesto(cf);
+    redesenharNova(); focarCf();
+  },
+  cf_cor: (a) => {
+    const n = V.nova; if (!n || !n.foto || !D.CORES_CITACAO.includes(a)) return; n.cor = a;
+    for (const b of document.querySelectorAll('#folha [data-acao="cf_cor"]')) b.setAttribute('aria-pressed', String(b.dataset.arg === a));   // sem redesenhar: o foco fica no chip
+  },
+  cf_concluir: () => concluirCitacao(),
+  salvar_nova: async () => {
+    const n = V.nova;
+    if (n && n.id) {   // editar a nota guardada (#811)
+      if (!String(n.texto || '').trim()) return marcarErro('[data-campo="nova_texto"]', t('app.nova.guardar_vazio'));
+      if (String(n.texto).trim().length > TETO_NOTA) return marcarErro('[data-campo="nova_texto"]', t('app.nova.nota_longa', { n: num(String(n.texto).trim().length), max: num(TETO_NOTA) }));
+      if (comBanco()) {
+        if (gravando) return; gravando = true;
+        try {
+          const r = await editarNota(acesso, { nota: n.id, texto: n.texto });
+          if (r.erro === 'nota_longa') return marcarErro('[data-campo="nova_texto"]', t('app.nova.nota_longa', { n: num(String(n.texto).trim().length), max: num(TETO_NOTA) }));
+          if (r.erro) return aviso(t(r.erro === 'texto_vazio' ? 'app.nova.guardar_vazio' : 'app.banco.registro_falhou'));
+          V.nova = null; fecharFolha(); await fila; await lerDoBanco(); aviso(t('app.nova.editada'));
+        } catch (e) { falhou(e); } finally { gravando = false; }
+        return;
+      }
+      const x = E.notas.find((k) => k.id === n.id); if (x) x.texto = String(n.texto).trim();
+      V.nova = null; salvar(); fecharFolha(); desenhar(); return aviso(t('app.nova.editada'));
+    }
+    if (comBanco()) {
+      if (!String(n.texto || '').trim()) return marcarErro('[data-campo="nova_texto"]', t('app.nova.vazio'));
+      if (n.tipo === 'citacao' && String(n.texto).trim().length > D.TETO_CITACAO) return marcarErro('[data-campo="nova_texto"]', t('app.nova.longa', { max: num(D.TETO_CITACAO) }));
+      if (n.tipo === 'nota' && String(n.texto).trim().length > TETO_NOTA) return marcarErro('[data-campo="nova_texto"]', t('app.nova.nota_longa', { n: num(String(n.texto).trim().length), max: num(TETO_NOTA) }));
+      if (!n.livro || gravando) return; gravando = true;
+      try {
+        const pos = n.tipo === 'citacao' ? D.posicaoDaCitacao(n.pagina) : { pagina: +n.pagina || null, posicao: null };
+        const r = await anotar(acesso, { livro: n.livro, tipo: n.tipo, texto: n.texto, pagina: pos.pagina, ...(n.tipo === 'citacao' ? { cor: n.cor, ...(pos.posicao ? { posicao: pos.posicao } : {}) } : {}) });
+        if (r.erro === 'nota_longa') return marcarErro('[data-campo="nova_texto"]', t('app.nova.nota_longa', { n: num(String(n.texto).trim().length), max: num(TETO_NOTA) }));
+        if (r.erro === 'citacao_longa') return marcarErro('[data-campo="nova_texto"]', t('app.nova.longa', { max: num(D.TETO_CITACAO) }));
+        if (r.erro) return aviso(t(r.erro === 'texto_vazio' ? 'app.nova.vazio' : 'app.banco.registro_falhou'));
+        fecharFolha(); await fila; await lerDoBanco(); ir('mais', n.tipo === 'citacao' ? 'mural' : 'notas'); aviso(t('app.nova.guardada'));
+      } catch (e) { falhou(e); } finally { gravando = false; }
+      return;
+    }
+    if (n.tipo === 'citacao' && String(n.texto || '').trim().length > D.TETO_CITACAO) return marcarErro('[data-campo="nova_texto"]', t('app.nova.longa', { max: num(D.TETO_CITACAO) }));
+    if (n.tipo === 'nota' && String(n.texto || '').trim().length > TETO_NOTA) return marcarErro('[data-campo="nova_texto"]', t('app.nova.nota_longa', { n: num(String(n.texto).trim().length), max: num(TETO_NOTA) }));
+    const item = D.guardarNota(E, { tipo: n.tipo, livroId: n.livro, texto: n.texto, pagina: n.pagina, cor: n.cor }); if (!item) return marcarErro('[data-campo="nova_texto"]', t('app.nova.vazio')); salvar(); fecharFolha(); ir('mais', n.tipo === 'citacao' ? 'mural' : 'notas'); aviso(t('app.nova.guardada'));
+  },
+  // ajustes
+  // Troca de língua nos Ajustes: vale na hora (sem Salvar), fica na mesma tela e no mesmo ponto da rolagem; com o banco, grava em segundo plano.
+  lingua: async (a) => {
+    if (a === E.pessoa.lingua) return;
+    const rol = $('#tela').scrollTop;
+    await trocarLingua(a); $('#tela').scrollTop = rol;
+    if (!comBanco()) return;
+    const p = E.pessoa;
+    try {
+      const r = await editarPerfilNoBanco(acesso, { nome: p.nome || '', lingua: a, fuso: p.fuso || 'America/Sao_Paulo', meta: p.meta_minutos_dia || null, lembrete: D.horaDoLembrete(p) ?? null });
+      if (r.erro) aviso(t('app.perfil.recusado'));
+    } catch (e) { aviso(t('app.tg.erro')); }
+  }, tirar: () => abrirFolha(T.confirmarTirar()),
+  tirar_sim: async () => { fecharFolha(); D.usarConsole(E, true); if (!naWeb()) { V.abaAntes = 'mais'; V.aba = 'console'; $('#abas').innerHTML = T.abas(E, V.aba, V.sub); $('#tela').style.display = 'none'; $('#registrar').classList.add('oculto'); } else desenhar(); await tirarPilhas(); },
+  // Assistente do primeiro login (#690): passos 5 a 8, depois da conta criada.
+  as_ajuda: () => { const p = V.as ? V.as.passo : V.cad ? V.cad.passo : 1; const passos = AS.passosDoGuia(p, t); if (passos.length) iniciarTutorial(passos, null, { marcar: false, rotuloFim: t('app.ajuda.entendi') }); },
+  as_depois: () => irPassoAssistente(V.as.passo + 1), as_voltar: () => irPassoAssistente(V.as.passo - 1), as_retomar: () => abrirAssistente(AS.lerPasso() || (V.as && V.as.passo) || 5),
+  as_roteiro: () => { saidaDoAssistente(6); ACOES.novo(); }, as_importar: () => { saidaDoAssistente(6); ACOES.importar_abrir(); },
+  as_meta_tipo: (a) => { V.as.meta = { tipo: a === 'paginas' ? 'paginas' : 'livros', valor: '' }; abrirAssistente(); }, as_meta_valor: (a) => { V.as.meta.valor = Number(a); abrirAssistente(); },
+  as_meta_ok: async () => {
+    const valor = Math.floor(Number(V.as.meta.valor)); if (gravando || !comBanco()) return; if (!(valor >= 1)) return marcarErro('[data-campo="as_meta"]', t('app.meta_ano.valor_errado')); gravando = true;
+    try { const r = await mudarMetaAno(acesso, { tipo: V.as.meta.tipo, valor }); if (r && r.erro) aviso(t('app.meta_ano.recusou')); else { await reler(); aviso(t('app.meta_ano.salvou')); gravando = false; irPassoAssistente(7); } }
+    catch (e) { falhou(e); } finally { gravando = false; }
+  },
+  as_tg: async () => { await ACOES.tg_conectar(); abrirAssistente(); },
+  as_fim: () => { const destino = AS.lerDestino(); AS.terminar(); V.as = null; const el = $('#as'); if (el) el.remove(); atualizarPilula(); ir(destino); if (!jaViu()) setTimeout(passeio, 500); },
+  tg_entrar: () => { fecharFolha(); abrirCadastro(); },
+  // Juntar o Google à conta (#693): é um login normal com o Google; com o MESMO e-mail da conta o Auth junta sozinho.
+  google_juntar: () => { location.assign(C.urlGoogle(bancoDoLink(), location.href)); },
+  tg_conectar: async () => {
+    if (!acesso || !acesso.sessao) return abrirCadastro();
+    const w = window.open('about:blank', '_blank');   // aberta já no toque, para o navegador não bloquear depois da espera
+    try {
+      const { url } = await C.codigoTelegram(acesso);
+      tgEstado.esperando = true; desenhar(); esperarTelegram();
+      if (w) { w.opener = null; w.location.href = url; } else location.href = url;
+    } catch (e) { if (w) w.close(); aviso(t('app.tg.erro')); }
+  },
+  tg_desligar: async () => {
+    try { await C.desligarTelegram(acesso); tgEstado.ligado = false; tgEstado.esperando = false; clearInterval(tgTimer); desenhar(); aviso(t('app.tg.desconectado')); } catch (e) { aviso(t('app.tg.erro')); }
+  },
+  // Exportar (LGPD): baixa um arquivo com todos os dados da pessoa, direto do banco; nada passa por outro lugar.
+  exportar: async () => {
+    if (!comBanco() || gravando) return; gravando = true;
+    try {
+      const dados = await exportarDados(acesso);
+      const a = document.createElement('a'), url = URL.createObjectURL(new Blob([JSON.stringify(dados, null, 2)], { type: 'application/json' }));
+      a.href = url; a.download = `flipkin-meus-dados-${E.hoje}.json`; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 5000);
+      aviso(t('app.ajustes.exportado'));
+    } catch (e) { falhou(e); } finally { gravando = false; }
+  },
+  // Sair (ou, no exemplo, entrar): esquece a conta deste aparelho e mostra a tela de entrada.
+  sair: () => {
+    const estava = !!acesso;
+    ACOES.desconectar(); try { sessionStorage.removeItem('teste:fk_exemplo'); } catch (e) { /* sem armazenamento */ }
+    painelLido = false; T.usarPainel(null); aceitesLidos = false; T.usarAceites(null);   // outra conta não herda o painel do dono (#574)
+    V.cad = null; abrirCadastro(); if (estava) aviso(t('app.conta.saiu'));
+  },
+  desconectar: () => { RR.descartar(localStorage); V.novo = null; contaInfo = null; limparFichas(); esquecerChave(); C.esquecerSessao(); tgEstado.ligado = null; tgEstado.esperando = false; clearInterval(tgTimer); acesso = null; E = D.recomecar(); E.especies = ESPECIES.map((e) => e.id); noBanco = null; alinharConsole(); V.aba = 'painel'; V.sub = null; desenhar(); aviso(t('app.ajustes.desconectado')); },
+  recomecar: () => { E = D.recomecar(); E.especies = ESPECIES.map((e) => e.id); V.aba = 'painel'; V.sub = null; desenhar(); aviso(t('app.ajustes.recomecado')); },
+  // cadastro
+  cad_exemplo: () => { try { sessionStorage.setItem('teste:fk_exemplo', '1'); } catch (e) { /* sem armazenamento: só vale até recarregar */ } V.cad = null; const el = $('#cad'); if (el) el.remove(); if (location.hash === '#cadastro') history.replaceState(null, '', location.pathname); if (!jaViu()) setTimeout(passeio, 500); },
+  aceite_ok: async () => { if (!$('#aceite [data-campo="aceite_marca"]').checked) return aviso(t('app.cad.falta_termos')); try { await C.aceitarPolitica(acesso); } catch (e) { return aviso(t('app.banco.falhou')); } const el = $('#aceite'); if (el) el.remove(); },
+  cad_modo: (a) => { V.cad.modo = a === 'registrar' ? 'registrar' : 'entrar'; abrirCadastro(); }, cad_passo: (a) => { V.cad.passo = +a; abrirCadastro(); }, cad_email: async () => { const v = ($('[data-campo="cad_email"]').value || '').trim(); if (!/.+@.+\..+/.test(v)) return marcarErro('[data-campo="cad_email"]', t('app.cad.email_errado')); try { await C.pedirLink(v, V.cad.lingua, bancoDoLink()); V.cad.enviado = true; abrirCadastro(); } catch (e) { aviso(t('app.cad.link_erro')); } },
+  cad_google: () => { location.assign(C.urlGoogle(bancoDoLink(), location.href)); },
+  cad_lingua: async (a) => { V.cad.lingua = a; await carregarTextos(a); abrirCadastro(); }, cad_idade: (a) => { V.cad.idade = a; abrirCadastro(); }, cad_pet: (a) => { V.cad.pet = a === '1'; abrirCadastro(); },
+  cad_fim: async () => { if (!V.cad.termos) return aviso(t('app.cad.falta_termos')); if (acesso && acesso.sessao) { try { await C.criarPessoa(acesso, { nome: V.cad.nome.trim(), lingua: V.cad.lingua, maior: V.cad.idade === 'adulto' }); if (V.cad.apelido && apelidoValido(V.cad.apelido)) { try { const a = await trocarApelido(acesso, { apelido: V.cad.apelido }); if (a && a.erro) aviso(t('app.perfil.apelido_em_uso')); } catch (e) { /* o nome de exibição se escolhe depois, em Meu perfil */ } } } catch (e) { return aviso(t('app.banco.falhou')); } if (!(await lerDoBanco())) return; await resgatarVincular(); await resgatarCartucho(); } else { E.pessoa.nome = V.cad.nome.trim(); E.pessoa.lingua = V.cad.lingua; E.pessoa.cadastrado = true; salvar(); } const destino = V.cad.pet ? 'console' : 'painel', comConta = !!(acesso && acesso.sessao); V.cad = null; $('#cad').remove(); if (location.hash === '#cadastro') history.replaceState(null, '', location.pathname); if (comConta) { AS.guardarDestino(destino); AS.guardarPasso(5); V.as = null; } trocarLingua(E.pessoa.lingua).then(() => { ir(destino); if (comConta) abrirAssistente(5); else if (!jaViu()) setTimeout(passeio, 500); }); },
+};
+// Capa real que não carrega (404, sem rede): tira a imagem e vale a capa gerada (#506). O erro de imagem não borbulha: escuta na captura.
+// A capa chegou: some a espera das barras (e, se não vier, o 'error' abaixo tira a foto e a capa gerada fica).
+document.addEventListener('load', (ev) => { const im = ev.target; if (im && im.tagName === 'IMG' && im.classList.contains('capa-img')) im.parentElement?.classList.add('carregada'); }, true);
+document.addEventListener('error', (ev) => { const im = ev.target; if (im && im.tagName === 'IMG' && im.classList.contains('capa-img')) { const id = im.closest('[data-arg]')?.dataset.arg; if (id) capasQuebradas.add(id); im.parentElement?.classList.remove('com-foto'); im.remove(); } }, true);
+ligarArrasto(document);
+document.addEventListener('click', (ev) => {
+  const el = ev.target.closest('[data-acao]'); if (!el || el.disabled) return;
+  const f = ACOES[el.dataset.acao]; if (f) { ev.preventDefault(); f(el.dataset.arg, el); }
+});
+document.addEventListener('change', async (ev) => {
+  if (ev.target.id !== 'arquivoImportar' || !V.imp) return;
+  const arq = ev.target.files && ev.target.files[0]; if (!arq) return;
+  const imp = V.imp; imp.msg = null; imp.pre = null; imp.nome = arq.name.slice(0, 120);
+  if (arq.size > LIMITE_BYTES) imp.msg = 'grande';
+  else {
+    try {
+      const lido = lerPlanilha(await arq.text(), E.hoje);
+      if (lido.erro) imp.msg = lido.erro === 'sem_titulo' ? 'sem_titulo' : 'vazia';
+      else { imp.lido = lido; imp.pre = previa(lido, new Set([...D.todosLivros(E), ...E.desejos].map((l) => chaveTitulo(l.titulo)))); if (!lido.itens.length) imp.msg = 'nada'; }
+    } catch (e) { imp.msg = 'vazia'; }
+  }
+  abrirFolha(T.importar(E, imp));
+});
+document.addEventListener('input', (ev) => {
+  const el = ev.target.closest('[data-campo]'); if (!el) return;
+  if (el.classList.contains('ed-campo')) return sincronizarNota(el);
+  const v = el.type === 'checkbox' ? el.checked : el.value, c = el.dataset.campo;
+  if (c && c !== 'pf_apelido' && c !== 'cad_apelido') limparErro(el);
+  if (c === 'busca' || c === 'novo_busca') {
+    const pos = el.selectionStart;
+    if (c === 'busca') { V.busca = v; desenhar(); const n = $(`[data-campo="${c}"]`); n.focus(); n.setSelectionRange(pos, pos); } else { V.novo.busca = v; reabrirAdicionar({ c, p: pos }); }
+  } else if (c === 'novo_sec_nome') { if (V.novo && V.novo.edSec) V.novo.edSec.nome = v; } else if (c === 'novo_nome') V.novo.nome = v; else if (c === 'novo_prazo') V.novo.prazo = v;
+  else if (c === 'novo_materia' || c === 'novo_curso' || c === 'novo_semestre') V.novo[c.slice(5)] = v; else if (c === 'ed_materia' || c === 'ed_curso' || c === 'ed_semestre') { if (V.ed) V.ed[c.slice(3)] = v; }
+  else if (c === 'pf_nascimento' || c === 'pf_cidade' || c === 'pf_pais') V.pf[c.slice(3)] = v; else if (c === 'pf_nome') V.pf.nome = v; else if (c === 'pf_fuso') V.pf.fuso = v; else if (c === 'pf_meta') V.pf.meta = v; else if (c === 'pf_lembrete') V.pf.lembrete = v; else if (c === 'pf_apelido') { V.pf.apelido = v; conferirApelido(); }
+  else if (c === 'em_email') { if (V.em) V.em.email = v; }
+  else if (c === 'ap_palavra') { if (V.ap) V.ap.palavra = v; }
+  else if (c === 'inst_nao_avisar') V.instNaoAvisar = v;
+  else if (c === 'rc_texto' && V.rc) V.rc.texto = v;
+  else if (c === 'lx_palavra') { if (V.lx) V.lx.palavra = v; }
+  else if (c === 'desejo_titulo') V.desejo = v;
+  else if (c === 'capa_busca') { if (V.capaOpc) V.capaOpc.busca = v; }
+  else if (c === 'ma_valor') V.ma.valor = v;
+  else if (c === 'as_meta') { V.as.meta.valor = v; const b = $('#as [data-acao="as_meta_ok"]'); if (b) b.disabled = !(Number(v) >= 1); }
+  else if (c === 'cart_codigo') { if (V.cart) V.cart.codigo = String(v).toUpperCase().replace(/[^A-Z0-9]/g, ''); } else if (c === 'ed_nome') V.ed.nome = v; else if (c === 'ed_prazo') V.ed.prazo = v;
+  else if (c === 'novo_add_titulo' || c === 'novo_add_autor' || c === 'novo_add_paginas') { const m = V.novo && V.novo.achar && V.novo.achar.manual; if (m) m[c.slice(9)] = c === 'novo_add_paginas' ? String(v).replace(/\D/g, '') : v; }
+  else if (c === 'novo_item_titulo' || c === 'novo_item_autor' || c === 'novo_item_paginas') { if (V.novo && V.novo.item) V.novo.item[c.slice(10)] = c === 'novo_item_paginas' ? String(v).replace(/\D/g, '') : v; }
+  else if (c.startsWith('ed_u:')) { const [, id, k] = c.split(':'); if (V.ed && V.ed.unidades && V.ed.unidades[id] && ['unidade', 'de', 'ate'].includes(k)) V.ed.unidades[id][k] = k === 'unidade' ? v : String(v).replace(/\D/g, ''); }
+  else if (c === 'pagina') { V.reg.pagina = +v; atualizarResumo(); }
+  else if (c === 'nova_livro') V.nova.livro = v; else if (c === 'nova_texto') { V.nova.texto = v; contarCitacao(); avisoNotaVazia(); } else if (c === 'nova_pagina') V.nova.pagina = v;
+  else if (c === 'cad_nome') { V.cad.nome = v; const b = $('#cad [data-arg="3"]'); if (b) b.disabled = !(V.cad.idade === 'adulto' && v.trim() && (!V.cad.apelido || apelidoValido(V.cad.apelido))); }
+  else if (c === 'cad_apelido') { V.cad.apelido = v.trim(); conferirApelidoCad(); }
+  else if (c === 'cad_termos') V.cad.termos = v;
+  else if (c === 'aceite_marca') { const b = $('#aceite [data-acao="aceite_ok"]'); if (b) b.disabled = !v; }
+  if (c && c.startsWith('novo_') && c !== 'novo_busca') guardarRascunho();   // o rascunho acompanha o que a pessoa digita (#938)
+});
+$('#veu').addEventListener('click', fecharFolha);
+$('#registrar').addEventListener('click', () => abrirRegistro());
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') fecharFolha();
+  if (e.key === 'Enter' && e.target.matches('tr[data-acao]')) e.target.click();   // linhas da tabela da estante
+});
+
+// Lê tudo do banco; se falhar, segue com o que o aparelho tem.
+// ---------- aceite da política para quem já tinha conta (#356) ----------
+// Uma vez por abertura: se a conta ainda não aceitou a versão atual da política, mostra o aviso por cima do app.
+async function conferirAceite() {
+  if (V.aceiteConferido || !acesso || !acesso.sessao) return;
+  V.aceiteConferido = true;
+  try { const r = await C.situacaoAceite(acesso); if (C.faltaAceite(r)) abrirAceite(); } catch (e) { V.aceiteConferido = false; /* sem rede agora: pergunta de novo na próxima leitura */ }
+}
+function abrirAceite() {
+  let el = $('#aceite'); if (!el) { el = document.createElement('div'); el.id = 'aceite'; el.className = 'cad'; $('#app').append(el); }
+  el.innerHTML = `<h1>${esc(t('app.aceite.titulo'))}</h1><p class="fraco">${esc(t('app.aceite.texto'))}</p>
+    <label class="linha"><input type="checkbox" data-campo="aceite_marca"> <span>${esc(t('app.cad.aceito'))}<a href="https://flipkin.com.br/termos.html?lang=${esc(linguaAtual())}" target="_blank" rel="noopener">${esc(t('app.cad.aceito_termos_link'))}</a>${esc(t('app.cad.aceito_e'))}<a href="https://flipkin.com.br/privacidade.html?lang=${esc(linguaAtual())}" target="_blank" rel="noopener">${esc(t('app.cad.aceito_link'))}</a>.</span></label>
+    <button class="btn cheio" data-acao="aceite_ok" disabled>${esc(t('app.aceite.botao'))}</button>`;
+}
+
+async function lerDoBanco(trocarChave = true) {
+  try {
+    E = await buscarEstado(acesso); sessaoCaiu = false; E.banco = acesso.banco; E.especies = ESPECIES.map((e) => e.id); noBanco = retrato(); D.salvar(E); E.cartuchos = cartuchosLiberados();
+    await lerRecebidos();
+    conferirAceite();
+    return true;
+  } catch (e) {
+    if (acesso && acesso.sessao && e.codigo === 'sem_conta') { V.cad = V.cad || cadastroNovo(); return false; }   // entrou, mas ainda falta o cadastro
+    if (acesso && acesso.sessao && e.codigo === 'sessao') { C.esquecerSessao(); acesso = null; sessaoCaiu = true; return false; }      // sessão que não vale mais (a renovação já foi tentada uma vez): volta ao começo, explicando
+    // Chave guardada que o banco não conhece (de antes de uma mudança de projeto, por exemplo): ela é esquecida e vale a sessão do
+    // e-mail, se houver, sem aviso. Sem sessão, volta à entrada. Uma chave colada agora (trocarChave = false) só é recusada.
+    if (trocarChave && acesso && acesso.chave && e.codigo === 'chave') {
+      esquecerChave();
+      const s = comRenovacao(C.lerSessao());
+      acesso = s && (!bancoPedido || s.banco === bancoPedido) ? s : null;
+      if (acesso) return lerDoBanco(false);
+      return false;
+    }
+    aviso(t(e.codigo === 'chave' ? 'app.ajustes.chave_recusada' : 'app.banco.falhou')); return false;
+  }
+}
+
+// ---------- passeio (primeira entrada e o botão ?) ----------
+function passeio() {
+  fecharFolha(); V.aba = 'painel'; V.sub = null; desenhar();
+  const web = naWeb(), lado = web ? 'direita' : 'cima', aba = (k) => () => document.querySelector(`nav.abas [data-arg="${k}"]`);
+  const p = (alvo, chave, l = lado) => ({ alvo, titulo: t(`app.tutorial.${chave}_t`), texto: t(`app.tutorial.${chave}`), lado: l });
+  iniciarTutorial([
+    p(() => document.querySelector('#tela .miolo .cartao'), 'painel', 'baixo'),
+    p(() => $('#registrar'), 'registrar', web ? 'direita' : 'cima'),
+    p(aba('estante'), 'estante'), p(aba('roteiro'), 'roteiro'), p(aba('mapa'), 'mapa'),
+    ...(web ? [p(aba('estatisticas'), 'numeros')] : []),
+    ...(web ? [p(aba('mural'), 'mural'), p(() => $('.conta-chip'), 'ajustes_menu', 'direita')] : [p(aba('mais'), 'mais')]),
+    p(() => document.querySelector('nav.abas .estojo') || (web ? $('#guardarConsole') : document.querySelector('nav.abas [data-arg="console"]')), 'estojo', web && E.console.usar ? 'esquerda' : lado),
+    ...(web && E.console.usar ? [p(() => document.querySelector('iframe.console:not(.fora)'), 'console', 'esquerda')] : []),
+    p(() => $('#ajuda'), 'ajuda', 'baixo'),
+  ]);
+}
+
+// O console (a página dentro do app) lê `estado` e fala por `conversa` com a sessão do login; quando ela vence, pede aqui a renovação
+// (só o app renova, para dois não gastarem o mesmo refresh) e recebe a resposta pelo postMessage (#254).
+addEventListener('message', async (e) => {
+  if (e.origin !== location.origin || !e.data || e.data.tipo !== 'flipkin-renovar-sessao') return;
+  let ok = false;
+  try { if (acesso && acesso.sessao && acesso.renovar) { await acesso.renovar(); ok = true; } } catch (x) { ok = false; }
+  try { e.source.postMessage({ tipo: 'flipkin-sessao-renovada', ok }, location.origin); } catch (x) { /* o console já fechou */ }
+});
+
+// ---------- começo ----------
+(async () => {
+  const link = C.lerLink();
+  const erroLogin = /[?#&]error(_description)?=/.test(location.search + location.hash);   // o Google/Supabase devolveu erro: avisa em vez de ficar parado
+  if (erroLogin) C.limparEndereco();
+  if (link.vincular) C.guardarVincular(link.vincular);
+  if (link.cartucho) { C.guardarCartucho(link.cartucho); cartuchosLiberados(); }   // o ?r2=1 do link fica guardado antes de o endereço ser limpo
+  if (link.entrar || link.vincular || link.telegram || link.google || link.cartucho || link.vincularEmail) C.limparEndereco();
+  aplicarAnimacoes(document, animacoesLigadas(localStorage, !!(globalThis.matchMedia && globalThis.matchMedia('(prefers-reduced-motion: reduce)').matches)));
+  definirSons(sonsLigados(localStorage));
+  await carregarTextos((navigator.language || 'pt').slice(0, 2));   // os avisos de erro do banco precisam do catálogo já carregado (antes saíam como APP.AJUSTES.…)
+  // Com login guardado (ou link de entrada), ler o banco leva alguns segundos: até lá a tela não pode ficar vazia (relato do Rodrigo, 06/12).
+  telaChave = null; telaHtml = null;   // a tela de abertura apagou o conteúdo: o próximo desenho é completo
+  $('#tela').innerHTML = '<div class="abrindo" role="status" aria-label="FlipKin">' + LIVRO_ABRINDO + '<div class="logo"><p class="word">FlipKin</p><span class="bars"><i></i><i></i><i></i><i></i></span></div></div>';
+  if (link.entrar) await entrarPeloLink(link.entrar);
+  else if (link.google) await entrarPeloGoogle({ sessao: link.google.sessao, banco: link.banco || C.bancoSalvo() });
+  else if (link.telegram && !acesso) await entrarPeloTelegram(link);
+  else if (acesso) { await lerDoBanco(); await resgatarVincular(); }
+  await trocarLingua(E.pessoa.lingua || (navigator.language || 'pt').slice(0, 2));
+  if (erroLogin) aviso(t('app.cad.google_falhou'));
+  { // alça do console (web): recolhe e expande a sobreposição; o estado fica só neste navegador
+    const alca = $('#alcaConsole'); let recolhido = false;
+    try { recolhido = localStorage.getItem('teste:flipkin.console_recolhido') === '1'; } catch (e) { /* sem armazenamento */ }
+    const aplicar = () => { document.body.classList.toggle('console-recolhido', recolhido); alca.setAttribute('aria-expanded', String(!recolhido)); alca.setAttribute('aria-label', t(recolhido ? 'app.console.expandir' : 'app.console.recolher')); alca.title = alca.getAttribute('aria-label'); };
+    alca.addEventListener('click', () => { recolhido = !recolhido; try { localStorage.setItem('teste:flipkin.console_recolhido', recolhido ? '1' : '0'); } catch (e) { /* sem armazenamento */ } aplicar(); });
+    aplicar();
+  }
+  iniciarConsole({ get E() { return E; }, salvar, mudou: (o) => { desenhar(); if (o === 'ligou') aviso(t('app.pilhas.ligado')); if (o === 'hibernou') aviso(t('app.pilhas.hibernando')); if (o === 'tirou') aviso(t('app.pilhas.tirou')); } });
+  pronto = true; desenhar();   // de novo, agora com o console carregado (na web ele fica à direita)
+  if (link.vincularEmail) await confirmarEmailDoLink(link.vincularEmail);
+  if (acesso && acesso.sessao && C.lerCartucho() && E.pessoa.cadastrado !== false) await resgatarCartucho();   // link de cartucho de quem já estava entrado
+  if (location.hash === '#cadastro' || E.pessoa.cadastrado === false || V.cad || (link.vincular && !acesso) || (!acesso && !exemploEscolhido())) abrirCadastro();
+  else if (AS.lerPasso() && acesso && acesso.sessao) abrirAssistente(AS.lerPasso());   // criou a conta e não terminou o assistente: retoma de onde parou
+  else if (!jaViu()) setTimeout(passeio, 700);   // primeira entrada: o passeio pelo app
+})().finally(() => { if (!pronto) { pronto = true; desenhar(); } });   // se algo falhar no começo, o app aparece em vez de ficar em branco
+
+// Capas no aparelho (#759): um service worker só para imagens de capa (app/plataforma/sw.js). Sem ele o app funciona igual, só baixa as capas de novo.
+try { if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) navigator.serviceWorker.register('sw.js').catch(() => {}); } catch { /* sem service worker */ }

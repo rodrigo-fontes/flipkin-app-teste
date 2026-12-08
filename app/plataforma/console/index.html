@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f2c94c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="FlipKin">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icone-192.png">
+<link rel="apple-touch-icon" href="icone-180.png">
+<script src="https://telegram.org/js/telegram-web-app.js" async></script>
+<title>[TESTE] FlipKin</title>
+<!-- Fontes do próprio app (../css/fontes.css, OFL, arquivos em ../fonts): nada é pedido ao Google (#400, #555) -->
+<link rel="stylesheet" href="../css/fontes.css">
+<script src="erro.js?v=a566e3f"></script>
+<link rel="stylesheet" href="console.css?v=a566e3f">
+
+
+
+
+</head>
+<body>
+<button class="versao-nova" id="versaoNova" type="button" hidden>✨ Versão nova do pet · toque para atualizar</button>
+<div class="app">
+  <div class="corpo" id="corpo">
+    <section class="aba fixa" id="t0" role="tabpanel" aria-labelledby="aba-0">
+      <div class="stage" id="stage">
+        <div class="balao" id="balao" aria-live="polite"></div>
+        <svg class="cauda" id="cauda" aria-hidden="true"><path id="caudaP"/></svg>
+        <div class="pedeMic" id="pedeMic" role="dialog" aria-labelledby="pedeMicT" hidden>
+          <b id="pedeMicT">🎙 A Traça quer ouvir você</b>
+          <span>Para conversar pelo botão MIC, o app precisa do microfone. Ele só grava enquanto você segura o botão.</span>
+          <div><button type="button" id="pedeMicSim">Permitir microfone</button><button type="button" id="pedeMicNao" class="sec">Agora não</button></div>
+        </div>
+        <div class="grava" id="grava" role="status" aria-live="polite" hidden>
+          <div class="grava-topo"><b class="rec">● REC</b><span id="gravaTempo">0:00</span></div>
+          <canvas id="gravaOnda" width="240" height="44" aria-hidden="true"></canvas>
+          <small id="gravaDica">Solte para enviar · arraste para o lado para cancelar</small>
+        </div>
+        <div class="envio" id="envio" role="status" aria-live="polite" hidden><span id="envioTxt">Enviando mensagem…</span><i><i id="envioBarra"></i></i></div>
+        <div class="game" id="game">
+          <i class="argola" aria-hidden="true"></i>
+          <i class="antena" aria-hidden="true"><b></b></i>
+          <i class="alto" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></i>
+          <i class="microfone" aria-hidden="true"><b></b><em>MIC</em></i>
+          <i class="parafuso p1" aria-hidden="true"></i><i class="parafuso p2" aria-hidden="true"></i><i class="parafuso p3" aria-hidden="true"></i><i class="parafuso p4" aria-hidden="true"></i>
+          <button id="sLiga" type="button" aria-pressed="true" aria-label="Traça ligada: toque para desligar"><b class="off">OFF</b><span class="trilho"><i></i></span><b class="on">ON</b></button>
+          <span class="versao" id="versaoApp" aria-label="Versão do app"></span>
+          <div class="moldura">
+            <div class="marca"><span>TELA DE PONTOS · 44×32</span><i aria-hidden="true"><b id="led"></b><b></b><em>BAT</em></i></div>
+            <div class="lcd" id="lcd">
+              <div class="icons" id="iconsTop"></div>
+              <div class="confirma" id="confirmaDesliga" role="alertdialog" aria-labelledby="confT"><b id="confT">DESLIGAR A TRAÇA?</b><p>Ela para de comer, falar e mandar avisos. Sua leitura continua contando e, quando você ligar de novo, ela volta de onde parou.</p><span><button type="button" class="sim" id="confSim">A · DESLIGAR</button><button type="button" id="confNao">B · CANCELAR</button></span></div><i class="apagado" aria-hidden="true"></i><i class="linha" aria-hidden="true"></i><div class="sinc" id="sinc" role="status" aria-live="polite" hidden><span class="pontos" aria-hidden="true"><i></i><i></i><i></i></span><span id="sincTxt">SINCRONIZANDO</span></div><div class="tela" id="tela"><canvas id="cv" aria-label="Tela da Traça"></canvas></div>
+              <div class="icons" id="iconsBot"></div>
+            </div>
+          </div>
+          <div class="ctrl">
+          <div class="logo" aria-hidden="true"><b>FlipKin</b><i class="listras"><i></i><i></i><i></i><i></i></i></div>
+          <div class="botoes">
+            <div class="cruz" role="group" aria-label="Direcional">
+              <button class="btn cima" id="bU" aria-label="Cima"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></button>
+              <button class="btn esq" id="bL" aria-label="Esquerda"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+              <span class="centro" aria-hidden="true"><i></i></span>
+              <button class="btn dir" id="bR" aria-label="Direita"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+              <button class="btn baixo" id="bD" aria-label="Baixo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+            </div>
+            <button id="sSom" aria-pressed="true" aria-label="Som"><span class="chave"><em aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3z"/><path d="M16 9.5a3.5 3.5 0 0 1 0 5M18.5 7a7 7 0 0 1 0 10"/><path class="corte" d="M3 3l18 18"/></svg></em><span class="curso"><i></i></span><em aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3z"/><path d="M16 9.5a3.5 3.5 0 0 1 0 5M18.5 7a7 7 0 0 1 0 10"/></svg></em></span>SOM</button>
+            <div class="ab">
+              <button class="btn" id="bB" aria-label="B: voltar" data-rot="B"></button>
+              <button class="btn" id="bA" aria-label="A: abrir" data-rot="A"></button>
+            </div>
+          </div>
+          <div class="pilulas">
+            <button id="sFalar" class="falar" type="button" aria-label="Segure para falar com a Traça" hidden><span class="mic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span>MIC</button>
+            <button id="sRes" aria-label="Voltar para a tela inicial da Traça"><span></span>RESET</button>
+          </div>
+          
+          <div class="grelha" aria-hidden="true"><span class="etiqueta">MODELO TR-01<br>LEITURA · 1 JOGADOR</span><span class="furos"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
+          </div>
+<i class="frente" aria-hidden="true"></i><i class="lado le" aria-hidden="true"></i><i class="lado ld" aria-hidden="true"></i>
+          <div class="costas" id="costas" aria-hidden="true"><div class="miolo">
+            <i class="furo f1"></i><i class="furo f2"></i><i class="furo f3"></i><i class="furo f4"></i>
+            <div class="encaixe">
+              <button class="cartucho" id="cartucho" type="button" aria-label="Cartucho da Traça: toque para tirar; toque de novo para encaixar e desvirar o console" tabindex="-1">
+                <span class="dica" aria-hidden="true">TOQUE DE NOVO PARA ENCAIXAR</span>
+                <span class="relevo" aria-hidden="true"><b>FLIPKIN</b></span>
+                <span class="rotulo"><svg viewBox="0 0 200 190" role="img" aria-label="Rótulo do cartucho: a Traça pulando sobre uma pilha de livros, num céu azul com nuvens">
+<defs>
+<linearGradient id="cCeu" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5ec4f0"/><stop offset=".7" stop-color="#bfeafb"/><stop offset="1" stop-color="#e8f8ff"/></linearGradient>
+<linearGradient id="cMar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3aa6e8"/><stop offset="1" stop-color="#1c6fc4"/></linearGradient>
+<radialGradient id="cVerde" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#d6f7a8"/><stop offset="1" stop-color="#4fae32"/></radialGradient>
+<clipPath id="cArte"><rect x="0" y="34" width="200" height="132"/></clipPath>
+</defs>
+<rect width="200" height="190" fill="#fdfaf0"/>
+<rect x="0" y="0" width="200" height="34" fill="#ffd23f"/>
+<text x="100" y="24" text-anchor="middle" font-family="Silkscreen,monospace" font-size="21" fill="#1b8a8a" stroke="#0f5252" stroke-width="1.2" letter-spacing="3">TRAÇA</text>
+<g clip-path="url(#cArte)">
+<rect x="0" y="34" width="200" height="132" fill="url(#cCeu)"/>
+<text x="192" y="47" text-anchor="end" font-family="Silkscreen,monospace" font-size="7" fill="#123">TRC-40</text>
+<g fill="#fff" stroke="#9ad3ee" stroke-width="1.2"><path d="M20 60a8 8 0 0 1 14-4a7 7 0 0 1 12 3a6 6 0 0 1 0 11H22a6 6 0 0 1-2-10z"/><path d="M140 66a7 7 0 0 1 12-3a6 6 0 0 1 11 3a5 5 0 0 1 0 9h-21a5 5 0 0 1-2-9z"/></g>
+<circle cx="168" cy="96" r="12" fill="#ffe36b" stroke="#f0a020" stroke-width="2"/>
+<g stroke="#123" stroke-width="2" stroke-linejoin="round"><path d="M128 150l22-44 26 44z" fill="#e59a4c"/><path d="M150 106l26 44h-10z" fill="#c4743a"/><path d="M106 150l14-26 16 26z" fill="#f0b46a"/></g>
+<path d="M0 148q30-10 60 0t70 0t70 0v20H0z" fill="url(#cMar)" stroke="#123" stroke-width="2"/>
+<g stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" opacity=".8"><path d="M14 156q8-4 16 0M70 158q8-4 16 0M150 156q8-4 16 0"/></g>
+<g stroke="#123" stroke-width="2.2" stroke-linejoin="round">
+<rect x="18" y="134" width="84" height="14" rx="2" fill="#2f6fd1"/><rect x="26" y="121" width="72" height="14" rx="2" fill="#3ddc6e"/>
+<rect x="20" y="108" width="68" height="14" rx="2" fill="#ef4f6d"/><rect x="30" y="96" width="54" height="13" rx="2" fill="#ffd23f"/>
+</g>
+<g stroke="#123" stroke-width="1.3" opacity=".5"><path d="M24 141h72M32 128h60M26 115h56M36 102h42"/></g>
+<g transform="rotate(-18 92 74)">
+<g stroke="#123" stroke-width="2.4"><circle cx="46" cy="86" r="9" fill="url(#cVerde)"/><circle cx="60" cy="81" r="10" fill="url(#cVerde)"/><circle cx="75" cy="76" r="11" fill="url(#cVerde)"/></g>
+<g stroke="#123" stroke-width="2.4" stroke-linecap="round" fill="none"><path d="M88 52q-3-10-10-12M101 52q4-10 11-11"/></g>
+<circle cx="78" cy="40" r="4" fill="#ef4f6d" stroke="#123" stroke-width="2"/><circle cx="112" cy="41" r="4" fill="#ef4f6d" stroke="#123" stroke-width="2"/>
+<circle cx="95" cy="68" r="20" fill="url(#cVerde)" stroke="#123" stroke-width="2.6"/>
+<g fill="#fff" stroke="#123" stroke-width="2.4"><circle cx="88" cy="66" r="6.5"/><circle cx="104" cy="66" r="6.5"/></g>
+<path d="M94.5 65q1-2 3 0" fill="none" stroke="#123" stroke-width="2"/>
+<circle cx="89.5" cy="66.5" r="2.8" fill="#123"/><circle cx="105.5" cy="66.5" r="2.8" fill="#123"/>
+<path d="M89 76q6 7 12 0z" fill="#c2324e" stroke="#123" stroke-width="2"/>
+<g transform="rotate(10 120 82)"><rect x="110" y="74" width="24" height="17" rx="2" fill="#ef4f6d" stroke="#123" stroke-width="2.2"/><path d="M122 74v17" stroke="#123" stroke-width="1.8"/></g>
+</g>
+<g stroke="#123" stroke-width="1.6" fill="#fff38a"><path d="M150 120l3 6 6 2-6 2-3 6-3-6-6-2 6-2z"/><path d="M58 40l2 4 4 1.5-4 1.5-2 4-2-4-4-1.5 4-1.5z"/></g>
+<g stroke="#fff" stroke-width="2.4" stroke-linecap="round" opacity=".85"><path d="M34 70l-10-4M36 78l-12 0M40 86l-10 4"/></g>
+</g>
+<rect x="0" y="166" width="200" height="24" fill="#fdfaf0"/>
+<text x="8" y="182" font-family="Silkscreen,monospace" font-size="8.5" fill="#123">© 2026 FLIPKIN</text>
+<text x="192" y="182" text-anchor="end" font-family="Silkscreen,monospace" font-size="7.5" fill="#123">FEITO PARA LER</text>
+</svg></span>
+                <span class="seta" aria-hidden="true"></span>
+              </button>
+            </div>
+            <div class="placa" aria-hidden="true">
+              <span class="serie"><i></i><b>T00000040</b></span>
+              <span class="gravado">MODELO Nº FK-02 · © 2026 FLIPKIN<br>LEITURA: 1 PÁGINA POR VEZ<br>PILHAS: AA × 4 · FEITO PARA LER</span>
+            </div>
+            <div class="frisos" aria-hidden="true"></div>
+            <div class="tampa" aria-hidden="true"><i></i>
+              <div class="suporte"><svg viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke="#e9e8f3" stroke-width="2.4"><circle cx="9" cy="28" r="6"/><circle cx="19" cy="25" r="7"/><circle cx="28" cy="16" r="9"/></g><g fill="#e9e8f3"><circle cx="25" cy="15" r="2"/><circle cx="31" cy="15" r="2"/></g></svg>
+                <span>LEITURA, MANUTENÇÃO OU SUPORTE<b>/ajuda</b>NO TELEGRAM, A QUALQUER HORA</span></div>
+            </div>
+          </div></div>
+        </div>
+      </div>
+      <button class="fita-reabrir" id="fReabrir" type="button" hidden aria-label="Mostrar os áudios de novo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg>Áudios</button>
+      <div class="fita compacta" id="fita" hidden>
+        <div class="fita-linha enviado" id="eLinha" hidden>
+          <button class="fita-play" id="ePlay" type="button" aria-label="Tocar o último áudio que você enviou"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="eIco" d="M8 5l11 7-11 7z"/></svg></button>
+          <div class="fita-info"><b><u class="tag eu">Você</u><u class="rot">Último enviado</u></b><span id="eInfo"></span><i class="fita-barra"><i id="eProg"></i></i></div>
+        </div>
+        <div class="fita-linha" id="fLinha">
+          <button class="fita-play" id="fPlay" type="button" aria-label="Tocar a última resposta da Traça"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="fIco" d="M8 5l11 7-11 7z"/></svg></button>
+          <div class="fita-info"><b><u class="tag traca">Traça</u><u class="rot">Último recebido</u> <em id="fNova">NOVO</em></b><span id="fInfo"></span><i class="fita-barra"><i id="fProg"></i></i></div>
+        </div>
+        <div class="fita-ctl">
+          <button class="fita-bt" id="fMais" type="button" aria-expanded="false" aria-label="Mostrar detalhes dos áudios" title="Detalhes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+          <button class="fita-bt" id="fFecha" type="button" aria-label="Esconder os áudios (o botão Áudios traz de volta)" title="Esconder"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg></button>
+        </div>
+      </div>
+      <p class="estado-linha" id="estadoLinha" aria-live="polite"></p>
+    </section>
+    <div class="trilho" id="trilho">
+      <section class="aba" id="t1" role="tabpanel" aria-labelledby="aba-1"><div class="in">
+        <article class="carta">
+          <header class="cabeca">
+            <div class="foto"><svg viewBox="0 0 160 160" role="img" aria-label="Retrato da Traça: uma lagartinha verde de óculos redondos, com um livro">
+              <defs><radialGradient id="rg" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#d6f5b0"/><stop offset="1" stop-color="#8fcf6a"/></radialGradient></defs>
+              <circle cx="80" cy="84" r="64" fill="#ffd9a8"/><ellipse cx="80" cy="140" rx="54" ry="8" fill="#e9b97c"/>
+              <g fill="url(#rg)" stroke="#3a5a24" stroke-width="3"><circle cx="34" cy="118" r="17"/><circle cx="56" cy="114" r="19"/><circle cx="80" cy="110" r="20"/></g>
+              <g stroke="#3a5a24" stroke-width="3" fill="none" stroke-linecap="round"><path d="M88 42q-6-18-16-22M110 42q6-18 18-20"/></g>
+              <circle cx="71" cy="20" r="6" fill="#ff7a5c"/><circle cx="129" cy="22" r="6" fill="#ff7a5c"/>
+              <circle cx="100" cy="74" r="38" fill="url(#rg)" stroke="#3a5a24" stroke-width="3"/><ellipse cx="86" cy="58" rx="10" ry="6" fill="#fff" opacity=".55"/>
+              <circle cx="76" cy="86" r="7" fill="#ff9bb0" opacity=".8"/><circle cx="126" cy="86" r="7" fill="#ff9bb0" opacity=".8"/>
+              <g fill="#fff" stroke="#2a1d12" stroke-width="3.5"><circle cx="87" cy="72" r="11"/><circle cx="114" cy="72" r="11"/></g>
+              <path d="M98 71q2-3 5 0" fill="none" stroke="#2a1d12" stroke-width="3"/>
+              <circle cx="89" cy="73" r="4.5" fill="#2a1d12"/><circle cx="116" cy="73" r="4.5" fill="#2a1d12"/>
+              <circle cx="90.5" cy="71" r="1.6" fill="#fff"/><circle cx="117.5" cy="71" r="1.6" fill="#fff"/>
+              <path d="M94 90q6 6 12 0" fill="none" stroke="#2a1d12" stroke-width="3" stroke-linecap="round"/>
+              <g transform="rotate(-12 122 112)"><rect x="104" y="98" width="38" height="28" rx="3" fill="#e2473a" stroke="#2a1d12" stroke-width="3"/><path d="M123 98v28" stroke="#2a1d12" stroke-width="2.5"/><path d="M110 106h8M128 106h8" stroke="#ffd9a8" stroke-width="2.5" stroke-linecap="round"/></g>
+              <circle cx="110" cy="118" r="7" fill="url(#rg)" stroke="#3a5a24" stroke-width="3"/>
+            </svg></div>
+            <div class="ident">
+              <p class="nome">Traça <span class="bandeira" id="casa" role="img"></span></p>
+              <p class="resumo" id="resumo">Carregando…</p>
+              <span class="chip" id="chip">—</span>
+            </div>
+            <div class="faixa" id="faixa" role="img" aria-label="Fase da Traça e listras"><b class="ponta"><i></i><i></i><i></i><i></i></b></div>
+          </header>
+          <div class="miolo">
+            <div class="med" id="med"></div>
+            <div class="luta" id="luta"></div>
+            <div class="jorn" id="jorn"></div>
+            <div class="sem" id="sem"></div>
+          </div>
+          <footer class="rodape" id="rodape"></footer>
+        </article>
+        <div class="extras"><div class="card extra c-prox" id="xProx"></div><div class="card extra c-cit" id="xCit"></div><div class="card extra c-xrec" id="xRec"></div></div>
+        <details class="ajustes">
+          <summary><i class="pt" id="pt"></i><span id="fonteTxt" style="flex:1">Carregando…</span><span class="mais">Ajustes ▾</span></summary>
+          <div class="cfg">
+            <button class="lin" id="bAtu" type="button">Atualizar agora</button>
+            <button class="lin" id="bDiag" type="button">Copiar diagnóstico</button>
+            <textarea id="diagTxt" readonly hidden rows="6" style="width:100%;font:11px ui-monospace,monospace"></textarea>
+            <p class="dica" style="margin-top:6px"><b>Experimentar outros estados</b> (não muda nada nos seus dados):</p>
+            <div class="acoes">
+              <button class="lin" data-t="fome">Com fome</button><button class="lin" data-t="doente">Doente</button>
+              <button class="lin" data-t="hiberna">Hibernando</button><button class="lin" data-t="come">Comendo</button>
+              <button class="lin" data-t="banquete">Prato limpo e mudança</button><button class="lin" data-t="fase">Próxima fase</button>
+              <button class="lin" data-t="viagem">Países visitados</button><button class="lin" data-t="real">Voltar aos dados reais</button>
+            </div>
+            <p class="dica" id="appVersao">Versão do pet: …</p>
+            <p class="dica">No aparelho: <b>›</b> passa de ícone, <b>↵</b> abre, <b>‹</b> volta; toque na Traça para fazer carinho. No PC: setas, Enter, Esc e as teclas 1 a 4 para as abas.</p>
+          </div>
+        </details>
+      </div></section>
+      <section class="aba" id="t2" role="tabpanel" aria-labelledby="aba-2"><div class="in">
+        <div><h2>Passaporte</h2><p class="lead" id="mapaLead"></p></div>
+        <div class="card elastico c-mapa"><div id="mundo"></div>
+          <div class="leg"><span><i style="background:var(--vis)"></i>visitado</span><span><i style="background:var(--falta)"></i>no roteiro</span><span><i style="background:var(--terra)"></i>outros</span><span>● onde ela mora</span></div></div>
+        <div class="pass" id="pass"></div>
+        <div class="card extra c-cont" id="xCont"></div>
+      </div></section>
+      <section class="aba" id="t3" role="tabpanel" aria-labelledby="aba-3"><div class="in">
+        <div><h2>Painel</h2><p class="lead" id="painelLead"></p></div>
+        <div class="card elastico c-dia"><h3>Páginas por dia · 30 dias</h3><div class="barras" id="barras"></div><div class="eixo" id="eixo"></div></div>
+        <div class="card c-meta"><h3>Meta</h3><div id="meta"></div></div>
+        <div class="card extra c-cal" id="xCal"></div>
+        <div class="card c-sec"><h3>Seções do roteiro</h3><div class="linhas" id="secoes"></div></div>
+        <div class="card c-rec"><h3>Recordes</h3><div class="duo" id="recordes"></div></div>
+      </div></section>
+    </div>
+  </div>
+  <nav class="abas" id="nav" role="tablist" aria-label="Abas do app">
+    <button id="aba-0" role="tab" aria-controls="t0" data-i="0" aria-selected="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="3"/><rect x="8" y="5" width="8" height="7" rx="1"/><circle cx="12" cy="17" r="1.6"/></svg>FlipKin</button>
+    <button id="aba-1" role="tab" aria-controls="t1" data-i="1" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><circle cx="12" cy="10" r="3"/><path d="M8 17h8"/></svg>Card</button>
+    <button id="aba-2" role="tab" aria-controls="t2" data-i="2" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/></svg>Mapa</button>
+    <button id="aba-3" role="tab" aria-controls="t3" data-i="3" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Painel</button>
+  </nav>
+</div>
+<script src="console.js?v=a566e3f"></script>
+
+</body>
+</html>

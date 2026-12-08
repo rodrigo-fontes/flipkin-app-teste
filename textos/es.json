@@ -1,0 +1,3064 @@
+{
+  "_lingua": "es",
+  "marca": {
+    "nome": "FlipKin",
+    "slogan": "Tu consola de lectura"
+  },
+  "perfil": {
+    "nome": "FlipKin: lee y estudia más",
+    "curta": "Registra lo que lees, sigue tu plan y mira tu evolución. Lectura y estudio, con mascota virtual opcional.",
+    "descricao": "Lee y estudia más, divirtiéndote. 📚\n\nCuéntame lo que leíste a tu manera, en texto, foto del fragmento o audio: “leí 30 páginas de Botchan”. Lo registro y te muestro tu evolución.\n\n✅ Plan con plazo y ritmo\n📈 Meta, semana e historial\n🐣 Mascota virtual (opcional)\n📱 App en el móvil y en el computador\n\nToca INICIAR o escribe /ajuda."
+  },
+  "comandos": {
+    "li": "✍️ Registrar hasta dónde leíste (ej.: /li 120)",
+    "status": "📊 Resumen: libro, ritmo, meta y semana",
+    "livro": "📖 Ficha del libro: progreso y previsión",
+    "comecar": "⏱️ Encender el cronómetro de lectura",
+    "parar": "⏹️ Parar el cronómetro (ej.: /parar 150)",
+    "pet": "🐣 Tu mascota virtual hoy",
+    "app": "📱 Abrir FlipKin en el móvil o el computador",
+    "fase": "La fase de la mascota y sus rayas",
+    "mapa": "Pasaporte: países y siglos visitados",
+    "conquistas": "Tablero de logros y tu progreso",
+    "desafio": "El desafío de la semana",
+    "estatisticas": "Todos tus números y récords",
+    "terminei": "Marcar el libro actual como leído",
+    "pausei": "Pausar el libro actual",
+    "retomar": "Volver a un libro pausado o abandonado",
+    "abandonei": "Dejar el libro (sale de las cuentas)",
+    "desfazer": "Deshacer la última acción",
+    "avulso": "Libro fuera de tu ruta (ej.: /avulso Sapiens 50)",
+    "avulsos": "Listar las lecturas fuera de tu ruta",
+    "jali": "Libro leído en el pasado (solo historial)",
+    "quero": "Lista de deseos (ej.: /quero Meditaciones)",
+    "nota": "Guardar una nota sobre el libro actual",
+    "notas": "Ver las notas de un libro",
+    "citacao": "Guardar una cita (o envía la foto del fragmento)",
+    "citacoes": "Tus últimas citas",
+    "avaliar": "Calificar un libro de 0 a 100",
+    "pergunta": "Preguntar sobre tus notas y citas (ej.: /pergunta ¿qué anoté sobre el final?)",
+    "cronometro": "Velocidad y cuánto tiempo falta",
+    "meta": "Ver o cambiar la meta (fecha o minutos por día)",
+    "folga": "Días libres de la racha",
+    "lembrete": "Hora del recordatorio (fija, auto, apagar, activar)",
+    "retrospectiva": "Resumen del mes (o /retrospectiva año)",
+    "lingua": "Cambiar el idioma del bot (pt, en o es)",
+    "ajuda": "❓ Todos los comandos explicados"
+  },
+  "teclado": {
+    "livro_atual": "📖 Libro actual",
+    "comecar_leitura": "⏱ Empezar a leer",
+    "parar_leitura": "⏹ Detener lectura",
+    "status": "📊 Estado",
+    "pet": "🐾 Mascota",
+    "conquistas": "🏆 Logros",
+    "mapa": "🗺 Mapa",
+    "pratos": "🍽 Platos",
+    "ajuda": "❓ Ayuda",
+    "dica_campo": "Escribe la página donde te quedaste…"
+  },
+  "boas_vindas": {
+    "titulo": "📚 <b>{marca}</b>",
+    "ola": "¡Hola, {nome}! 👋",
+    "intro": "Acompaño tus lecturas y alimento a tu mascota con las páginas que lees.",
+    "o_que_faco": "<b>LO QUE HAGO</b>",
+    "faco_registro": "✏️ Anoto dónde te quedaste, en segundos",
+    "faco_ritmo": "📈 Calculo tu progreso, tu ritmo y cuándo terminarás",
+    "faco_meta": "🎯 Te digo si vas adelantado o atrasado con tu meta",
+    "faco_audio": "🎙 Convierto tus audios en notas o en comandos",
+    "faco_foto": "📸 Convierto la foto de un fragmento en una cita",
+    "faco_pet": "🐾 Alimento a tu mascota: come lo que lees y crece contigo",
+    "faco_lembrete": "🔔 Te aviso por la noche si pasa un día sin lectura",
+    "comece": "<b>EMPIEZA AHORA</b>",
+    "comece_exemplo": "¿Leíste hasta la página 40? Solo envíame:",
+    "fim": "<i>¡Buena lectura!</i>"
+  },
+  "ajuda": {
+    "titulo": "📚 <b>{marca} · ayuda</b>",
+    "fale": "💬 Habla a tu manera, por texto, audio o foto:\n<code>leí hasta la 150 de stoner</code>\n<code>ya leí sapiens</code>\nAntes de guardar algo, confirmo: toca Sí o Cancelar.\nLos comandos con / son solo atajos.\nCuando tardo, muestro el paso en el que estoy.",
+    "registrar": "✏️ <b>REGISTRAR</b>",
+    "registrar_pagina": "▪️ <code>120</code> · me quedé en la página 120 del libro actual\n▪️ <code>120 ayer</code> o <code>120 28/11</code> · otro día",
+    "registrar_porcentagem": "▪️ <code>35%</code> · página según el porcentaje del lector digital\n▪️ <code>/li 120 hamlet</code> · eligiendo el libro",
+    "registrar_estados": "▪️ /terminei · fin del libro\n▪️ /pausei · /retomar · /abandonei\n▪️ /desfazer · deshace la última acción",
+    "cronometro": "⏱ <b>CRONÓMETRO</b>",
+    "cronometro_uso": "▪️ /comecar · lo inicia\n▪️ <code>/parar 150</code> · para y mide\n▪️ /cronometro · velocidad y cuánto falta",
+    "fora": "📕 <b>FUERA DE LA RUTA</b>",
+    "fora_uso": "▪️ <code>/avulso Sapiens 50</code> · libro fuera de tu ruta\n▪️ <code>/jali Ensayos</code> · leído en el pasado\n▪️ <code>/quero Meditaciones</code> · lista de deseos",
+    "notas": "📝 <b>NOTAS Y CITAS</b>",
+    "notas_uso": "▪️ <code>/nota texto</code> · /notas\n▪️ <code>/citacao texto</code> · /citacoes\n▪️ <code>/avaliar 92</code> · tu nota para el libro\n▪️ 📸 foto de un fragmento → cita",
+    "pet": "🐾 <b>MASCOTA</b>",
+    "pet_uso": "▪️ /pet · medidores y fase\n▪️ 🎙 audio que empieza con su nombre: te responde con su voz\n▪️ <code>/pet desliga</code> · modo concentración",
+    "jornada": "🧭 <b>RECORRIDO</b>",
+    "jornada_uso": "▪️ /status · /estatisticas · /livro\n▪️ /mapa · /conquistas · /desafio · /retrospectiva",
+    "metas": "🎯 <b>METAS Y AVISOS</b>",
+    "metas_uso": "▪️ <code>/meta 30/06/2028</code> · fecha para terminar la ruta\n▪️ <code>/meta tempo 40</code> · minutos al día\n▪️ <code>/meta año 12</code> · libros en el año\n▪️ /folga · días de descanso de la racha\n▪️ <code>/lembrete 20</code> · hora del recordatorio · <code>/lembrete desliga</code>",
+    "idioma": "🌐 <b>IDIOMA</b>",
+    "idioma_uso": "▪️ <code>/lingua en</code> · English\n▪️ <code>/lingua pt</code> · português\n▪️ <code>/lingua es</code> · español",
+    "menu": "🔘 /menu · muestra los botones de abajo",
+    "dica": "💡 <i>Consejo: indica la página donde te quedaste, no cuántas páginas leíste.</i>",
+    "versao": "🔖 Versión {versao}"
+  },
+  "menu": {
+    "texto": "🔘 <b>Menú</b>\nToca un botón de abajo, o escribe a tu manera. Para ver todo lo que hago: /ajuda.",
+    "mais": "➕ <b>Más opciones</b>\nToca para usar, sin escribir comandos.",
+    "botao": {
+      "retro": "📅 Resumen",
+      "stats": "📈 Estadísticas",
+      "desafio": "🎯 Desafío",
+      "notas": "📝 Notas",
+      "cit": "💬 Citas",
+      "pratos": "🍽 Platos",
+      "curio": "💡 Curiosidad",
+      "desfazer": "↩️ Deshacer",
+      "app": "📱 Abrir la app",
+      "priv": "🔒 Privacidad",
+      "avisos": "🔔 Avisos"
+    }
+  },
+  "unidades": {
+    "paginas": {
+      "um": "{n} página",
+      "outros": "{n} páginas"
+    },
+    "dias": {
+      "um": "{n} día",
+      "outros": "{n} días"
+    },
+    "livros": {
+      "um": "{n} libro",
+      "outros": "{n} libros"
+    },
+    "folgas": {
+      "um": "{n} día libre",
+      "outros": "{n} días libres"
+    },
+    "minutos": {
+      "um": "{n} minuto",
+      "outros": "{n} minutos"
+    },
+    "horas": {
+      "um": "{n} hora",
+      "outros": "{n} horas"
+    },
+    "paginas_por_hora": "{n} págs./hora",
+    "paginas_por_dia": "{n} págs./día",
+    "notas": {
+      "um": "{n} nota",
+      "outros": "{n} notas"
+    },
+    "citacoes": {
+      "um": "{n} cita",
+      "outros": "{n} citas"
+    },
+    "medicoes": {
+      "um": "{n} medición",
+      "outros": "{n} mediciones"
+    },
+    "registros": {
+      "um": "{n} registro",
+      "outros": "{n} registros"
+    },
+    "vezes": {
+      "um": "{n} vez",
+      "outros": "{n} veces"
+    }
+  },
+  "status_livro": {
+    "a_ler": "Por leer",
+    "lendo": "Leyendo",
+    "pausado": "En pausa",
+    "lido": "Leído",
+    "abandonado": "Abandonado"
+  },
+  "registro": {
+    "estudo_unidade": "📚 {unidade}: {lidas} de {total} páginas",
+    "estudo_unidade_fim": "✅ {unidade}: unidad completada ({total} páginas)",
+    "estudo_tudo": "🎓 Leíste todo el material de {materia}. ¡Mucho éxito!",
+    "estudo_falta": "🗓 Faltan {paginas} para el examen, el {data} ({dias}).",
+    "estudo_falta_sem_prova": "Faltan {paginas} en el plan.",
+    "unidade_inexistente": "No encontré la unidad {n}. Este plan tiene {total} con rango de páginas.",
+    "unidade_ja_lida": "Ya pasaste el final de <b>{unidade}</b>.",
+    "sem_unidades": "Este plan aún no tiene unidades con rango de páginas. Defínelas en la app, en Editar plan.",
+    "nao_e_estudo": "El plan activo no es de estudio. Usa /li con la página, por ejemplo: <code>/li 120</code>",
+    "sem_roteiro": "No tienes un plan activo.",
+    "salvo": "✅ <b>{titulo}</b> · página {pagina} de {total} ({progresso})",
+    "sessao": "📖 {paginas} hoy",
+    "salvo_outro_dia": "✅ Registrado el {data}: <b>{titulo}</b>, página {pagina}.",
+    "terminou": "🏁 <b>¡Terminaste {titulo}!</b> {dias_lendo}",
+    "pausado": "⏸ <b>{titulo}</b> en pausa en la página {pagina}. Cuando quieras volver: /retomar",
+    "retomado": "▶️ De vuelta a <b>{titulo}</b>, en la página {pagina}.",
+    "abandonado": "🏳 <b>{titulo}</b> ya no cuenta en tus totales. Las páginas leídas siguen contando.",
+    "desfeito": "↩️ Deshecho: {o_que}.",
+    "nada_para_desfazer": "No hay nada que deshacer.",
+    "pagina_invalida": "No entendí la página. Envía solo el número, por ejemplo: <code>120</code>",
+    "pagina_maior_que_livro": "<b>{titulo}</b> tiene {total} páginas. ¿Puedes revisar la página que enviaste?",
+    "pagina_menor": "Ya estabas en la página {atual} de <b>{titulo}</b>. ¿De verdad quieres volver a la {pagina}?",
+    "salto_suspeito": "🤔 ¿Página <b>{pagina}</b> de <b>{titulo}</b>? Serían {paginas} desde el último registro (pág. {atual}). ¿Confirmas?",
+    "livro_nao_encontrado": "No encontré \"{consulta}\" en tus libros. Si es un libro nuevo, usa <code>/avulso</code>.",
+    "varios_lendo": "Estás leyendo más de un libro: {lista}. Dime cuál, por ejemplo: <code>/li 120 {exemplo}</code>",
+    "varios_encontrados": "Encontré más de uno: {lista}. Dime cuál por el título completo.",
+    "nenhum_livro": "Todavía no tienes libros. Arma una ruta en la plataforma o envía <code>/avulso Título</code>.",
+    "data_futura": "Esa fecha todavía no llegó. Envía la página de hoy o de un día que ya pasó.",
+    "data_invalida": "No entendí la fecha. Ejemplo: <code>120 28/11</code>",
+    "desfeito_leitura": "la página {pagina} de <b>{titulo}</b>",
+    "porcentagem": "📐 {pct} ≈ pág. {pagina}",
+    "avaliado": "⭐ Nota {nota} para <b>{titulo}</b>.",
+    "nota_invalida": "La nota va de 0 a 100. Ejemplo: <code>/avaliar 85</code>",
+    "nada_pausado": "No hay ningún libro en pausa para retomar.",
+    "ja_pausado": "<b>{titulo}</b> ya estaba en pausa. Para volver: /retomar",
+    "nao_esta_lendo": "No estás leyendo <b>{titulo}</b> ahora.",
+    "confirmar_sim": "✅ Sí, página {pagina}",
+    "confirmar_cancelar": "✖️ Cancelar",
+    "cancelado": "Vale, lo cancelé. No se guardó nada.",
+    "desfeito_medicao": "y la medición de tiempo",
+    "folga_retirada": "🛟 Se retiró el día libre que esta lectura había dado. Saldo: {saldo}.",
+    "desfeito_avaliacao": "la nota de <b>{titulo}</b>, que volvió a {nota}",
+    "desfeito_avaliacao_sem": "la nota de <b>{titulo}</b>, que volvió a quedar sin nota",
+    "desfeito_avulso": "el libro <b>{titulo}</b> que acababas de añadir",
+    "desfeito_desejo": "el deseo <b>{titulo}</b> que acababas de añadir",
+    "previsao": "📅 Previsión para terminar: {data}",
+    "prato_limpo": "🍽 <b>¡Plato limpio!</b>",
+    "mordida": "🍽 Un bocado de {paginas} · falta en el plato {barra} · comida n.º {n}",
+    "roteiro_linha": "📚 Plan de lectura: {pct} · {paginas} leídas",
+    "secao_concluida": "🏅 <b>¡Sección completada: {secao}!</b>",
+    "listra_ganha": "➕ <b>¡Tu mascota ganó una raya!</b>",
+    "metade": "🚩 <b>¡La mitad del plan!</b> De aquí en adelante falta menos de lo que ya leíste.",
+    "roteiro_fim": "🏆 <b>¡Plan de lectura completado!</b> Leíste todos los libros. ¡Qué viaje!",
+    "desfeito_estado_pausar": "la pausa de <b>{titulo}</b>, que vuelve a estar en lectura",
+    "desfeito_estado_retomar": "la reanudación de <b>{titulo}</b>, que vuelve a estar en pausa",
+    "desfeito_estado_abandonar": "el abandono de <b>{titulo}</b>, que vuelve a la lectura",
+    "desfeito_estado_terminar": "el final de <b>{titulo}</b>, que vuelve a la lectura",
+    "pet_fala": "{icone} <b>{nome}</b>: “{fala}”",
+    "meta_ano_50": "🎯 <b>¡Mitad de la meta del año!</b> {feito} de {meta}.",
+    "meta_ano_75": "🎯 <b>¡75% de la meta del año!</b> {feito} de {meta}. Falta poco.",
+    "meta_ano_100": "🎉 <b>¡Meta del año cumplida!</b> {feito} de {meta}."
+  },
+  "texto_livre": {
+    "entendi": "🤔 Entendí: <code>{comando}</code>\n¿Confirmas?",
+    "sim": "✅ Sí",
+    "cancelar": "✖️ Cancelar",
+    "cancelado": "Está bien, no hice nada."
+  },
+  "ritual": {
+    "inicio": "🎬 <b>Ritual de fin de libro</b> · 3 preguntas (/pular para salir)",
+    "pergunta_nota": "<b>1/3</b> · ¿Qué nota le das a <i>{titulo}</i>, de 0 a 100?",
+    "nota": "⭐ Nota {nota} guardada.",
+    "pergunta_frase": "<b>2/3</b> · ¿Qué frase o idea se quedó contigo?",
+    "pergunta_recomenda": "<b>3/3</b> · ¿Recomendarías este libro? ¿A quién?",
+    "nota_invalida": "Manda solo un número de 0 a 100 (o /pular).",
+    "ficha": "📇 <b>Ficha de lectura · {titulo}</b>",
+    "fim": "Todo guardado. ¡Que venga el siguiente!",
+    "encerrado": "Ritual cerrado. Puedes valorarlo después con <code>/avaliar 90</code>.",
+    "sem_ritual": "No hay ningún ritual en curso."
+  },
+  "anotacoes": {
+    "nota_salva": "📝 Nota guardada en <b>{titulo}</b>. Tienes {notas} sobre él.",
+    "citacao_salva": "💬 Cita de <b>{titulo}</b> guardada en el mural. El mural tiene {citacoes}.",
+    "nota_vazia": "Escribe la nota después del comando, por ejemplo: <code>/nota El aburrimiento empuja a la diversión.</code>",
+    "citacao_vazia": "Escribe el fragmento después del comando: <code>/citacao texto</code>. O manda la foto del subrayado.",
+    "citacao_longa": "La cita es demasiado larga: el límite es de {max} caracteres. Guarda solo el fragmento que más importa.",
+    "notas_titulo": "📝 <b>{titulo}</b> · {notas}",
+    "sem_notas": "Todavía no hay notas sobre <b>{titulo}</b>. Usa <code>/nota texto</code>.",
+    "mural_titulo": "💬 <b>Mural de citas</b> · {citacoes}",
+    "mural_vazio": "El mural todavía está vacío. Usa <code>/citacao texto</code> o manda la foto de un subrayado.",
+    "desfeita_nota": "↩️ Borré la nota de <b>{titulo}</b>:\n<i>{trecho}</i>",
+    "desfeita_citacao": "↩️ Quité la cita de <b>{titulo}</b> del mural:\n<i>{trecho}</i>"
+  },
+  "meta": {
+    "ano": {
+      "titulo": "📅 <b>Meta de {ano}:</b> {meta}",
+      "barra": "{barra} {feito}/{meta}",
+      "esperado": "A hoy lo esperado sería ~{esperado} · {situacao}",
+      "situacao": {
+        "cumprida": "Cumplida",
+        "adiantada": "Adelantada",
+        "no_ritmo": "Al día",
+        "atrasada": "Atrasada"
+      },
+      "falta": "Faltan {restante}: unas {por_semana} por semana hasta fin de año.",
+      "cumprida": "🎉 ¡Meta del año cumplida!",
+      "definida": "📅 Meta del año: <b>{meta}</b>. Mira el avance con <code>/meta año</code>.",
+      "apagada": "📅 Meta del año borrada.",
+      "sem_meta": "Aún no tienes meta del año. Crea una con <code>/meta año 12</code> (libros) o <code>/meta año 3000 paginas</code>.",
+      "mudar": "Para cambiarla: <code>/meta año 12</code> · <code>/meta año 3000 paginas</code> · borrar: <code>/meta año borrar</code>",
+      "uso": "No entendí. Ejemplos: <code>/meta año 12</code> (libros), <code>/meta año 3000 paginas</code>, <code>/meta año borrar</code>",
+      "valor": "Elige de 1 a 1.000 libros o de 1 a 100.000 páginas."
+    },
+    "situacao": {
+      "adiantado": "Adelantado",
+      "no_ritmo": "Al día",
+      "atrasado": "Atrasado",
+      "concluido": "Completado",
+      "prazo_vencido": "Plazo vencido",
+      "sem_registros": "Sin registros"
+    },
+    "resumo": "🎯 Meta: {data} · {necessarias} para llegar · tu ritmo: {ritmo}",
+    "mudou": "🎯 Meta nueva: terminar antes del {data}.",
+    "data_invalida": "No entendí la fecha. Ejemplo: <code>/meta 30/06/2028</code>",
+    "paginas_titulo": "🎯 <b>Meta de páginas:</b> terminar antes del <b>{data}</b>",
+    "paginas_sem_data": "🎯 <b>Meta de páginas:</b> sin fecha objetivo.",
+    "paginas_precisa": "Necesitas {ritmo}{tempo} · {situacao}",
+    "paginas_tempo": " (~{tempo} de lectura)",
+    "paginas_mudar": "Para cambiarla: <code>/meta 30/06/2028</code>",
+    "tempo_titulo": "⏱ <b>Meta de tiempo:</b> {min} min al día",
+    "tempo_semana": " · esta semana ~{semana} min/día",
+    "tempo_mudar": "Para cambiarla: <code>/meta tiempo 45</code> · apagar: <code>/meta tiempo off</code>",
+    "tempo_nenhuma": "⏱ <b>Meta de tiempo:</b> ninguna. Para crearla: <code>/meta tiempo 40</code> (40 minutos al día)",
+    "tempo_gravada": "⏱ Meta de tiempo: <b>{min} min al día</b>.",
+    "tempo_velocidade": "A tu velocidad ({velocidade}), son ~{paginas} al día.",
+    "tempo_sem_velocidade": "Cronometra una lectura (<code>/comecar</code>) para que mida tu ritmo.",
+    "tempo_continua": "La meta de páginas (fecha objetivo) sigue vigente. Mira las dos con /meta.",
+    "tempo_desligada": "⏱ Meta de tiempo apagada. La meta de páginas continúa.",
+    "tempo_invalido": "Elige entre 5 y 480 minutos al día.",
+    "data_passada": "La meta debe ser una fecha futura.",
+    "sem_roteiro": "Aún no tienes un plan de lectura, así que no hay fecha objetivo. Arma uno en la plataforma."
+  },
+  "folgas": {
+    "ganhou": "🛟 <b>¡Ganaste un día libre!</b> {dias} seguidos leyendo. Saldo: {saldo}.",
+    "saldo_cheio": "🛟 ¡{dias} seguidos! Tu saldo de días libres ya está lleno ({maximo}).",
+    "usada": "🛟 Ayer pasó sin lectura, así que usé 1 día libre. Tu racha sigue: {dias}.",
+    "devolvida": "🛟 Leíste en un día marcado como libre, así que el día volvió a tu saldo ({saldo}).",
+    "sem_folgas": "Ahora no tienes días libres. Ganas uno cada {n} días seguidos leyendo.",
+    "estado_titulo": "🛟 <b>Días libres</b>",
+    "estado_saldo": "Saldo: <b>{saldo}</b> (guardo hasta {maximo})",
+    "estado_sequencia": "🔥 Racha: {dias}",
+    "estado_proxima": " · próximo día libre en {dias}",
+    "estado_explica": "Ganas 1 día libre cada {n} días seguidos leyendo. ¿Pasó un día sin leer? Usa <code>/folga ayer</code> (o <code>/folga hoy</code>). Si lees ese día de todos modos, el día libre vuelve.",
+    "estado_usadas": "<b>Últimos días libres usados</b>",
+    "usada_linha": "· {data}",
+    "usar_ok": "🛟 Día libre usado el {data}. Tu racha sigue: {dias}. Saldo: {saldo}.",
+    "uso": "Dime el día: <code>/folga hoy</code>, <code>/folga ayer</code> o <code>/folga 03/12</code>.",
+    "dia_com_leitura": "Leíste el {data}, así que no necesitas un día libre ese día.",
+    "ja_usada": "El día libre del {data} ya fue usado.",
+    "dia_antigo": "Solo se puede usar un día libre en los últimos 7 días.",
+    "data_invalida": "No entendí el día. Ejemplo: <code>/folga ayer</code> o <code>/folga 03/12</code>.",
+    "data_futura": "Ese día aún no llegó. Usa <code>/folga hoy</code> o un día que ya pasó."
+  },
+  "lingua": {
+    "nome": {
+      "pt": "Português",
+      "en": "English",
+      "es": "Español"
+    },
+    "atual": "🌐 Idioma actual: <b>{nome}</b>.\nCámbialo cuando quieras: <code>/lingua pt</code>, <code>/lingua en</code> o <code>/lingua es</code>. También vale en la app.",
+    "trocada": "🌐 ¡Listo! Ahora hablo <b>{nome}</b>. Cámbialo otra vez cuando quieras: <code>/lingua</code>.",
+    "uso": "Usa <code>/lingua pt</code> (português), <code>/lingua en</code> (English) o <code>/lingua es</code> (español)."
+  },
+  "lembrete": {
+    "noite": "🔔 El día se está acabando y todavía no hay lectura. ¡Una página ya cuenta!",
+    "hora": "🔔 Recordatorio a las {hora}h.",
+    "desligado": "🔕 <b>Recordatorio apagado.</b> Para volver: <code>/lembrete activar</code>",
+    "fixo": "🔔 Recordatorio fijo a las <b>{hora}h</b>.",
+    "auto_aprendido": "🔔 Recordatorio a las <b>{hora}h</b>, aprendido de tu horario: sueles registrar hasta cerca de las {fim} ({amostras} de los últimos 60 días).",
+    "auto_padrao": "🔔 Recordatorio a las <b>{hora}h</b> (por defecto). Con {faltam} más hechos justo al leer, paso a usar tu horario.",
+    "so_se_passar": "Solo aviso si el día está pasando sin lectura.",
+    "opcoes": "<i>Fijar: <code>/lembrete 20</code> · automático: <code>/lembrete auto</code> · parar: <code>/lembrete apagar</code></i>",
+    "desligado_aviso": "🔕 <b>Recordatorio apagado.</b> Ya no aviso cuando el día pase sin lectura.",
+    "desligado_volta": "<i>Para volver: <code>/lembrete activar</code></i>",
+    "hora_invalida": "Hora inválida: usa de 0 a 23.",
+    "uso": "Usa <code>/lembrete 20</code> para fijarlo a las 20h, o <code>/lembrete auto</code> para que aprenda de tu horario."
+  },
+  "pet": {
+    "estado": {
+      "bem": "😊 Panza llena",
+      "fome": "🍽 Con hambre",
+      "doente": "🤒 Salud baja: 2 días sin lectura",
+      "hiberna": "💤 Hibernando",
+      "ovo": "🥚 Esperando la primera lectura"
+    },
+    "medidores": {
+      "fome": "hambre",
+      "energia": "energía",
+      "humor": "ánimo",
+      "sabedoria": "sabiduría"
+    },
+    "comeu_hoje": "🍽 {nome} comió {paginas} hoy.",
+    "metamorfose": "🦋 <b>¡METAMORFOSIS!</b> {nome} se convirtió en <b>{fase}</b>.",
+    "listra_nova": "¡Raya nueva! Faltan {faltam} para la próxima fase.",
+    "desligado": "💤 <b>{nome} está en modo foco.</b> Tu lectura sigue contando como siempre. Para volver: <code>/pet on</code>",
+    "acordou": "¡{nome} volvió! Mientras tanto, leíste {paginas}.",
+    "comando": {
+      "uso": "Usa <code>/pet on</code>, <code>/pet off</code>, <code>/pet pilas</code>, <code>/pet sin pilas</code> o <code>/pet nombre Fulano</code>.",
+      "ligou": "🐾 <b>¡{nome} despertó!</b> Vuelve a vivir junto con tu lectura.",
+      "desligou": "💤 <b>{nome} está en modo foco.</b> Tu lectura sigue contando con normalidad. Para volver: <code>/pet on</code>",
+      "ja_ligado": "{nome} ya está despierto.",
+      "ja_desligado": "{nome} ya está en modo foco. Para despertarlo: <code>/pet on</code>",
+      "sem_pilhas": "🪫 {nome} no tiene pilas. Para ponerlas: <code>/pet pilas</code>",
+      "pilhas_postas": "🔋 Pilas puestas. {nome} está dormido; para despertarlo: <code>/pet on</code>",
+      "ja_com_pilhas": "{nome} ya tiene pilas.",
+      "pilhas_tiradas": "🪫 Pilas quitadas. No se borró nada; para volver: <code>/pet pilas</code>",
+      "ja_sem_pilhas": "{nome} ya no tiene pilas.",
+      "nome_ok": "✏️ Ahora se llama <b>{nome}</b>.",
+      "nome_invalido": "El nombre debe tener de 1 a 24 caracteres, sin los signos &lt; &gt; &amp;."
+    },
+    "voz": {
+      "icone": {
+        "sapo": "🐸",
+        "joaninha": "🐞",
+        "agua_viva": "🪼",
+        "borboleta": "🦋",
+        "mariposa": "🦋",
+        "bicho_da_seda": "🐛",
+        "besouro": "🪲",
+        "vaga_lume": "✨",
+        "abelha": "🐝",
+        "formiga": "🐜",
+        "libelula": "🪽",
+        "efemera": "🪽",
+        "cigarra": "🦗",
+        "ra": "🐸",
+        "salamandra": "🔥",
+        "tritao": "🦎",
+        "caranguejo": "🦀",
+        "lagosta": "🦞",
+        "estrela": "⭐",
+        "enguia": "⚡"
+      },
+      "sapo": {
+        "leitura": "Croac. Otro trocito de laguna leído.",
+        "sequencia": "¡Croac, croac! Días y días con la laguna al día.",
+        "grande": "¡Qué zambullida! La laguna se detuvo a escuchar.",
+        "fim": "¡CROOAC! Libro entero tragado, sin sobrar página."
+      },
+      "joaninha": {
+        "leitura": "Una página más, un lunar más de suerte.",
+        "sequencia": "¡Días seguidos! Gané lunares extra.",
+        "grande": "¡Cuántas páginas! Volé sin querer.",
+        "fim": "¡Terminamos! Este libro merece siete lunares."
+      },
+      "agua_viva": {
+        "leitura": "Fui flotando contigo por estas páginas.",
+        "sequencia": "Día tras día, la marea de la lectura no para.",
+        "grande": "¡Qué corriente! Me dejé llevar entera.",
+        "fim": "Fin de la marea. Sigo flotando en esta historia."
+      },
+      "borboleta": {
+        "leitura": "Una página ligera, de las que hacen aletear.",
+        "sequencia": "¡Días seguidos! Mis alas están más coloridas.",
+        "grande": "¡Cuánto vuelo hoy! Ni me posé.",
+        "fim": "¡Nueva fase! Este libro me dejó distinta."
+      },
+      "mariposa": {
+        "leitura": "¡Ñam! Un bordecito de página, delicioso.",
+        "sequencia": "Noche tras noche y el papel no se acaba. ¡Ñam!",
+        "grande": "¡Ñam, ñam, ñam! Hoy fue un banquete.",
+        "fim": "Libro devorado hasta la contraportada. ¡Ñam final!"
+      },
+      "bicho_da_seda": {
+        "leitura": "Un hilo más de la historia enrollado.",
+        "sequencia": "Hilo a hilo, el capullo de los días ya está grueso.",
+        "grande": "¡Cuánto hilo hoy! Ya da para una sábana.",
+        "fim": "La historia se cerró. El capullo quedó perfecto."
+      },
+      "besouro": {
+        "leitura": "Paso firme. Otro tramo cargado.",
+        "sequencia": "Días seguidos, caparazón duro. Nadie me para.",
+        "grande": "¡Hoy cargué un peso enorme de páginas!",
+        "fim": "Libro entero a cuestas, y llegamos al final."
+      },
+      "vaga_lume": {
+        "leitura": "Encendí una lucecita para esta página.",
+        "sequencia": "¡Días seguidos! Estoy brillando más fuerte.",
+        "grande": "¡Cuánta lectura! Encendí toda la noche.",
+        "fim": "Fin del libro. Dejo la luz encendida por él."
+      },
+      "abelha": {
+        "leitura": "¡Bzz! Una gota más de miel de lectura.",
+        "sequencia": "¡Bzz, bzz! La colmena de los días está llena.",
+        "grande": "¡Cuántas flores visitadas hoy! ¡Bzzz!",
+        "fim": "¡Panal lleno! Libro terminado, miel asegurada."
+      },
+      "formiga": {
+        "leitura": "Un pasito más. Así es como se llega.",
+        "sequencia": "Día tras día, fila firme. El camino ya está marcado.",
+        "grande": "¡Hoy cargué mucho más que mi peso!",
+        "fim": "Llegamos al hormiguero: libro concluido."
+      },
+      "libelula": {
+        "leitura": "Floté sobre esta página. Qué vista.",
+        "sequencia": "Días seguidos, vuelo preciso, sin desvíos.",
+        "grande": "¡Qué velocidad! Crucé todo el lago.",
+        "fim": "Aterrizaje suave en el punto final. Perfecto."
+      },
+      "efemera": {
+        "leitura": "Hoy es mi día, y lo pasé leyendo.",
+        "sequencia": "¡Días seguidos! Para mí, eso es una eternidad.",
+        "grande": "Hoy valió por una vida entera.",
+        "fim": "Terminé el libro. Mi vida ya valió la pena."
+      },
+      "cigarra": {
+        "leitura": "¡Cri-cri! Canté bajito esta página.",
+        "sequencia": "¡Cri-cri-cri! Días seguidos: el verano es nuestro.",
+        "grande": "¡Qué concierto! Canté página por página.",
+        "fim": "¡CRIIII! Fin del libro, aplauso de verano."
+      },
+      "ra": {
+        "leitura": "¡Brinquito! Una página más, de piedra en piedra.",
+        "sequencia": "Salto tras salto: días y días sin caer.",
+        "grande": "¡Qué salto! Crucé todo el pantano.",
+        "fim": "¡Último brinco! Estamos al otro lado del libro."
+      },
+      "salamandra": {
+        "leitura": "Una página más, y yo aquí calentita.",
+        "sequencia": "¡Días seguidos! La brasa de la lectura no se apaga.",
+        "grande": "Hoy creció la hoguera. ¡Cuántas páginas!",
+        "fim": "Fin del libro. Salgo de las brasas renovada."
+      },
+      "tritao": {
+        "leitura": "Otra brazada tranquila de lectura.",
+        "sequencia": "Días seguidos nadando al mismo ritmo.",
+        "grande": "¡Cuántas brazadas hoy! Crucé el lago.",
+        "fim": "Llegué a la orilla: libro terminado."
+      },
+      "caranguejo": {
+        "leitura": "De lado también se llega. Una página más.",
+        "sequencia": "¡Días seguidos! Chasqueo las pinzas de alegría.",
+        "grande": "¡Clac! Qué agarre de página hoy.",
+        "fim": "¡Clac, clac! Libro agarrado hasta el final."
+      },
+      "lagosta": {
+        "leitura": "Sin prisa. Una página más en el fondo del mar.",
+        "sequencia": "Días seguidos. Quien vive mucho sabe lo que vale.",
+        "grande": "Es raro ver tanta lectura de golpe. Honrada.",
+        "fim": "Un libro más en mi caparazón de historias."
+      },
+      "estrela": {
+        "leitura": "Cinco brazos, una página abrazada.",
+        "sequencia": "¡Días seguidos! Estoy brillando en las cinco puntas.",
+        "grande": "¡Cuántas páginas! Las abracé todas con cinco brazos.",
+        "fim": "El libro terminó, pero queda abrazado en mí."
+      },
+      "enguia": {
+        "leitura": "Me deslicé por una página más.",
+        "sequencia": "¡Días seguidos! Hasta estoy soltando chispas.",
+        "grande": "¡Zzzap! Cuánta energía de lectura hoy.",
+        "fim": "Libro concluido. Descarga final: ¡zzzap!"
+      }
+    }
+  },
+  "cronometro": {
+    "ligado": "⏱ <b>Cronómetro en marcha</b> · {titulo} · desde la pág. {pagina} · {hora}\n\nCuando pares, manda la página (<code>{exemplo}</code>) o el porcentaje (<code>35%</code>).\n<i>Para descartar: /parar cancelar</i>",
+    "descartado_antes": "🔄 Se descartó el cronómetro anterior ({titulo}).",
+    "ja_lido": "<b>{titulo}</b> ya está leído. Indica otro libro: <code>/comecar #2</code>",
+    "nao_ligado": "El cronómetro no está en marcha. Para iniciarlo: /comecar",
+    "descartado": "⏹ Cronómetro descartado, sin medición.",
+    "falta_pagina": "⏸ Cronómetro parado en <b>{tempo}</b>. ¿Hasta dónde llegaste en <b>{titulo}</b>? Manda la página (<code>{exemplo}</code>) o el porcentaje (<code>35%</code>).\n<i>Para descartar: /parar cancelar</i>",
+    "pagina_nao_passa": "La página final ({pagina}) no pasa de la inicial ({inicial}), así que no puedo medir. Revisa los números.",
+    "sem_total": "No sé cuántas páginas tiene <b>{titulo}</b>, así que no puedo convertir el porcentaje. Manda el número de página.",
+    "parar_invalido": "No entendí. Usa <code>/parar 120</code>, <code>/parar 35%</code> o <code>/parar cancelar</code>.",
+    "medida": "⏱ <b>Lectura cronometrada:</b> {paginas} en {minutos} min · {velocidade}",
+    "estranha_longo": "🤔 Medición rara: fueron {tempo} de lectura. ¿Se quedó el cronómetro encendido? Puedo usarla igual o solo registrar la página {pagina}.",
+    "estranha_curto": "🤔 Medición rara: {tempo} es muy poco para medir. Puedo usarla igual o solo registrar la página {pagina}.",
+    "estranha_rapido": "🤔 Medición rara: saldrían {velocidade}, demasiado rápido. Puedo usarla igual o solo registrar la página {pagina}.",
+    "botao_usar": "✅ Usarla igual",
+    "botao_registrar": "📖 Solo registrar",
+    "botao_descartar": "✖️ Descartar",
+    "estado_titulo": "⏱ <b>Cronómetro y velocidad</b>",
+    "estado_ligado": "▶️ En marcha desde hace {tempo} · {titulo} (desde la pág. {pagina})",
+    "estado_parar": "Para parar: <code>/parar {exemplo}</code> o <code>/parar 35%</code>",
+    "estado_desligado": "Parado. Para medir una lectura: /comecar",
+    "sem_medicoes": "Todavía no hay mediciones. Cronometra una o dos lecturas y calcularé tu velocidad.",
+    "velocidade": "🚀 Velocidad media: <b>{velocidade}</b> · {medicoes}",
+    "ultimas": "<b>Últimas mediciones</b>",
+    "ultima_linha": "{data} · {titulo}: {paginas} en {minutos} min · {velocidade}",
+    "so_velocidade": "⏱ Guardé solo la velocidad: {paginas} en {minutos} min · {velocidade}. Tu página actual no cambió.",
+    "horas_sem_pagina": "Entendí la hora, pero falta hasta dónde llegaste. Mándalo otra vez con la página, por ejemplo: <code>empecé a las 21:40 y llegué a la página 40</code>",
+    "hora_invalida": "No entendí la hora. Ejemplo: <code>empecé a las 21:40 y llegué a la página 40</code>",
+    "hora_antiga": "Esa hora fue hace más de 12 horas, así que no puedo medir. Manda solo la página de <b>{titulo}</b>.",
+    "medida_invalida": "No entendí la medida. Ejemplo: <code>leí 20 páginas en 35 minutos</code>",
+    "medida_estranha": "🤔 {paginas} en {minutos} min saldría {velocidade}, algo raro. Revisa los números y mándalo otra vez."
+  },
+  "erros": {
+    "interno": "😕 Algo salió mal de mi lado. Ya lo anoté; inténtalo de nuevo en un momento.",
+    "nao_entendi": "No entendí. Envía la página donde te quedaste o /ajuda para ver los comandos.",
+    "limite_audio": "Ya usaste los {n} audios de hoy. Mañana hay más; el texto sigue funcionando.",
+    "sem_conta": "Todavía no te conozco. Abre FlipKin y toca <b>Conectar con Telegram</b>."
+  },
+  "vinculo": {
+    "ligou": "✅ <b>¡Listo, {nome}!</b> Tu Telegram está conectado a FlipKin.",
+    "ligou_sem_nome": "✅ <b>¡Listo!</b> Tu Telegram está conectado a FlipKin.",
+    "trocou": "✅ <b>¡Todo bien!</b> Este chat ahora es el Telegram de tu cuenta de FlipKin.",
+    "ja_ligado": "Este Telegram ya está conectado a tu cuenta. Solo mándame la página en la que te quedaste.",
+    "codigo_invalido": "Ese botón venció o ya se usó. Abre FlipKin, toca <b>Conectar con Telegram</b> y usa el botón nuevo.",
+    "duas_contas": "Este Telegram y la cuenta de la app ya tienen lecturas guardadas, cada uno por su lado. Para no mezclar nada, no las uní. Escribe a soporte y lo resolvemos contigo.",
+    "sem_conta": "No encontré tu cuenta. Abre FlipKin y toca <b>Conectar con Telegram</b>.",
+    "entrar_texto": "👋 ¡Hola! Soy FlipKin: cuéntame hasta dónde leíste y yo me encargo del resto.\n\nPara empezar, entra a FlipKin. Toma un minuto y después queda conectado a este chat. Solo toca el botón.",
+    "entrar_botao": "Entrar a FlipKin",
+    "muitos": "He creado demasiados botones en poco tiempo. Inténtalo de nuevo en una hora.",
+    "abrir_texto": "Aquí está tu FlipKin 👇",
+    "abrir_botao": "Abrir FlipKin"
+  },
+  "aguarde": {
+    "pensando": "Pensando…",
+    "registrando": "✏️ Registrando…",
+    "buscando_livro": "🔎 Buscando el libro…",
+    "montando_status": "📊 Reuniendo tus números…"
+  },
+  "cartucho": {
+    "de": "Cartucho de {nome}",
+    "serie": "N.º {n}",
+    "lacrado": "Sellado",
+    "edicao_especial": "Edición especial",
+    "concluido_em": "Terminado el {data}",
+    "temas": {
+      "amor": "Amor",
+      "aventura": "Aventura",
+      "misterio": "Misterio",
+      "fantasia": "Fantasía",
+      "ciencia": "Ciencia",
+      "historia": "Historia",
+      "familia": "Familia",
+      "natureza": "Naturaleza",
+      "viagem": "Viajes",
+      "guerra": "Guerra",
+      "poesia": "Poesía",
+      "humor": "Humor"
+    },
+    "feito_para_ler": "Hecho para leer",
+    "encarte": {
+      "genero": "Lista de lectura",
+      "livros": {
+        "um": "{n} libro",
+        "outros": "{n} libros"
+      },
+      "verso": "Reverso · lista",
+      "o_roteiro": "La lista",
+      "concluido": "Hecho",
+      "livros_rot": "Libros",
+      "de_paginas": "de {n} pág.",
+      "termina": "Termina el {data}",
+      "os_livros": "Los libros",
+      "lido": "leído ✓",
+      "a_ler": "por leer",
+      "mais": {
+        "um": "+ {n} libro",
+        "outros": "+ {n} libros"
+      }
+    }
+  },
+  "status": {
+    "titulo": "📊 <b>Estado</b>",
+    "roteiro": "📚 <b>Ruta:</b> {pct} · {lidas}",
+    "lidas": {
+      "um": "{n} página leída",
+      "outros": "{n} páginas leídas"
+    },
+    "lendo": "📖 {titulo}: {pct} (pág. {pagina} de {total})",
+    "proximo": "📖 Próximo libro: {titulo}",
+    "pausados": "⏸ En pausa: {titulos}",
+    "mais": "…y {n} más",
+    "ritmo": "⏱ Ritmo: {ritmo} (últimos 30 días)",
+    "previsao": "🏁 Fin previsto: {data}",
+    "sem_previsao": "🏁 Fin previsto: lee unos días para que pueda calcularlo",
+    "meta": "🎯 Meta {data}: {necessarias} · {situacao}",
+    "meta_situacao": "🎯 Meta {data}: {situacao}",
+    "sem_meta": "🎯 Sin fecha meta. Defínela con <code>/meta 30/06/2027</code>",
+    "sequencia": "🔥 Racha: {dias}",
+    "sequencia_folgas": "🔥 Racha: {dias} · 🛟 {folgas}",
+    "semana": "📅 <b>Últimos 7 días:</b> {paginas}",
+    "dias_semana": "L M M J V S D",
+    "sem_livros": "📚 Tu ruta todavía no tiene libros. Arma una en la plataforma o envía <code>/avulso Título</code>."
+  },
+  "ficha": {
+    "titulo": "📖 <b>{titulo}</b>",
+    "autor": "✍️ {autor}",
+    "progresso": "{barra} {pct} · pág. {pagina} de {total}",
+    "faltam": "📄 Faltan {paginas}",
+    "previsao": "🏁 Terminarás hacia el {data}",
+    "status": "📌 {status}",
+    "formato": "🗂 Formato: {formato}",
+    "ano": "📅 Año: {ano}",
+    "sinopse": "📝 <b>Sinopsis</b>\n{sinopse}",
+    "fonte_google": "Google Books",
+    "fonte_openlibrary": "Open Library",
+    "ano_ia": "📅 Año: {ano} (estimado por la IA)",
+    "paginas_ia": "📄 Unas {paginas} (estimado por la IA)",
+    "fonte_ia": "IA (resumen generado, puede contener errores)",
+    "resumo_ia": "🤖 <b>Resumen corto (IA)</b>\n{resumo}\n<i>Generado por IA, puede contener errores.</i>",
+    "fonte": "Fuente: {fonte}"
+  },
+  "app": {
+    "email": {
+      "adicionar": "Añadir",
+      "titulo": "Añadir correo",
+      "explica": "Escribe el correo con el que quieres entrar. Te enviaremos un enlace de confirmación; al tocarlo, este correo abre la misma cuenta, con todos tus datos.",
+      "enviar": "Enviar enlace",
+      "enviado": "Enviamos un enlace a {email}. Abre el correo en este dispositivo y toca el botón para confirmar. El enlace vale 1 hora.",
+      "fechar": "Cerrar",
+      "invalido": "Ese correo no parece correcto. Revísalo e inténtalo de nuevo.",
+      "falhou": "No se pudo enviar ahora. Inténtalo de nuevo en un momento.",
+      "ja_tem": "Esta cuenta ya tiene un correo.",
+      "ja_tem_com": "Esta cuenta ya tiene el correo {email}. Entra con él.",
+      "confirmado": "Correo confirmado. Ahora también puedes entrar con él.",
+      "em_uso": "Ese correo ya pertenece a otra cuenta. Usa otro correo.",
+      "link_velho": "Ese enlace venció o no vale para esta cuenta. Pide otro en Mi perfil.",
+      "abra_logado": "Abre este enlace en el dispositivo donde usas FlipKin, ya con la sesión iniciada."
+    },
+    "revisao": {
+      "abrir": "Repaso",
+      "titulo": "Repaso",
+      "texto": "Solo lo que marcaste o grabaste en este plan, por unidad. Queda solo contigo.",
+      "vazio": "Aún no hay nada marcado. Marca pasajes, escribe notas o graba notas de voz en los libros del plan.",
+      "falhou": "No se pudo abrir el repaso",
+      "citacao": "PASAJE",
+      "nota": "NOTA",
+      "voz": "VOZ",
+      "pagina": "pág. {n}"
+    },
+    "forma": {
+      "apostila": "APUNTE",
+      "lista": "LISTA",
+      "artigo": "ARTÍCULO"
+    },
+    "abas": {
+      "estatisticas": "NÚMEROS",
+      "mural": "MURAL",
+      "notas": "NOTAS",
+      "conquistas": "LOGROS",
+      "ajustes": "AJUSTES",
+      "console": "CONSOLA",
+      "painel": "PANEL",
+      "estante": "ESTANTE",
+      "roteiro": "RUTA",
+      "mapa": "MAPA",
+      "mais": "MÁS",
+      "usando": "EN USO",
+      "guardado": "GUARDADA",
+      "chave_usando": "Consola en uso. Toca para guardarla.",
+      "chave_guardado": "Consola guardada. Toca para usarla.",
+      "retrospectiva": "RETROSPECTIVA"
+    },
+    "so_web": {
+      "rot": "SOLO EN LA WEB",
+      "titulo": "Ábrelo en la computadora",
+      "texto": "Esta parte necesita pantalla grande y está en la versión web de FlipKin, con los mismos datos."
+    },
+    "estante": {
+      "vista_capas": "PORTADAS",
+      "vista_tabela": "TABLA",
+      "selo": {
+        "lendo": "LEYENDO",
+        "lido": "LEÍDO",
+        "a_ler": "POR LEER",
+        "abandonado": "PAUSADO",
+        "desejo": "DESEO"
+      },
+      "col_titulo": "TÍTULO",
+      "col_autor": "AUTOR",
+      "col_status": "ESTADO",
+      "col_paginas": "PÁGINAS",
+      "col_progresso": "PROGRESO",
+      "col_pais": "PAÍS",
+      "col_roteiro": "RUTA",
+      "titulo": "Estante",
+      "sub": "{n} libros · {lidos} leídos",
+      "buscar": "Buscar en la estante",
+      "filtro": {
+        "todos": "TODOS",
+        "lido": "LEÍDOS",
+        "lendo": "LEYENDO",
+        "a_ler": "POR LEER",
+        "abandonado": "PAUSADOS",
+        "desejo": "DESEOS"
+      },
+      "vazio": "Ningún libro aquí.",
+      "atualizada": "Estante actualizada",
+      "selecionar_todos": "Seleccionar todos los libros de la lista",
+      "selecionar": "Seleccionar {titulo}",
+      "lote_n": {
+        "um": "{n} libro seleccionado",
+        "outros": "{n} libros seleccionados"
+      },
+      "lote_marcar": "MARCAR COMO",
+      "lote_limpar": "Limpiar",
+      "lote_feito": "{n} actualizados, {p} sin cambio"
+    },
+    "estatisticas": {
+      "titulo": "Números",
+      "sub": "Todo tu historial de lectura, con los libros del pasado",
+      "so_web": "Gráficos de tu lectura (en la web)",
+      "lidos": "LIBROS LEÍDOS",
+      "paginas": "PÁGINAS REGISTRADAS",
+      "paises": "PAÍSES",
+      "dias": "DÍAS CON LECTURA",
+      "por_mes": "PÁGINAS POR MES · ÚLTIMOS 12 MESES",
+      "por_pais": "LIBROS POR PAÍS DEL AUTOR",
+      "autores": "AUTORES MÁS LEÍDOS",
+      "livros_n": {
+        "um": "{n} libro",
+        "outros": "{n} libros"
+      },
+      "nota_passado": {
+        "um": "{n} de tus leídos es una lectura del pasado: cuenta como leído, pero queda fuera de páginas, días y meses ({no} terminados en FlipKin).",
+        "outros": "{n} de tus leídos son lecturas del pasado: cuentan como leídos, pero quedan fuera de páginas, días y meses ({no} terminados en FlipKin)."
+      }
+    },
+    "tutorial": {
+      "abrir": "Ayuda de esta pantalla",
+      "pular": "SALTAR",
+      "voltar": "Volver",
+      "proximo": "SIGUIENTE ▶",
+      "comecar": "¡EMPEZAR!",
+      "painel_t": "TU PANEL",
+      "painel": "Cuánto de la ruta ya leíste, cuándo terminas y el ritmo de la semana.",
+      "registrar_t": "CUÉNTANOS QUÉ LEÍSTE",
+      "registrar": "Desde cualquier pantalla: di en qué página paraste. Tarda cinco segundos.",
+      "estante_t": "ESTANTE",
+      "estante": "Todos tus libros: leídos, leyendo, por leer, pausados y deseos.",
+      "roteiro_t": "RUTAS",
+      "roteiro": "Una lista de libros con plazo. FlipKin calcula el ritmo para llegar.",
+      "mapa_t": "MAPA",
+      "mapa": "Cada libro leído sella el país del autor en tu pasaporte.",
+      "numeros_t": "NÚMEROS",
+      "numeros": "Gráficos de toda tu lectura: meses, países y autores.",
+      "mais_t": "MÁS",
+      "mais": "Mural de citas, notas, logros y ajustes.",
+      "chave_t": "LA MASCOTA ES OPCIONAL",
+      "chave": "Una mascota que crece con tus lecturas. EN USO muestra la consola; GUARDADA la esconde.",
+      "console_t": "TU CONSOLA",
+      "console": "La mascota vive aquí, al lado de todo. Sin pilas, espera de espaldas.",
+      "ajuda_t": "AYUDA",
+      "ajuda": "Toca ? para ver la ayuda de la pantalla en que estés. Allí también puedes repetir este recorrido.",
+      "estojo_t": "LA MASCOTA ES OPCIONAL",
+      "estojo": "Una mascota que crece con tus lecturas. ¿Ahora no? Guarda la consola en el estuche; queda en el menú hasta que la saques.",
+      "mural_t": "MURAL, NOTAS Y LOGROS",
+      "mural": "Las citas que guardaste, tus notas y las medallas de tus lecturas.",
+      "ajustes_menu_t": "TU CUENTA",
+      "ajustes_menu": "Aquí están tu nivel y tu nombre. Toca para abrir tu perfil, los ajustes (idioma, meta, Telegram, pilas del pet y datos) y salir."
+    },
+    "console": {
+      "recolher": "Recoger la consola",
+      "expandir": "Expandir la consola",
+      "estado_ligado": "Consola encendida",
+      "estado_desligado": "Consola apagada",
+      "estado_sem_pilhas": "Consola sin pilas",
+      "estado_guardado": "Consola en su estuche"
+    },
+    "estojo": {
+      "guardar": "GUARDAR EN EL ESTUCHE",
+      "console": "CONSOLA",
+      "no_estojo": "EN EL ESTUCHE",
+      "tirar": "Sacar la consola del estuche"
+    },
+    "erro_tela": {
+      "titulo": "No se pudo armar esta pantalla",
+      "texto": "No se perdió nada. Elige adónde ir; si se repite, envía el código de abajo.",
+      "codigo": "Código: {codigo}",
+      "roteiro": "Mis planes",
+      "painel": "Inicio"
+    },
+    "geral": {
+      "voltar": "‹ Volver",
+      "continuar": "Continuar",
+      "salvar": "Guardar",
+      "cancelar": "Cancelar",
+      "agora_nao": "Ahora no"
+    },
+    "painel": {
+      "titulo": "Panel",
+      "roteiro": "RUTA",
+      "pct_roteiro": "{pct}% de la ruta leída",
+      "livros_de": "{lidos} de {total} libros",
+      "paginas_de": "{lidas} de {total} páginas",
+      "termina_em": "Terminas el {data}",
+      "comece": "Registra tu primera lectura para ver la previsión",
+      "lendo_agora": "LEYENDO AHORA",
+      "proximo": "SIGUIENTE",
+      "pagina_de": "Página {pagina} de {total}",
+      "sequencia": "RACHA",
+      "hoje": "HOY · CON SUELTOS",
+      "ritmo": "RITMO",
+      "meta": "META",
+      "prova": "EXAMEN",
+      "semana": "ESTA SEMANA · CON SUELTOS",
+      "faltam": "Faltan {paginas} · {livros}",
+      "convite_titulo": "¿Una mascota para leer contigo?",
+      "convite_texto": "Opcional. Crece con tus lecturas. Toca para ver la consola.",
+      "abrir_console": "Abrir la consola",
+      "sem_roteiro": "Ninguna ruta todavía",
+      "sem_roteiro_texto": "Arma la primera: elige los libros y un plazo."
+    },
+    "livro": {
+      "autor_paginas": "{autor} · {n} páginas",
+      "no_roteiro": "En la ruta {nome}",
+      "avulso": "Fuera de ruta",
+      "registrar": "Registrar lectura",
+      "notas": {
+        "um": "{n} nota o cita",
+        "outros": "{n} notas y citas"
+      },
+      "ano": "Año: {ano}",
+      "sinopse_carregando": "Buscando la sinopsis…",
+      "sinopse_vazia": "Sin sinopsis en las bases consultadas.",
+      "sinopse_titulo": "Sinopsis",
+      "sinopse_expandir": "Leer la sinopsis completa",
+      "capa_errada": "No es esta portada",
+      "capa_titulo": "Elegir otra portada",
+      "capa_pessoal": "Tu elección es solo para ti: no va en cartuchos ni en lo que compartes.",
+      "capa_busca": "Buscar portada por título, autor o ISBN",
+      "capa_buscar": "Buscar",
+      "capa_carregando": "Buscando portadas…",
+      "capa_nenhuma": "No se encontró ninguna portada para esta búsqueda. Prueba otro título.",
+      "capa_falha": "No se pudo buscar ahora. Inténtalo de nuevo en un momento.",
+      "capa_sem": "Dejar sin portada",
+      "capa_auto": "Usar la portada automática",
+      "capa_ok": "Portada actualizada.",
+      "capa_usar": "Usar esta portada, de {fonte}",
+      "sinopse_recolher": "Contraer la sinopsis",
+      "fonte_google": "Google Books",
+      "fonte_openlibrary": "Open Library",
+      "ano_ia": "Año: {ano} (estimado por la IA)",
+      "paginas_ia": "Unas {n} páginas (estimado por la IA)",
+      "fonte_ia": "IA (resumen generado, puede contener errores)",
+      "resumo_ia": "Resumen corto (IA)",
+      "resumo_ia_aviso": "Generado por IA, puede contener errores.",
+      "fonte": "Fuente: {fonte}",
+      "capa_fonte": "Portada: {fonte}",
+      "pais_titulo": "País del autor",
+      "pais_sem": "Aún sin país del autor.",
+      "pais_carregando": "Buscando el país…",
+      "pais_atual": "{bandeira} {pais}",
+      "pais_atual_rotulo": "País actual",
+      "pais_ia": "(estimado por la IA)"
+    },
+    "lixeira": {
+      "jogar": "Tirar a la basura",
+      "mais": "Más opciones",
+      "colocar": "Mover a la papelera",
+      "cancelar": "Cancelar",
+      "fechar": "Cerrar",
+      "confirmar_titulo": "¿Mover a la papelera?",
+      "confirmar_texto": "El plan sale del estante, con {livros} sin leer. Queda en la papelera {dias} días y se puede restaurar. Lo que ya leíste sigue contando.",
+      "atual_aviso": "Este es tu plan actual. Instala otro plan antes de mover este a la papelera.",
+      "colocado": "{nome} está en la papelera.",
+      "desfazer": "DESHACER",
+      "abrir": "Papelera ({n})",
+      "titulo": "Papelera",
+      "explica": "Los planes quedan aquí {dias} días y luego se borran para siempre. Los libros y lo que leíste quedan en tu estante.",
+      "restam": "{n} días restantes",
+      "vazia": "La papelera está vacía.",
+      "restaurar": "Restaurar",
+      "apagar_de_vez": "Borrar para siempre",
+      "restaurado": "{nome} volvió al estante.",
+      "apagar_titulo": "¿Borrar para siempre?",
+      "apagar_texto": "El plan y su cartucho se borrarán y no se puede volver atrás. Los libros y lo que leíste quedan en tu estante, como sueltos.",
+      "apagar_instrucao": "Para confirmar, escribe {palavra}.",
+      "palavra": "BORRAR",
+      "palavra_errada": "Escribe la palabra exactamente para confirmar.",
+      "apagado": "Plan borrado.",
+      "falhou": "No pude. Inténtalo de nuevo."
+    },
+    "roteiro": {
+      "titulo": "Ruta",
+      "sub": "{nome} · {n} libros",
+      "sem_nome": "Ruta sin nombre",
+      "estudo_tag": "ESTUDIO",
+      "intervalo": "págs. {de}–{ate} · {lidas}/{total}",
+      "prova": "EXAMEN",
+      "termina": "TERMINA",
+      "meta": "META",
+      "precisa": "NECESITA",
+      "concluido": "Terminada",
+      "livros": "Libros",
+      "lido_em": "leído en {mes}",
+      "subir": "Subir",
+      "descer": "Bajar",
+      "instalar": "Instalar",
+      "instalar_titulo": "Instalar este plan",
+      "instalar_texto": "Este pasa a ser tu plan actual. {atual} queda guardado en el estante, con todo lo que leíste.",
+      "instalar_nao_avisar": "No avisar de nuevo",
+      "instalar_confirmar": "Instalar",
+      "instalar_cancelar": "Ahora no",
+      "atual": "ACTUAL",
+      "instalado": "{nome} es ahora tu plan actual.",
+      "desfazer": "DESHACER",
+      "desfeito": "Volviste a {nome}.",
+      "novo": "Nueva ruta",
+      "no_console": "Cartucho en la consola",
+      "edicao_especial": "Edición especial",
+      "voltar_a_este": "Volver a este roteiro"
+    },
+    "novo": {
+      "titulo": "Nueva ruta",
+      "passo": "Paso {n} de {total} · {nome}",
+      "passo_nome": "nombre y plazo",
+      "passo_livros": "libros",
+      "passo_confira": "revisa",
+      "nome": "NOMBRE DE LA RUTA",
+      "nome_exemplo": "Ej.: Vuelta al mundo",
+      "tipo": "QUÉ ES ESTA RUTA",
+      "prazo_prova": "FECHA DEL EXAMEN",
+      "tipo_leitura": "Lectura",
+      "tipo_estudo": "Estudio (materia y examen)",
+      "materia": "MATERIA",
+      "materia_exemplo": "Ej.: Cálculo I",
+      "curso": "CURSO (OPCIONAL)",
+      "semestre": "SEMESTRE (OPCIONAL)",
+      "semestre_exemplo": "Ej.: 2027.1",
+      "item_titulo": "Crear apunte, lista o artículo",
+      "item_texto": "Solo el nombre, el autor y las páginas. FlipKin no guarda el archivo ni el texto del material.",
+      "item_nome": "Nombre",
+      "item_autor": "Autor (opcional)",
+      "item_paginas": "Páginas",
+      "item_criar": "Crear y elegir",
+      "item_invalido": "Escribe el nombre y las páginas (de 1 a 20000)",
+      "item_ja_existe": "Ya tienes un ítem con ese nombre; fue elegido",
+      "add_titulo": "¿NO ENCUENTRAS EL LIBRO?",
+      "add_texto": "Busca por título (y autor, si quieres): FlipKin trae las páginas y la portada. O escríbelo a mano.",
+      "add_buscar": "Buscar en internet",
+      "add_buscando": "Buscando…",
+      "add_manual": "Escribir a mano",
+      "add_nada": "No encontré ese libro. Escríbelo a mano.",
+      "add_erro": "No se pudo buscar ahora. Escríbelo a mano.",
+      "add_adicionar": "Agregar",
+      "add_cancelar": "Cancelar",
+      "add_nome": "TÍTULO",
+      "add_autor": "AUTOR (OPCIONAL)",
+      "add_paginas": "PÁGINAS",
+      "add_pag": "{n} páginas",
+      "add_sem_pag": "indica las páginas",
+      "add_feito": "Libro agregado y elegido",
+      "add_ja_existe": "Ya tienes este libro; fue elegido",
+      "prazo": "QUIERO TERMINAR EL",
+      "escolher": "Elegir los libros",
+      "buscar": "Buscar libro o autor",
+      "resultados": "RESULTADOS",
+      "da_estante": "DE TU ESTANTE",
+      "escolhidos": "{n} ELEGIDOS",
+      "ordem": "ORDEN DE LECTURA",
+      "resumo": "RESUMEN",
+      "resumo_linha": "{n} libros · {paginas} páginas · hasta el {data} · unas {ritmo} págs./día",
+      "resumo_sem_prazo": "{n} libros · {paginas} páginas · sin plazo",
+      "ovo_titulo": "UN HUEVO NUEVO",
+      "ovo_texto": "Cada ruta viene en un cartucho sellado, con una mascota sorteada dentro.",
+      "criar": "Crear ruta",
+      "criar_cartucho": "Crear y sellar el cartucho",
+      "criado": "Ruta creada",
+      "lacrado": "¡Cartucho N.º {n} sellado!",
+      "ver": "Ver la ruta",
+      "trilha_nome": "Nombre",
+      "trilha_livros": "Libros",
+      "trilha_revisar": "Revisar",
+      "trilha_rotulo": "Progreso del nuevo plan",
+      "rascunho_tag": "BORRADOR",
+      "rascunho_aviso": "Todavía no se creó nada. Guardado en este dispositivo.",
+      "rascunho_aviso3": "Último paso: el plan solo existe cuando toques Crear plan.",
+      "no_roteiro": "EN TU PLAN",
+      "n_livros": {
+        "um": "{n} libro",
+        "outros": "{n} libros"
+      },
+      "n_livros_cx": {
+        "um": "{n} LIBRO",
+        "outros": "{n} LIBROS"
+      },
+      "dica_ordem": "Usa ▲ y ▼ para ordenar. Al inicio de una sección, ▲ lleva el libro al final de la sección de arriba.",
+      "vazio_roteiro": "Aún no hay libros aquí. Toca + Añadir libro.",
+      "sec_vazia": "Sección vacía",
+      "sec_renomear": "✎ Renombrar",
+      "sec_remover": "Quitar sección",
+      "sec_nova": "+ Nueva sección",
+      "add_livro": "+ Añadir libro",
+      "mover_para": "Mover a…",
+      "remover": "Quitar",
+      "remover_livro": "Quitar {titulo} del plan",
+      "sobe": "Subir {titulo}",
+      "desce": "Bajar {titulo}",
+      "mover_titulo": "¿A qué sección lo mueves?",
+      "mover_aqui": "(está aquí)",
+      "mover_ok": "Movido a {secao}",
+      "sec_folha_renomear": "Renombrar sección",
+      "sec_folha_nova": "Nueva sección",
+      "sec_nome": "NOMBRE DE LA SECCIÓN",
+      "sec_exemplo": "Ej.: Clásicos brasileños",
+      "sec_erro_vazio": "Escribe el nombre de la sección",
+      "sec_erro_longo": "Usa hasta 60 letras",
+      "sec_erro_repetido": "Ya existe una sección con ese nombre",
+      "add_folha_titulo": "Añadir libro",
+      "add_nota": "Un libro nuevo que crees aquí también queda en tu estante, aunque el plan no se cree.",
+      "add_pronto": "Listo",
+      "add_em": "Entra en: {secao}",
+      "sec_sem_nome": "Libros",
+      "revisar": "Revisar y crear",
+      "revisar_texto": "Revisa todo. El plan todavía no se creó.",
+      "sair_titulo": "¿Salir del nuevo plan?",
+      "sair_texto": "El plan todavía no se creó. Tu borrador queda guardado en este dispositivo y puedes seguir después.",
+      "sair_ficar": "Seguir editando",
+      "sair_sair": "Salir y guardar el borrador",
+      "sair_descartar": "Descartar el borrador",
+      "rascunho_descartado": "Borrador descartado",
+      "rasc_titulo": "¿Seguir donde lo dejaste?",
+      "rasc_resumo": "{nome} · {livros} · paso {passo} de 3",
+      "rasc_continuar": "Seguir donde lo dejé",
+      "rasc_descartar": "Descartar y empezar de nuevo",
+      "rasc_perdidos": {
+        "um": "{n} libro ya no está en tu estante y quedó fuera.",
+        "outros": "{n} libros ya no están en tu estante y quedaron fuera."
+      }
+    },
+    "mapa": {
+      "titulo": "Mapa",
+      "sub": "Los países de todo lo que has leído (historial, con los libros del pasado)",
+      "paises": "PAÍSES",
+      "passaporte": "PASAPORTE",
+      "no_roteiro": "EN LA RUTA",
+      "mundo_alt": "Mapamundi de puntos: {lidos} de {total} países con lectura",
+      "sem_pais": {
+        "um": "{n} libro leído aún sin país del autor: no aparece en el mapa.",
+        "outros": "{n} libros leídos aún sin país del autor: no aparecen en el mapa."
+      },
+      "leg_lido": "LEÍDO",
+      "leg_roteiro": "EN LA RUTA",
+      "leg_outro": "AÚN NO",
+      "leg_casa": "TÚ",
+      "abrir_pais": "{pais}: ver los libros",
+      "pais_lidos": {
+        "um": "{n} libro leído de un autor de este país.",
+        "outros": "{n} libros leídos de autores de este país."
+      },
+      "pais_casa": "Es tu país (según tu zona horaria): el pin TÚ muestra dónde estás, no es una lectura.",
+      "pais_vazio": "Todavía ningún libro de un autor de este país."
+    },
+    "mais": {
+      "titulo": "Más"
+    },
+    "mural": {
+      "titulo": "Mural de citas",
+      "sub": {
+        "um": "{n} cita",
+        "outros": "{n} citas"
+      },
+      "todas": "TODAS",
+      "favoritas": "FAVORITAS",
+      "favorita": "Favorita de la ruta",
+      "virou_favorita": "Favorita de la ruta",
+      "deixou_favorita": "Quitada de favoritas",
+      "foto": "Fotografiar una página y marcar el pasaje",
+      "vazio": "El mural está vacío. Guarda un pasaje que te marcó.",
+      "pagina": "p. {n}",
+      "opcoes": "Opciones de la cita: color y eliminar",
+      "opcoes_rotulo": "Opciones",
+      "opcoes_titulo": "Cita",
+      "texto_fixo": "El texto queda como se guardó: es la palabra del autor. Para corregir una lectura equivocada, bórrala y guárdala de nuevo.",
+      "cor": "COLOR",
+      "cor_rotulo": "color {cor}",
+      "cor_mudou": "Color: {cor}",
+      "cor_nome": {
+        "amarelo": "amarillo",
+        "verde": "verde",
+        "rosa": "rosa",
+        "azul": "azul"
+      },
+      "apagar": "Eliminar cita",
+      "apagar_titulo": "¿Eliminar esta cita?",
+      "apagar_texto": "No se puede deshacer: la cita sale del mural y de tu cuenta para siempre.",
+      "apagar_espera": "Eliminar ({n})",
+      "apagar_sim": "Eliminar para siempre",
+      "apagada": "Cita borrada",
+      "sumiu": "Esta cita ya no está en el mural."
+    },
+    "notas": {
+      "titulo": "Notas",
+      "sub": {
+        "um": "{n} nota",
+        "outros": "{n} notas"
+      },
+      "pagina": "PÁG. {n}",
+      "nova": "Nueva nota",
+      "vazio": "Aún no hay notas. Escribe la primera en un libro que estés leyendo."
+    },
+    "capas": {
+      "credito": "Portadas: "
+    },
+    "conquistas": {
+      "titulo": "Logros",
+      "sub": "Medallas de tus lecturas (solo libros terminados en FlipKin)",
+      "de": "{n} de {total} logros",
+      "vazio": "Las medallas aparecen aquí a medida que lees. Registra tu primera lectura para empezar."
+    },
+    "tg": {
+      "texto_entrar": "Entra con tu correo para conectar Telegram.",
+      "entrar": "Entrar con correo",
+      "texto_conectar": "Conecta Telegram para registrar tu lectura conversando con FlipKin.",
+      "conectar": "Conectar con Telegram",
+      "aguardando": "Abrimos Telegram. Toca Iniciar y vuelve aquí: esta pantalla se actualiza sola.",
+      "conectado": "Telegram conectado ✓",
+      "desconectar": "Desconectar Telegram",
+      "desconectado": "Telegram desconectado.",
+      "ligou_agora": "¡Telegram conectado! Ya puedes mandar la página en la que te quedaste.",
+      "erro": "No pude hablar con Telegram ahora. Inténtalo de nuevo.",
+      "duas_contas": "Este Telegram ya tiene lecturas en otra cuenta. Para no mezclar nada, no las uní.",
+      "codigo_invalido": "Ese botón venció. Toca Conectar con Telegram otra vez.",
+      "via_telegram": "Entraste por el enlace del bot, así que Telegram ya está conectado."
+    },
+    "ajustes": {
+      "titulo": "Ajustes",
+      "sub": "Mascota, idioma, Telegram y tus datos",
+      "pet": "MASCOTA",
+      "pet_sem_pilhas": "Sin pilas. La app funciona igual sin la mascota.",
+      "pet_ligado": "Encendida: come con tus lecturas y envía avisos.",
+      "pet_hibernando": "Hibernando: sin avisos ni comida hasta que la enciendas.",
+      "abrir_console": "Abrir la consola",
+      "tirar_pilhas": "Quitar las pilas",
+      "lingua": "IDIOMA",
+      "telegram": "TELEGRAM",
+      "telegram_texto": "Opcional: registra lecturas hablando con el bot.",
+      "meta": "META DIARIA",
+      "meta_texto": "{min} minutos al día · recordatorio a las {hora}",
+      "sem_meta": "Sin meta diaria definida.",
+      "chave_recusada": "Este acceso ya no es válido aquí. Entra de nuevo.",
+      "contato": "CONTACTO",
+      "contato_texto": "Dudas, ideas y problemas: contato@flipkin.com.br",
+      "compliance": "LEGAL Y DATOS",
+      "compliance_texto": "Tus datos, pedidos de borrado de datos o de contenido y asuntos legales: compliance@flipkin.com.br",
+      "versao": "VERSIÓN",
+      "dados": "TUS DATOS",
+      "recomecar": "Empezar de nuevo con datos de ejemplo",
+      "recomecado": "Datos de ejemplo restaurados",
+      "fonte_exemplo": "Datos de ejemplo, guardados solo en este dispositivo.",
+      "fonte_banco": "Tus datos se guardan en tu cuenta.",
+      "banco_teste": "prueba",
+      "banco_producao": "producción",
+      "so_leitura": "Tus registros, notas, citas, planes y el orden de los libros se guardan en tu cuenta. Lo que solo está en este dispositivo se va con él.",
+      "desconectar": "Desconectar este dispositivo",
+      "desconectado": "Desconectado. Datos de ejemplo restaurados.",
+      "exportar": "Exportar mis datos",
+      "exportar_texto": "Descarga un archivo con todo lo que FlipKin guarda sobre ti.",
+      "exportar_celular": "Para exportar tus datos, abre FlipKin en la computadora.",
+      "exportado": "Archivo descargado",
+      "g_sobre": "ACERCA DE",
+      "min": "{min} min",
+      "meta_salva": "Meta actualizada",
+      "st_pet_on": "Encendido",
+      "st_pet_off": "Hibernando",
+      "st_pet_none": "Sin pilas",
+      "g_tela": "Pantalla y sonidos",
+      "animacoes": "Animaciones",
+      "animacoes_texto": "Movimientos y transiciones de la app. Apágalas si te molestan. La consola no cambia.",
+      "animacoes_on": "Activadas",
+      "animacoes_off": "Desactivadas",
+      "sons": "Sonidos",
+      "sons_texto": "Sonidos de la app, como el de la carcasa al abrir y cerrar. Desactívalos si prefieres silencio. La consola tiene su propio botón.",
+      "sons_on": "Activados",
+      "sons_off": "Desactivados",
+      "fonte_banco_adm": "Datos de tu cuenta ({banco})."
+    },
+    "registro": {
+      "botao": "LEÍ HOY",
+      "titulo": "Registrar lectura",
+      "sem_livro": "Ningún libro en lectura. Elige uno en la Estante.",
+      "outro": "OTRO…",
+      "estava": "Estabas en la página {pagina} de {total}. ¿En qué página paraste?",
+      "pagina": "Página",
+      "menos": "Una página menos",
+      "mais": "Una página más",
+      "fim": "FIN DEL LIBRO",
+      "dia_hoje": "HOY",
+      "dia_ontem": "AYER",
+      "dia_outro": "OTRO DÍA",
+      "resumo": "{paginas} · {pct}% del libro",
+      "termina": "¡terminas el libro!",
+      "igual": "La misma página de antes",
+      "menor": "La página es menor que la anterior",
+      "nada_novo": "Nada nuevo que registrar",
+      "cronometro": "Cronómetro",
+      "parar": "Parar",
+      "crono_ligado": "Cronómetro en marcha",
+      "crono_parado": "Sesión guardada. ¿En qué página paraste?",
+      "salvo": "+{paginas} registradas",
+      "salvo_pet": "+{paginas} · ¡{pet} comió!",
+      "meta_ano_50": "🎯 ¡Mitad de la meta del año!",
+      "meta_ano_75": "🎯 ¡75% de la meta del año!",
+      "meta_ano_100": "🎉 ¡Meta del año cumplida!"
+    },
+    "nova": {
+      "citacao": "Nueva cita",
+      "nota": "Nueva nota",
+      "livro": "LIBRO",
+      "sua_nota": "TU NOTA",
+      "pagina": "PÁGINA",
+      "vazio": "Escribe o marca el pasaje",
+      "guardada": "Guardada",
+      "longa": "La cita pasa de {max} caracteres. Guarda solo el fragmento que más importa.",
+      "contador": "{n} de {max} caracteres",
+      "posicao": "PÁGINA, CAPÍTULO O PORCENTAJE",
+      "editar": "Editar nota",
+      "negrito": "Negrita",
+      "italico": "Cursiva",
+      "sublinhado": "Subrayado",
+      "falar_curto": "Grabar con voz",
+      "fmt_falhou": "No se pudo dar formato. Selecciona un texto e inténtalo de nuevo. Tu texto sigue aquí.",
+      "escreva": "Escribe tu nota aquí",
+      "formatar": "Dar formato a la nota",
+      "guardar_vazio": "Escribe o di la nota para poder guardarla.",
+      "abrir": "Abrir la nota de {livro} para editar",
+      "excluir": "Eliminar nota",
+      "excluir_titulo": "¿Eliminar esta nota?",
+      "excluir_texto": "No se puede deshacer: la nota se borra de todas las pantallas y de tu cuenta para siempre. Si estaba marcada para compartir, quien ya recibió un cartucho con ella conserva la copia.",
+      "excluir_espera": "Eliminar ({n})",
+      "excluir_sim": "Eliminar para siempre",
+      "excluida": "Nota eliminada",
+      "ja_apagada": "Esta nota ya estaba eliminada.",
+      "editada": "Nota actualizada",
+      "nota_longa": "La nota tiene {n} caracteres y el máximo es {max}. Acórtala o divídela en dos notas para guardar.",
+      "cor_amarelo": "AMARILLO",
+      "cor_azul": "AZUL",
+      "cor_rosa": "ROSA",
+      "cor_verde": "VERDE",
+      "foto": "Fotografiar la página",
+      "foto_dica": "Toca las líneas para marcar el pasaje.",
+      "trecho": "PASAJE"
+    },
+    "pilhas": {
+      "pilha": "Pila AA: toca para ponerla",
+      "sem_pilhas": "SIN PILAS",
+      "dica_pet": "Aquí vive una mascota opcional que crece con tus lecturas. Toca las pilas para ponerlas.",
+      "dica_guardado": "La mascota está guardada con todo lo que vivió. Toca las pilas para ponerlas de nuevo.",
+      "ligue_aqui": "ENCIENDE AQUÍ",
+      "ligue_texto": "Desliza el interruptor a ON y nace la mascota.",
+      "ligado": "¡Mascota encendida!",
+      "hibernando": "Mascota hibernando: sin avisos, sin comer",
+      "tirou": "Pilas fuera. La mascota está guardada.",
+      "tirar_titulo": "¿Quitar las pilas?",
+      "tirar_texto": "La mascota sale de la app y del bot. Tus lecturas quedan, y la mascota vuelve igual cuando pongas las pilas de nuevo."
+    },
+    "instalar": {
+      "titulo": "Instalar la app",
+      "texto": "Para tener FlipKin en la pantalla de inicio: en Android (Chrome), abre el menú ⋮ y toca Instalar app o Añadir a la pantalla de inicio. En iPhone (Safari), toca Compartir y luego Añadir a pantalla de inicio. En el ordenador (Chrome), usa el icono de instalar en la barra de direcciones. Necesita internet: la app lee tus datos de tu cuenta."
+    },
+    "privacidade": {
+      "botao": "Ver tus datos y la privacidad",
+      "titulo": "Tus datos",
+      "selo": "Versión de prueba: el texto aún pasará por revisión jurídica.",
+      "onde_t": "Dónde se guardan",
+      "onde": "En una base de datos de Supabase en Brasil (São Paulo).",
+      "quem_t": "Quién más los recibe",
+      "quem": "Telegram, si usas el bot. Google (Gemini), solo si usas voz, foto o una pregunta a la IA. Resend, para los correos de entrada.",
+      "prazo_t": "Cuánto tiempo los guarda cada uno",
+      "p_supabase": "Supabase: mientras exista tu cuenta.",
+      "p_lixeira": "Papelera de roteiros: un roteiro enviado a la papelera se guarda por 60 días y luego se borra para siempre (antes, si lo borras tú).",
+      "p_gemini": "Google Gemini: hasta 55 días, solo para detectar abusos y cumplir la ley, sin usarlos para entrenar modelos.",
+      "p_telegram": "Telegram: hasta que borres los mensajes o la cuenta, según la política del propio Telegram.",
+      "p_resend": "Resend: 30 días de historial de los correos.",
+      "prazo_nota": "Son los plazos estándar que cada uno publica hoy; pueden cambiar.",
+      "pedir_t": "Ver o borrar",
+      "pedir": "Ver: usa Exportar mis datos, en Ajustes. Borrar: con la cuenta conectada, usa el botón de abajo; si no puedes, pídelo por el contacto de la política.",
+      "politica": "Leer la política de privacidad"
+    },
+    "licencas": {
+      "botao": "Ver licencias",
+      "titulo": "Licencias",
+      "texto": "FlipKin usa fuentes y bibliotecas libres. Estas son las licencias.",
+      "fontes": "FUENTES",
+      "ofl": "Todas bajo la SIL Open Font License 1.1, que permite el uso comercial. Las fuentes se piden a Google Fonts cada vez que se abre la app.",
+      "bibliotecas": "BIBLIOTECAS",
+      "sons": "Los sonidos de la app se sintetizan en tu dispositivo y el arte es propio. Lista completa en el repositorio del proyecto, docs/LICENCAS.md."
+    },
+    "desejos": {
+      "placeholder": "Título del libro que quieres leer",
+      "adicionar": "Añadir",
+      "tirar": "Quitar de la lista de deseos",
+      "adicionou": "En tu lista de deseos.",
+      "tirou": "Salió de tu lista de deseos.",
+      "recusou": "No se pudo cambiar tu lista de deseos."
+    },
+    "meta_ano": {
+      "titulo": "META DEL AÑO",
+      "titulo_ano": "META DE {ano}",
+      "convite": "Elige cuántos libros o páginas quieres leer este año.",
+      "definir": "Definir meta",
+      "mudar": "Cambiar meta",
+      "feito_de": "{feito} de {meta}",
+      "pct": "{pct}% de la meta",
+      "por_semana": "faltan {n} por semana",
+      "explica": "Cuenta del 1 de enero al 31 de diciembre. Los libros cuentan cuando los terminas; las páginas, en cada registro.",
+      "tipo_livros": "LIBROS",
+      "tipo_paginas": "PÁGINAS",
+      "valor": "¿Cuánto?",
+      "salvar": "Guardar meta",
+      "apagar": "Borrar meta",
+      "salvou": "Meta del año guardada.",
+      "apagou": "Meta del año borrada.",
+      "recusou": "No se pudo guardar la meta.",
+      "valor_errado": "Escribe un número mayor que cero.",
+      "situacao": {
+        "cumprida": "¡Meta cumplida!",
+        "adiantada": "Vas adelantado",
+        "no_ritmo": "Al ritmo",
+        "atrasada": "Atrasado, se puede recuperar"
+      }
+    },
+    "cartucho": {
+      "titulo": "Cartuchos",
+      "codigo_botao": "Mi código de amigo",
+      "codigo_titulo": "Tu código de amigo",
+      "codigo_explica": "Pásale este código a quien te va a mandar un cartucho. Es lo único que te identifica: tu correo nunca se muestra a nadie.",
+      "enviar": "Enviar este cartucho",
+      "enviar_explica": "Quien lo reciba obtiene una copia y empieza de cero. Tu cartucho no cambia y nada de tu lectura va incluido.",
+      "campo_codigo": "CÓDIGO DE AMIGO DE QUIEN RECIBE",
+      "modo_vazio": "Vacío: solo los libros, el orden y el plazo",
+      "modo_atual": "Con mi estado actual",
+      "modo_completo": "Completo (solo rutas terminadas)",
+      "enviar_botao": "Enviar",
+      "enviado": "Cartucho en camino.",
+      "sem_codigo": "Escribe el código de amigo de quien va a recibirlo.",
+      "erro": {
+        "codigo_invalido": "No encontré a nadie con ese código.",
+        "ja_enviado": "Ya enviaste este cartucho a esa persona y todavía no lo abrió.",
+        "roteiro_nao_concluido": "Solo una ruta terminada puede ir completa.",
+        "muitos_envios": "Demasiados envíos hoy. Inténtalo de nuevo mañana.",
+        "caixa_cheia": "Tu caja de Recibidos está llena.",
+        "roteiro_nao_encontrado": "No encontré esa ruta.",
+        "geral": "No se pudo crear el enlace ahora.",
+        "muitos_links": "Ya tienes 10 enlaces activos. Cancela alguno.",
+        "link_invalido": "Este enlace ya no vale (venció, se canceló o ya lo usaron 5 personas).",
+        "trecho_longo": "Un fragmento pasa del límite de caracteres.",
+        "trecho_nao_encontrado": "No encontré una de las notas o citas elegidas.",
+        "trechos": "Elige como máximo 30 notas y citas, sin repetir."
+      },
+      "recebidos": "Recibidos",
+      "recebidos_n": "Cartuchos esperándote: {n}",
+      "recebidos_vazio": "Nada te espera.",
+      "de": "de: {nome}",
+      "anonimo": "Alguien",
+      "livros_n": "{n} libros",
+      "guardar": "Guardar en la estante",
+      "recusar": "Rechazar",
+      "bloquear": "Rechazar y bloquear",
+      "guardado": "Cartucho guardado en tu estante.",
+      "fora": "{n} libros ya estaban en otra ruta tuya y quedaron fuera.",
+      "recusado": "Cartucho rechazado.",
+      "bloqueado": "Rechazado. Esa persona ya no puede enviarte cartuchos.",
+      "todos_em_roteiro": "Todos los libros ya están en tus rutas.",
+      "nao_achou": "Esa entrega ya no está aquí.",
+      "abrir": "Abrir",
+      "caixa_titulo": "Llegó una caja para ti",
+      "caixa_de": "DE:",
+      "caixa_para": "PARA:",
+      "caixa_abrir": "Abrir la caja",
+      "caixa_som_on": "Sonido: activado",
+      "caixa_som_off": "Sonido: desactivado",
+      "caixa_depois": "Decidir después",
+      "caixa_aberta": "El cartucho salió de la caja.",
+      "falhou": "No se pudo abrir ahora.",
+      "link_botao": "Crear enlace (válido 7 días, hasta 5 personas)",
+      "link_titulo": "Enlace del cartucho",
+      "link_explica": "Quien abra el enlace recibe una copia en Recibidos. Vale 7 días y hasta 5 personas. Puedes cancelarlo cuando quieras.",
+      "link_copiar": "Copiar enlace",
+      "link_copiado": "Enlace copiado.",
+      "link_compartilhar": "Compartir",
+      "link_valido": "Válido hasta {data} · usado {usos} de {max}",
+      "links_botao": "Mis enlaces",
+      "links_titulo": "Tus enlaces activos",
+      "links_vazio": "Ningún enlace activo.",
+      "link_cancelar": "Cancelar enlace",
+      "link_cancelado": "Enlace cancelado.",
+      "link_aberto": "Recibiste un cartucho por enlace.",
+      "trechos_titulo": "NOTAS Y CITAS (OPCIONAL)",
+      "trechos_explica": "Elige una por una lo que va incluido, si quieres. Solo texto, nunca fotos, y como máximo {max} caracteres cada una. Va el fragmento con el libro y el autor; nada de fecha, hora ni lugar.",
+      "trechos_n": "{n} de {max} elegidas",
+      "trechos_so_marcados": "Solo aparecen las notas y citas que marcaste como compartibles; el resto queda solo contigo.",
+      "trechos_nenhum_marcado": "Todavía no hay fragmentos para enviar. Para elegir, marca una nota (en Más › Notas) o una cita (en Más › Mural, toca ⋯) como \"Se puede compartir\": solo las marcadas aparecen aquí.",
+      "trecho_nota": "Nota",
+      "trecho_citacao": "Cita",
+      "trecho_longo": "(demasiado larga: más de {max} caracteres, no va)",
+      "trechos_recebidos": "NOTAS Y CITAS QUE LLEGARON"
+    },
+    "compartilhar": {
+      "botao": "Compartir mi progreso",
+      "de": "La lectura de {nome}",
+      "do_roteiro": "{lidos} de {total} libros del plan",
+      "paginas_semana": "páginas en la semana",
+      "sequencia": "días seguidos",
+      "meta_ano": "Meta de {ano}: {pct}%",
+      "baixou": "Imagen guardada en el dispositivo.",
+      "falhou": "No se pudo crear la imagen."
+    },
+    "aceite": {
+      "titulo": "Términos de uso y política de privacidad",
+      "texto": "Antes de continuar, lee los términos de uso y la política y confirma que estás de acuerdo. Es un solo toque.",
+      "botao": "Continuar"
+    },
+    "assistente": {
+      "opcional": "Opcional",
+      "ajuda_rotulo": "Ayuda de este paso",
+      "depois": "Hacerlo después",
+      "pilula": "Asistente · paso {n} de {total}",
+      "p5": {
+        "t": "Hora de tu primera lista de lectura",
+        "texto": "Una lista de lectura es un conjunto de libros con fecha límite. Cada una se vuelve un cartucho coleccionable, con una mascota que crece con tu lectura.",
+        "montar_t": "Armar mi lista",
+        "montar_s": "Nombre, fecha y libros, en tres toques",
+        "importar_t": "Traer mis libros",
+        "importar_s": "Desde Goodreads o una planilla"
+      },
+      "p6": {
+        "t": "¿Cuál es tu meta del año?",
+        "texto": "Puede ser en libros o en páginas. Puedes cambiarla cuando quieras.",
+        "livros": "Libros",
+        "paginas": "Páginas",
+        "ou": "O escribe tu número",
+        "salvar": "Guardar mi meta"
+      },
+      "p7": {
+        "t": "¿Quieres FlipKin en Telegram?",
+        "texto": "Con el bot registras la lectura en segundos, sin abrir la app.",
+        "v1": "Manda “leí 30 páginas” o la página donde paraste.",
+        "v2": "Di un audio contando lo que leíste.",
+        "v3": "Recibe recordatorios y el resumen de la semana.",
+        "conectar": "Conectar con Telegram",
+        "esperando": "Esperando a Telegram…",
+        "esperando_texto": "Abre Telegram y toca Iniciar. Te aviso aquí cuando se conecte.",
+        "ligado": "Telegram conectado ✓",
+        "opcional": "Es opcional: la app hace todo sola. Puedes conectarlo después, en Ajustes."
+      },
+      "p8": {
+        "t": "¡Todo listo, {nome}!",
+        "texto": "Tu FlipKin está armado. Ahora solo falta leer.",
+        "conta_ok": "Cuenta creada",
+        "roteiro_ok": "Primera lista armada",
+        "roteiro_depois": "Primera lista: para después",
+        "meta_ok": "Meta del año definida",
+        "meta_depois": "Meta del año: para después",
+        "tg_ok": "Telegram conectado",
+        "tg_depois": "Telegram: para después",
+        "ir_painel": "Ir al Panel",
+        "ir_console": "Abrir la Consola"
+      },
+      "ajuda": {
+        "apelido": {
+          "t": "Nombre visible",
+          "d": "Cómo te ven los demás. De 3 a 20 letras sin tilde, números, _ o -. Es opcional: puedes elegirlo después en Mi perfil."
+        },
+        "entrar_google": {
+          "t": "Entrar con Google",
+          "d": "La forma más rápida: un toque y tu cuenta queda creada. Elige tu cuenta de Google y vuelve aquí."
+        },
+        "entrar_modo": {
+          "t": "Entrar o crear cuenta",
+          "d": "¿Ya tienes cuenta? Entra con Google o con el enlace del correo. ¿Eres nuevo? Toca Crear cuenta: es el mismo camino y la cuenta se crea la primera vez. Vuelve a tocar para regresar a Entrar."
+        },
+        "entrar_email": {
+          "t": "Entrar con el e-mail",
+          "d": "Escribe tu e-mail y toca Enviar enlace. El enlace llega enseguida; al tocarlo se crea la cuenta, sin contraseña."
+        },
+        "nome": {
+          "t": "Cómo llamarte",
+          "d": "Es el nombre que aparece en la app y que tu mascota usa para hablarte. Puedes cambiarlo después en Mi perfil."
+        },
+        "lingua": {
+          "t": "Idioma de la app",
+          "d": "Portugués, inglés o español. Cambia todo, incluido el bot. Puedes cambiarlo cuando quieras."
+        },
+        "idade": {
+          "t": "Tu edad",
+          "d": "Los mayores de 18 años entran directo. Los menores solo entran invitados por un adulto responsable."
+        },
+        "pet": {
+          "t": "Mascota de lectura",
+          "d": "Un compañero que crece con lo que lees. Con ella, la app abre en la Consola. Sin ella, en el Panel. Puedes cambiarlo después."
+        },
+        "termos": {
+          "t": "Acuerdo de datos",
+          "d": "Resume qué guarda FlipKin y para qué. Lee la política (el enlace abre en otra pestaña), marca la casilla y toca Empezar."
+        },
+        "roteiro": {
+          "t": "Armar la primera lista",
+          "d": "Abre el paso a paso de la lista. Al terminar, la píldora amarilla te trae de vuelta al asistente."
+        },
+        "importar": {
+          "t": "Traer mis libros",
+          "d": "Si ya usas Goodreads o una planilla, importa la lista y la app arma tu estante."
+        },
+        "meta": {
+          "t": "Meta del año",
+          "d": "Elige libros o páginas y un número. Toca una sugerencia o escribe el tuyo. El Panel muestra cuánto falta."
+        },
+        "telegram": {
+          "t": "Conectar con Telegram",
+          "d": "Abre el bot con un código ya listo. En Telegram, toca Iniciar y la conexión se cierra sola. No hay nada que escribir."
+        },
+        "pronto": {
+          "t": "Lo que armaste",
+          "d": "Un resumen de lo que quedó listo y de lo que quedó para después. Todo sigue disponible en el menú en cualquier momento."
+        }
+      }
+    },
+    "cad": {
+      "lema": "SISTEMA PORTÁTIL DE LECTURA",
+      "chamada": "La app que te hace leer más.",
+      "sub": "Estante, rutas, metas, mapamundi y mural de citas. ¿Quieres más? Enciende la mascota.",
+      "email": "CORREO ELECTRÓNICO",
+      "receber_link": "Enviar enlace a mi correo",
+      "google": "Continuar con Google",
+      "google_falhou": "No se pudo entrar con Google. Inténtalo de nuevo o usa el enlace por correo.",
+      "sessao_caiu": "Tu sesión terminó. Entra de nuevo: tu mascota y tus libros están guardados.",
+      "ver_exemplo": "Solo mirar la app de ejemplo, sin cuenta",
+      "link_enviado": "Te enviamos un enlace al correo. Ábrelo en el móvil para entrar.",
+      "link_erro": "No pude enviar el enlace ahora. Revisa el correo e inténtalo de nuevo.",
+      "link_velho": "Ese enlace venció o ya se usó. Pide uno nuevo con tu correo.",
+      "entrando": "Entrando…",
+      "entrou": "¡Listo, ya entraste!",
+      "email_errado": "Revisa el correo",
+      "sobre": "Sobre ti",
+      "nome": "CÓMO QUIERES QUE TE LLAMEMOS",
+      "idade": "EDAD",
+      "adulto": "18 O MÁS",
+      "menor": "MENOS DE 18",
+      "menor_texto": "Los menores de 18 entran por invitación de un adulto responsable, que aprueba el registro.",
+      "quer_pet": "¿Quieres una mascota?",
+      "quer_pet_texto": "Una mascota que crece con tus lecturas, en una consola retro. La app funciona igual sin ella, y puedes cambiarlo después en Más.",
+      "quero_pet": "Quiero la mascota",
+      "quero_pet_sub": "Abre la consola para poner las pilas",
+      "so_leitura": "Solo lectura",
+      "so_leitura_sub": "Abre en el Panel",
+      "combinado": "¿De acuerdo?",
+      "lgpd_1": "Tus datos de lectura son tuyos: solo tú los ves, hasta que decidas mostrarlos.",
+      "lgpd_2": "Puedes exportarlo todo o borrar la cuenta cuando quieras.",
+      "lgpd_3": "La voz de las conversaciones no se guarda.",
+      "aceito": "He leído y acepto los ",
+      "aceito_termos_link": "términos de uso",
+      "aceito_e": " y la ",
+      "aceito_link": "política de privacidad",
+      "falta_termos": "Falta aceptar los términos de uso y la política de privacidad",
+      "comecar": "Empezar",
+      "ou": "o",
+      "email_ajuda": "Recibes un enlace por correo. Tócalo para entrar; si es la primera vez, la cuenta se crea al instante.",
+      "entrar_titulo": "Entrar a FlipKin",
+      "entrar_sub": "Bienvenido de vuelta. Entra para seguir donde lo dejaste.",
+      "google_criar": "Crear cuenta con Google",
+      "criar_conta": "Crear cuenta",
+      "ja_tenho": "Ya tengo cuenta · Entrar",
+      "receber_link_criar": "Enviar enlace para crear mi cuenta"
+    },
+    "banco": {
+      "falhou": "No pude leer tu cuenta ahora. Mostrando los últimos datos de este dispositivo.",
+      "console_falhou": "La consola no se guardó en tu cuenta. Inténtalo de nuevo.",
+      "pagina_maior": "El libro tiene {total} páginas. Revisa la página.",
+      "salto": "Son {paginas} páginas de una vez. Toca guardar otra vez para confirmar.",
+      "registro_falhou": "No pude guardar en tu cuenta. Inténtalo de nuevo.",
+      "status_nao": "Eso aún no se puede hacer desde aquí. Usa el bot o registra una lectura.",
+      "prazo_passado": "Esa fecha ya pasó. Elige hoy o una fecha posterior.",
+      "somente_leitura": "Por ahora la app solo lee producción. Guardar aquí valdrá después del cambio de bot, porque el bot actual aún rehace estos datos cada mañana."
+    },
+    "editor": {
+      "editar": "Editar ruta",
+      "titulo": "Editar ruta",
+      "incluir": "Añadir libros sueltos",
+      "sem_avulsos": "No tienes libros sueltos para añadir.",
+      "tirar": "Quitar libros que aún no empezaste",
+      "tirar_botao": "Quitar",
+      "nada_a_tirar": "Ningún libro disponible para quitar.",
+      "salvar": "Guardar",
+      "salvo": "Ruta actualizada",
+      "sem_nome": "Ponle nombre a la ruta",
+      "sem_materia": "Escribe la materia del estudio",
+      "recusado": "No se pudo cambiar la ruta",
+      "unidades": "Unidades y páginas",
+      "unidades_texto": "Para cada libro, nombra la unidad (capítulo, tema) y, si quieres, el rango de páginas que pide el plan de estudio.",
+      "unidade": "Unidad",
+      "pag_de": "Desde la página",
+      "pag_ate": "Hasta la página",
+      "intervalo_invalido": "Completa las dos páginas, en el orden correcto",
+      "paginas": "{n} páginas"
+    },
+    "retro": {
+      "titulo": "Retrospectiva",
+      "sub": "Tu {ano} en lectura",
+      "so_web": "Tu año en lectura (en la web)",
+      "ano": "Año",
+      "vazio": "Aún no hay lecturas en {ano}.",
+      "terminados": "LIBROS TERMINADOS",
+      "melhor_mes": "TU MEJOR MES",
+      "maior": "LIBRO MÁS LARGO TERMINADO",
+      "autor": "AUTOR MÁS LEÍDO",
+      "lista": "LIBROS TERMINADOS EN EL AÑO",
+      "mural": "LO QUE GUARDASTE",
+      "citacoes": {
+        "um": "{n} cita guardada",
+        "outros": "{n} citas guardadas"
+      },
+      "notas": {
+        "um": "{n} nota",
+        "outros": "{n} notas"
+      },
+      "informados": "LEÍDOS ANTES DE FLIPKIN, INFORMADOS PARA EL AÑO",
+      "informados_nota": "Las lecturas del pasado cuentan como leídas, pero no suman páginas, días ni mejor mes.",
+      "informado": "informado"
+    },
+    "importar": {
+      "botao": "Importar libros",
+      "texto_ajustes": "Trae tus libros desde una hoja de cálculo (Goodreads o simple).",
+      "titulo": "Importar libros",
+      "explica": "Elige el CSV exportado de Goodreads, o una hoja con las columnas título, autor, páginas, estado (leído o quiero) y fecha. El archivo se lee en tu navegador; antes de guardar, ves lo que va a entrar.",
+      "arquivo": "Archivo CSV",
+      "vazia": "No encontré libros en ese archivo.",
+      "sem_titulo": "No encontré la columna de título. Revisa la primera línea del archivo.",
+      "grande": "El archivo es demasiado grande (máximo 2 MB).",
+      "nada": "No hay libros nuevos para importar en este archivo.",
+      "falhou": "La importación se detuvo a la mitad. Lo que ya entró se conservó; puedes intentarlo de nuevo.",
+      "entram": {
+        "um": "Va a entrar {n} libro nuevo",
+        "outros": "Van a entrar {n} libros nuevos"
+      },
+      "lidos_quero": "{lidos} leídos y {quero} por leer",
+      "sem_data": {
+        "um": "{n} libro leído no tiene fecha y vale hoy",
+        "outros": "{n} libros leídos no tienen fecha y valen hoy"
+      },
+      "existentes": {
+        "um": "{n} ya está en tu estante y no se modificará",
+        "outros": "{n} ya están en tu estante y no se modificarán"
+      },
+      "repetidos": {
+        "um": "{n} repetido en el archivo se descartó",
+        "outros": "{n} repetidos en el archivo se descartaron"
+      },
+      "ignorados": {
+        "um": "{n} que no es leído ni quiero (leyendo, abandonado...) se ignoró",
+        "outros": "{n} que no son leído ni quiero (leyendo, abandonado...) se ignoraron"
+      },
+      "invalidos": {
+        "um": "{n} línea inválida se ignoró",
+        "outros": "{n} líneas inválidas se ignoraron"
+      },
+      "truncado": "El archivo es largo: importaré los primeros {n} libros; repite con el resto después.",
+      "desfazer": "Los libros entran como sueltos, sin ruta.",
+      "confirmar": {
+        "um": "Importar {n} libro",
+        "outros": "Importar {n} libros"
+      },
+      "andamento": "Importando... {feito} de {total}",
+      "feito": "Importados: {lidos} leídos y {quero} por leer"
+    },
+    "conta_menu": {
+      "abrir": "Menú de la cuenta de {nome}",
+      "perfil": "Mi perfil",
+      "ajustes": "Ajustes",
+      "entrada_google": "Google",
+      "entrada_email": "Correo",
+      "entrada_telegram": "Telegram",
+      "ambiente_teste": "entorno de prueba",
+      "ambiente_producao": "producción",
+      "xp": "XP",
+      "xp_valor": "{feitos} de {total} puntos",
+      "xp_maximo": "Llegaste a la cima.",
+      "pontos": "PUNTOS",
+      "proximo": "SIGUIENTE"
+    },
+    "nivel": {
+      "titulo": "Nivel",
+      "selo": "Nivel {n}, rango {faixa}",
+      "faixa": {
+        "cinza": "gris",
+        "bronze": "bronce",
+        "prata": "plata",
+        "ouro": "oro",
+        "esmeralda": "esmeralda",
+        "safira": "zafiro",
+        "rubi": "rubí",
+        "ametista": "amatista",
+        "arcoiris": "arcoíris"
+      },
+      "valor": "Nivel {n}",
+      "falta": "{falta} puntos para el nivel {prox}",
+      "maximo": "Nivel máximo",
+      "regra": "Libros terminados, días de lectura, planes, notas y logros suman puntos. Cada día tiene un tope."
+    },
+    "perfil": {
+      "aba_voce": "Tú",
+      "aba_lugar": "Lugar",
+      "aba_rotina": "Rutina",
+      "proximo": "Siguiente",
+      "dica_voce": "Cómo apareces en FlipKin.",
+      "dica_lugar": "Dónde lees. Ayuda con la hora del recordatorio.",
+      "dica_rotina": "Una meta pequeña que puedas cumplir.",
+      "titulo": "Tu perfil",
+      "resumo": "{nome} · zona horaria {fuso}",
+      "editar": "Editar perfil",
+      "nome": "Tu nombre",
+      "fuso": "Zona horaria",
+      "meta": "Meta diaria (minutos)",
+      "sem_meta": "sin meta",
+      "lembrete": "Recordatorio diario",
+      "sem_lembrete": "Sin recordatorio",
+      "abrir": "Abrir mi perfil",
+      "pontos": "{n} puntos",
+      "conta": "Cuenta",
+      "email": "Correo",
+      "entrada": "Entró con",
+      "ambiente": "Entorno",
+      "cadastro": "Registro el",
+      "telegram": "Telegram",
+      "telegram_sim": "Conectado",
+      "telegram_nao": "No conectado",
+      "jornada": "Tu recorrido",
+      "livros_lidos": "Libros terminados",
+      "conquistas": "Logros",
+      "notas": "Notas",
+      "citacoes": "Citas",
+      "como_pontos": "Cómo ganar puntos",
+      "apelido": "Nombre visible",
+      "apelido_dica": "3 a 20 letras sin acento, números, _ o -, sin espacios. Es el nombre que ven los demás.",
+      "apelido_invalido": "Usa de 3 a 20 caracteres: letras sin acento, números, _ y -, sin espacios, empezando por letra o _.",
+      "apelido_em_uso": "Ese nombre ya está en uso. Elige otro.",
+      "apelido_livre": "Ese nombre está libre.",
+      "apelido_conferindo": "Comprobando…",
+      "nascimento": "Fecha de nacimiento",
+      "pais": "País",
+      "cidade": "Ciudad",
+      "nascimento_invalido": "Fecha de nacimiento no válida.",
+      "salvar": "Guardar",
+      "salvo": "Perfil actualizado",
+      "sem_nome": "Escribe tu nombre",
+      "meta_invalida": "La meta va de 1 a 1440 minutos",
+      "recusado": "No se pudo cambiar el perfil",
+      "google": "Google",
+      "google_sim": "Vinculado",
+      "google_nao": "No vinculado"
+    },
+    "apagar": {
+      "botao": "Borrar mi cuenta",
+      "titulo": "Borrar mi cuenta",
+      "aviso": "Esto borra tu cuenta y todo lo tuyo: rutas, lecturas, notas, citas, mascota y el vínculo con Telegram. No se puede deshacer.",
+      "exporte": "Si quieres guardar una copia, usa Exportar mis datos, en Ajustes, antes de borrar.",
+      "palavra": "BORRAR",
+      "instrucao": "Para confirmar, escribe {palavra}",
+      "confirmar": "Borrar para siempre",
+      "cancelar": "Cancelar",
+      "palavra_errada": "La palabra no coincide. No se borró nada.",
+      "feito": "Cuenta borrada.",
+      "falhou": "No pude borrar ahora. No se borró nada; inténtalo de nuevo."
+    },
+    "uso": {
+      "titulo": "Panel de uso (solo tú lo ves)",
+      "ativas": {
+        "um": "Registraron lectura: {n7} en los últimos 7 días y {n30} en los últimos 30, de {n} persona.",
+        "outros": "Registraron lectura: {n7} en los últimos 7 días y {n30} en los últimos 30, de {n} personas."
+      },
+      "novas": "Altas nuevas: {n7} en 7 días y {n30} en 30.",
+      "retencao": "Con 30 días de cuenta o más: {n} de {total} aún registran lectura.",
+      "ia": "IA este mes: R$ {reais}. En 7 días: {audios} audios y {fotos} fotos.",
+      "so_numeros": "Aquí, solo conteos. Nombres, registros y salud del servidor están en el panel de administración.",
+      "abrir_admin": "Abrir el panel de administración"
+    },
+    "conta": {
+      "titulo": "CUENTA",
+      "dentro": "Entraste como {nome}. Salir solo desconecta este aparato; tus datos siguen en tu cuenta.",
+      "exemplo": "Estás viendo datos de ejemplo, sin cuenta.",
+      "sair": "Salir de la cuenta",
+      "entrar": "Entrar o crear cuenta",
+      "saiu": "Saliste. Entra de nuevo cuando quieras."
+    },
+    "recursos": {
+      "titulo": "Funciones opcionales",
+      "intro": "Cada función empieza apagada y solo se activa con tu consentimiento. La apagas cuando quieras, sin dar motivo.",
+      "ia_t": "Preguntas con IA",
+      "ia_d": "Completa la ficha de los libros (sinopsis, año, páginas), responde preguntas y lee fotos de página. Lo que se use va a Google (Gemini).",
+      "voz_t": "Conversación por voz",
+      "voz_d": "Hablas con la mascota y ella responde hablando. Tu audio y su respuesta van a Google (Gemini).",
+      "memoria_t": "Memoria de la mascota",
+      "memoria_d": "La mascota guarda un resumen de las conversaciones para recordarlas después.",
+      "ligado": "Activada",
+      "desligado": "Apagada",
+      "ligado_desde": "Activada desde {data}",
+      "renovar": "Pide un nuevo consentimiento",
+      "menor": "Estas funciones solo valen para mayores de 18 años.",
+      "carregando": "Leyendo tus consentimientos…",
+      "erro_ler": "No pude leer tus consentimientos ahora. Inténtalo más tarde.",
+      "erro_mudar": "No pude cambiarlo ahora. No se cambió nada.",
+      "ligar_titulo": "Activar: {recurso}",
+      "desligar_titulo": "Apagar: {recurso}",
+      "ia_texto": "Para completar la ficha de los libros y responder, se envían a Google (Gemini): el título y el autor de los libros, el texto de tus preguntas y frases sueltas (como “paré en la 150 de Stoner”), tus notas y citas, y las fotos de página o de pasaje que envíes. No guardamos la pregunta, la respuesta ni la foto.",
+      "voz_texto": "Para escuchar y responder, tu audio y la respuesta de la mascota se envían a Google (Gemini). Solo guardamos el texto de la conversación, hasta 90 días; el audio no se guarda.",
+      "memoria_texto": "La mascota guarda un resumen de las conversaciones para recordarlas después. El resumen queda en tu cuenta y solo tú lo ves.",
+      "rodape_telegram": "Si usas Telegram, él guarda sus propias copias de tus mensajes: apagar aquí no las borra allá.",
+      "aceito": "Acepto y activar",
+      "agora_nao": "Ahora no",
+      "desligar": "Apagar",
+      "manter": "Mantener activada",
+      "apaga_ia": "Apagar no borra nada tuyo: no se guarda ninguna pregunta, respuesta ni foto. Las fichas vuelven a usar solo Google Books y Open Library.",
+      "apaga_voz": "Apagar borra las frases de la conversación con la mascota y las notas de voz guardadas. Tu cuenta y tus lecturas se quedan.",
+      "apaga_memoria": "Apagar borra la memoria de la mascota. Tu cuenta y tus lecturas se quedan.",
+      "ligou": "Activada: {recurso}.",
+      "desligou": "Apagada: {recurso}."
+    },
+    "aviso": {
+      "titulo": "Avisos",
+      "instalar_texto": "Al instalar un roteiro, la app avisa que pasa a ser el actual.",
+      "instalar_ligar": "Volver a avisar",
+      "instalar_desligar": "No avisar más",
+      "falhou": "No pude guardar esa elección ahora."
+    },
+    "receber": {
+      "botao": "Recibir un cartucho",
+      "titulo": "Recibir un cartucho",
+      "explica": "Pega aquí el enlace que recibiste, o el código de 64 letras y números. El cartucho va a tus Recibidos.",
+      "campo": "Enlace o código",
+      "abrir": "Abrir cartucho"
+    },
+    "capinha": {
+      "aria": "Funda del cartucho {nome}",
+      "virar": "Dar la vuelta a la funda",
+      "frente": "Frente",
+      "verso": "Reverso",
+      "aberta": "Abierta",
+      "posicao": "Posición de la funda",
+      "abrir": "Abrir",
+      "fechar": "Cerrar",
+      "abrir_aria": "Abrir la carcasa",
+      "fechar_aria": "Cerrar la carcasa",
+      "dica_frente": "Arrastra para girar. Toca la portada para darle la vuelta y ver el reverso; pasa el ratón (o toca) por el medio del borde derecho para abrir.",
+      "dica_verso": "Reverso: los libros y tu progreso. Toca para volver al frente.",
+      "dica_aberta": "Abierta: la ficha de la lista en el encarte interior y el cartucho en su sitio. El mismo punto del borde derecho la cierra.",
+      "ficha": "Ficha del cartucho",
+      "sem_encarte": "Sin carátula",
+      "com_encarte": "Carátula ✓",
+      "sem_encarte_dica": "Funda transparente: solo el interior, sin nada que girar.",
+      "pet": "Mascota: {nome}",
+      "lendo_agora": "Leyendo ahora: {titulo}, pág. {pagina} de {total}",
+      "livros_paginas": "{lidos} de {livros} libros · {lidas} de {total} págs.",
+      "termina": "{pct}% · termina el {data}",
+      "sem_previsao": "{pct}%",
+      "os_livros": "Los libros",
+      "criar": "Crear carátula",
+      "trocar": "Cambiar el arte",
+      "tirar": "Quitar la carátula",
+      "escolher": "Elige el arte de la carátula",
+      "cancelar": "Ahora no",
+      "arte": {
+        "plataforma": "Plataformas",
+        "rpg": "RPG",
+        "corrida": "Carreras",
+        "nave": "Nave",
+        "oceano": "Océano",
+        "floresta": "Bosque",
+        "cidade": "Ciudad",
+        "deserto": "Desierto",
+        "neve": "Nieve",
+        "vulcao": "Volcán",
+        "biblioteca": "Biblioteca",
+        "fazenda": "Granja",
+        "fliperama": "Recreativa",
+        "jardim": "Jardín"
+      },
+      "salvo": "Carátula guardada.",
+      "tirado": "Carátula quitada.",
+      "erro": "No pude guardar la carátula. Inténtalo de nuevo."
+    },
+    "ajuda": {
+      "entendi": "ENTENDIDO",
+      "ver_texto": "Ver en texto",
+      "passeio": "Ver el recorrido por la app",
+      "fechar": "Cerrar",
+      "em_todas": "EN TODAS LAS PANTALLAS",
+      "titulo_ajuda": "Ayuda: {tela}",
+      "tela": {
+        "painel": {
+          "t": "Panel",
+          "intro": "Aquí ves de un vistazo cómo va tu lectura de hoy y de tu hoja de ruta actual."
+        },
+        "estante": {
+          "t": "Estante",
+          "intro": "Todos tus libros en un solo lugar: los que leíste, estás leyendo, quieres leer o pausaste."
+        },
+        "roteiro": {
+          "t": "Hoja de ruta",
+          "intro": "Una hoja de ruta es una lista de libros con plazo. FlipKin calcula el ritmo para que llegues."
+        },
+        "roteiro_cartucho": {
+          "t": "Cartucho",
+          "intro": "La página del cartucho: la carcasa grande a la izquierda y las acciones de la hoja de ruta a la derecha (en el móvil, una debajo de la otra)."
+        },
+        "roteiro_novo": {
+          "t": "Nueva hoja de ruta",
+          "intro": "Armar un plan lleva tres pasos: nombre, libros (con secciones, si quieres) y revisión. No se crea nada antes del último."
+        },
+        "mapa": {
+          "t": "Mapa",
+          "intro": "Cada libro leído sella el país del autor en tu pasaporte."
+        },
+        "estatisticas": {
+          "t": "Números",
+          "intro": "Toda tu lectura en gráficos. Disponible en el ordenador."
+        },
+        "retrospectiva": {
+          "t": "Retrospectiva",
+          "intro": "Tu año en lectura, listo para ver y comparar. Disponible en el ordenador."
+        },
+        "mais": {
+          "t": "Más",
+          "intro": "Desde aquí llegas al Mural, las Notas, los Logros y los Ajustes."
+        },
+        "mural": {
+          "t": "Mural de citas",
+          "intro": "Los fragmentos que te marcaron, con el libro y la página. El texto de una cita no se edita: es la palabra del autor."
+        },
+        "notas": {
+          "t": "Notas",
+          "intro": "Tus pensamientos sobre cada libro, donde los vas a encontrar."
+        },
+        "conquistas": {
+          "t": "Logros",
+          "intro": "Las medallas que gana tu lectura."
+        },
+        "perfil": {
+          "t": "Tu perfil",
+          "intro": "Quién eres en FlipKin: cuenta, nivel y tu viaje de lectura."
+        },
+        "ajustes": {
+          "t": "Ajustes",
+          "intro": "Todo lo que puedes configurar: cuenta, idioma, mascota, meta, Telegram y tus datos."
+        }
+      },
+      "item": {
+        "p_roteiro": {
+          "t": "Tu hoja de ruta",
+          "d": "Muestra cuánto de la hoja de ruta ya leíste, cuántos libros y páginas faltan y cuándo terminas a tu ritmo. Toca el libro actual para abrir su ficha."
+        },
+        "p_ritmo": {
+          "t": "Racha, hoy y ritmo",
+          "d": "Racha son los días seguidos con lectura. Hoy muestra lo que leíste hoy (con sueltos), Ritmo es el promedio de páginas por día y Esta semana resume los últimos siete días, también con sueltos."
+        },
+        "p_meta": {
+          "t": "Meta del año",
+          "d": "Elige cuántos libros o páginas quieres leer en el año. La tarjeta muestra el progreso y lo que falta por semana. Toca Cambiar meta para cambiar el tipo, el número o borrarla."
+        },
+        "p_compartilhar": {
+          "t": "Compartir mi progreso",
+          "d": "Genera una imagen de tu progreso para enviar a quien quieras. Nada se publica solo."
+        },
+        "p_sem_roteiro": {
+          "t": "Aún sin hoja de ruta",
+          "d": "Cuando aún no tienes hoja de ruta, el panel te invita a crear una o a recibir un cartucho que te envió un amigo."
+        },
+        "p_caixa": {
+          "t": "Llegó una caja",
+          "d": "Si alguien te envió un cartucho, aparece un aviso aquí. Tócalo para abrir la caja y decidir qué hacer."
+        },
+        "p_pet": {
+          "t": "La mascota es opcional",
+          "d": "Sin la consola, la app funciona igual. Si quieres la mascota, abre la consola desde la invitación del panel o desde los Ajustes."
+        },
+        "e_busca": {
+          "t": "Buscar",
+          "d": "Escribe parte del título o del autor para encontrar un libro al instante."
+        },
+        "e_filtros": {
+          "t": "Filtros, vistas y orden",
+          "d": "Los botones de arriba filtran por situación: leyendo, por leer, leídos, parados o deseos. Alternas entre portadas y tabla y, en la tabla, tocas el título de la columna para ordenar."
+        },
+        "e_desejo": {
+          "t": "Lista de deseos",
+          "d": "Escribe el título de un libro que quieres leer y toca Añadir. Queda en la estante como deseo, sin entrar en la hoja de ruta."
+        },
+        "e_ficha": {
+          "t": "Ficha del libro",
+          "d": "Toca un libro para abrir su ficha: sinopsis, año, páginas y su hoja de ruta. Autor y páginas solo aparecen cuando se conocen; en un deseo con solo el título, las páginas las estima la IA y se marcan como estimación. Allí cambias la situación (leyendo, por leer, leído, parado), registras una lectura o quitas el libro de los deseos."
+        },
+        "e_sinopse": {
+          "t": "Sinopsis contraída",
+          "d": "Si la sinopsis es larga, la ficha muestra solo un fragmento que se desvanece. Toca la flecha V para leer la sinopsis completa y vuelve a tocar para contraerla."
+        },
+        "e_capa": {
+          "t": "No es esta portada",
+          "d": "Si la portada de la ficha es incorrecta, toca el (!) en su esquina. Busca otra entre hasta 10 opciones, deja el libro sin portada o vuelve a la automática. La elección es solo tuya: cartuchos y lo que compartes muestran la portada del catálogo."
+        },
+        "e_capa_aparelho": {
+          "t": "Portadas en tu dispositivo",
+          "d": "La app guarda en tu dispositivo las portadas que ya viste, hasta 30 días, y la estantería abre más rápido y gasta menos datos. Nada de eso va al servidor. Si una portada cambia, se descarga de nuevo pasado ese plazo o cuando cambies la portada del libro."
+        },
+        "e_pais": {
+          "t": "País del autor",
+          "d": "La ficha solo muestra la bandera y el nombre del país del autor (ej.: 🇧🇷 Brasil), igual para todos; nadie elige el país allí. Si aceptaste los recursos de IA, FlipKin intenta descubrir el país solo (solo se envían título y autor); sin ese consentimiento, el libro queda sin país. Un país equivocado lo decide la Administración, y el cambio vale para todos los que tienen el libro. Solo los libros con país aparecen en el Mapa. Cuando el país vino de la IA, aparece \"(estimado por la IA)\" a su lado; la marca desaparece cuando el país viene de la planilla o lo decidió el administrador."
+        },
+        "e_lote": {
+          "t": "Cambiar varios a la vez",
+          "d": "En la tabla (ordenador), marca las casillas y usa MARCAR COMO para cambiar la situación de todos los libros marcados. Limpiar deshace la selección."
+        },
+        "r_resumo": {
+          "t": "Resumen de la hoja de ruta",
+          "d": "Muestra la hoja de ruta actual, cuándo termina, cuántas páginas por día necesitas leer y lo que ya se leyó. Si tienes otras hojas de ruta, toca sus nombres (o el cartucho, con la consola encendida) para ver una por una; el cartucho abre su página."
+        },
+        "r_livros": {
+          "t": "Libros de la hoja de ruta",
+          "d": "La lista en orden de lectura, con las páginas de cada unidad y cuándo terminaste. Toca un libro para abrir su ficha y usa las flechas para subirlo o bajarlo."
+        },
+        "r_editar": {
+          "t": "Editar hoja de ruta",
+          "d": "Cambia el nombre, nombra las unidades (capítulo, tema) con su rango de páginas, incluye libros sueltos y quita los que aún no empezaste. Toca Guardar para aplicar."
+        },
+        "r_revisao": {
+          "t": "Revisión",
+          "d": "Muestra, por unidad, solo lo que marcaste o grabaste en esta hoja de ruta: fragmentos, notas y notas de voz. Queda solo contigo."
+        },
+        "r_instalar": {
+          "t": "Instalar en la consola",
+          "d": "Instalar convierte esta en la hoja de ruta actual. La anterior queda en la estante con todo lo que leíste. Puedes apagar el aviso en Ajustes."
+        },
+        "r_novo": {
+          "t": "Nueva hoja de ruta",
+          "d": "Empieza a armar otra hoja de ruta, con un cartucho sellado y una mascota sorteada dentro."
+        },
+        "r_lixeira": {
+          "t": "Papelera",
+          "d": "El botón Papelera, con icono y nombre, justo debajo de tus hojas de ruta, abre las hojas de ruta borradas. Se quedan guardadas 60 días y cualquiera se puede restaurar; después desaparecen del todo. Para tirar una hoja de ruta, usa el botón rojo Tirar a la basura del cartucho. También puedes borrarla antes del todo desde la propia papelera. El botón solo aparece cuando hay una hoja de ruta o algo en la papelera."
+        },
+        "r_enviar": {
+          "t": "Enviar este cartucho",
+          "d": "Envía la hoja de ruta a un amigo, vacía, en el punto actual o completa. En Notas y citas eliges, una por una, lo que va incluido (solo texto corto, con libro y autor, nunca fotos); solo aparecen los fragmentos que marcaste como \"Se puede compartir\" en Notas y en el Mural. Generas un enlace que puedes copiar o compartir, y ves los enlaces activos para cancelar cualquiera."
+        },
+        "r_receber": {
+          "t": "Recibir cartuchos",
+          "d": "En Recibidos están las cajas que enviaron los amigos: guárdala en la estante, recházala, o recházala y bloquea a quien la envió. Mi código de amigo es lo que das para recibir. El sonido se puede activar o apagar en la caja."
+        },
+        "n_nome": {
+          "t": "Paso 1 · Nombre",
+          "d": "Dale un nombre a la hoja de ruta, como Vuelta al mundo. Es lo que verás en el panel y el menú."
+        },
+        "n_escolher": {
+          "t": "Paso 2 · Libros",
+          "d": "Aquí todavía no se creó nada. Toca + Añadir libro (dentro de una sección) para elegir de tu estante, buscar en internet o escribirlo a mano; el libro aparece en \"En tu plan\" y Quitar lo saca de ahí. Si es un apunte, lista o artículo, créalo solo con nombre, autor y páginas: FlipKin no guarda el archivo ni el texto. Revisar y crear lleva al último paso."
+        },
+        "n_ordem": {
+          "t": "Orden de lectura",
+          "d": "Usa ▲ y ▼ en cada libro para ponerlos en el orden en que quieres leer. Primero vale el orden de las secciones, de arriba abajo."
+        },
+        "n_resumo": {
+          "t": "Paso 3 · Revisar y crear",
+          "d": "El resumen muestra nombre, plazo, libros por sección, total de páginas y el ritmo diario aproximado. El plan solo existe cuando toques Crear plan."
+        },
+        "m_pontos": {
+          "t": "Mapamundi de puntos",
+          "d": "Solo se enciende el país de un libro LEÍDO, por el país del AUTOR (no por el lugar donde transcurre la historia). El contador muestra cuántos países ya visitaste leyendo."
+        },
+        "m_legenda": {
+          "t": "Colores de la leyenda",
+          "d": "LEÍDO es el país de un libro leído (terminado aquí o del pasado), EN EL PLAN es el de un libro que aún vas a leer, TODAVÍA NO es un país sin lectura. El pin blanco TÚ marca el país donde estás, según tu zona horaria: no es una lectura y no cuenta en el total."
+        },
+        "m_passaporte": {
+          "t": "Pasaporte",
+          "d": "Los países de los libros leídos y de los que están en el plan. Toca un país para ver los libros que lo marcaron y abrir cada uno. Un libro sin país del autor no cuenta: completa el país en la ficha del libro, en la Estantería."
+        },
+        "s_cartoes": {
+          "t": "Totales",
+          "d": "Libros leídos (historial, con las lecturas del pasado), páginas registradas, países y días con lectura. Las páginas y los días salen solo de lo que registraste aquí."
+        },
+        "s_mes": {
+          "t": "Páginas por mes",
+          "d": "Barras con las páginas leídas en cada uno de los últimos 12 meses."
+        },
+        "s_paises": {
+          "t": "Libros por país",
+          "d": "Cuántos libros leíste de autores de cada país."
+        },
+        "s_autores": {
+          "t": "Autores más leídos",
+          "d": "Los autores que más leíste."
+        },
+        "t_ano": {
+          "t": "Elegir el año",
+          "d": "Toca un año para ver su retrospectiva."
+        },
+        "t_destaques": {
+          "t": "Destacados del año",
+          "d": "Libros terminados en el año, páginas, días con lectura, países, el mejor mes, el libro más largo terminado y el autor más leído. Las lecturas del pasado van en una lista aparte y no suman páginas ni días."
+        },
+        "t_lista": {
+          "t": "Libros del año y lo que guardaste",
+          "d": "La lista de los libros que terminaste ese año, con las citas y notas que guardaste."
+        },
+        "x_menu": {
+          "t": "Mural, Notas, Logros, Ajustes",
+          "d": "Cada tarjeta abre una parte de la app. En el móvil, Retrospectiva y Números aparecen aquí solo para avisar que están en el ordenador."
+        },
+        "u_filtros": {
+          "t": "Todas y Favoritas",
+          "d": "Alterna entre todas las citas y solo las favoritas."
+        },
+        "u_fav": {
+          "t": "Favorita",
+          "d": "Toca la estrella (★ marcada, ☆ no) para marcar o desmarcar la favorita del itinerario."
+        },
+        "u_nova": {
+          "t": "Nueva cita",
+          "d": "La cita nace de una foto del libro, del Kindle o de la pantalla, en tres pasos: foto, marcar y revisar. No hay caja para escribir: el texto es lo que muestra la foto."
+        },
+        "o_lista": {
+          "t": "Tus notas",
+          "d": "Cada nota muestra el libro, la página y lo que escribiste. Toca una nota para abrirla, editarla o eliminarla. El interruptor Se puede compartir deja la nota disponible para ir en un cartucho enviado a un amigo."
+        },
+        "o_nova": {
+          "t": "Nueva nota",
+          "d": "Elige el libro, la página y escribe. También puedes fotografiar la página y marcar el fragmento."
+        },
+        "q_medalhas": {
+          "t": "Las medallas",
+          "d": "Las de color ya las ganaste, con la fecha. Las apagadas aún faltan. Las secretas solo aparecen cuando las ganas. Solo cuentan los libros terminados en FlipKin: una lectura del pasado no da medalla."
+        },
+        "f_dados": {
+          "t": "Tus datos",
+          "d": "Nombre, nombre para mostrar, correo, forma de entrada, zona horaria, fecha de registro y si Telegram está conectado."
+        },
+        "f_email": {
+          "t": "Añadir correo",
+          "d": "Si entraste por Telegram, toca Añadir junto a Correo. Enviamos un enlace; al tocarlo en este dispositivo, ese correo abre la misma cuenta."
+        },
+        "f_editar": {
+          "t": "Editar perfil",
+          "d": "Toca Editar perfil. Son tres pestañas en secuencia: Tú (nombre, nombre visible, nacimiento e idioma), Lugar (ciudad, país y huso) y Rutina (meta diaria y hora del recordatorio). Usa Siguiente y Volver, o toca la pestaña. En la última, toca Guardar para aplicar."
+        },
+        "f_nivel": {
+          "t": "Nivel y puntos",
+          "d": "Libros terminados, días de lectura, hojas de ruta, notas y logros suman puntos. La tarjeta muestra cuántos faltan para el siguiente nivel."
+        },
+        "f_jornada": {
+          "t": "Tu viaje",
+          "d": "Los totales de libros leídos, logros, notas y citas. Toca un número para ir directo a la Estante, los Logros, las Notas o el Mural."
+        },
+        "j_conta": {
+          "t": "Cuenta",
+          "d": "Arriba: tu nombre, nivel y puntos, con el botón Abrir mi perfil. Salir solo desconecta este aparato; tus datos siguen en tu cuenta. Sin cuenta ves datos de ejemplo y puedes recomenzar con ellos desde cero."
+        },
+        "j_lingua": {
+          "t": "Idioma",
+          "d": "Cambia el idioma de toda la app al instante: portugués, inglés o español."
+        },
+        "j_pet": {
+          "t": "Mascota",
+          "d": "Abre la consola y muestra si la mascota tiene pilas. Quitarlas deja a la mascota hibernando, sin avisos y sin comer, hasta que la enciendas otra vez."
+        },
+        "j_meta": {
+          "t": "Meta diaria",
+          "d": "Toca una de las opciones para elegir cuántos minutos al día quieres leer (o ninguna). El texto de abajo muestra la meta y la hora del recordatorio; la hora se cambia en el perfil."
+        },
+        "j_recursos": {
+          "t": "Funciones opcionales",
+          "d": "Cada interruptor activa o apaga una función: preguntas con IA, conversación por voz y memoria de la mascota. Al tocar se abre un texto que dice qué sale de la app y a dónde va; solo se activa después de tu consentimiento. Apagar vale al instante y borra lo que la función había guardado."
+        },
+        "j_animacoes": {
+          "t": "Animaciones",
+          "d": "Activa o desactiva las animaciones y transiciones de la app, solo en este dispositivo. Empieza desactivado si el dispositivo pide movimiento reducido. La consola no cambia."
+        },
+        "j_sons": {
+          "t": "Sonidos",
+          "d": "Activa o desactiva los sonidos de la app (la carcasa abriéndose y cerrándose, la papelera, el inicio y el fin de la grabación por voz y otros), solo en este dispositivo. El sonido de la consola tiene su propio botón."
+        },
+        "j_telegram": {
+          "t": "Telegram",
+          "d": "Vincula tu cuenta al bot de FlipKin en Telegram, o la desvincula. Telegram es opcional: la app funciona igual sin él."
+        },
+        "j_dados": {
+          "t": "Tus datos",
+          "d": "Exportar descarga un archivo con todo lo que FlipKin guarda de ti (en el ordenador). Importar trae libros de una hoja de cálculo. Ver tus datos muestra lo que se guarda y deja borrar la cuenta. Licencias lista las fuentes y bibliotecas usadas."
+        },
+        "j_avisos": {
+          "t": "Avisos",
+          "d": "Activa o desactiva el aviso que da la app antes de instalar una hoja de ruta como la actual."
+        },
+        "j_instalar": {
+          "t": "Instalar la app",
+          "d": "Muestra cómo poner FlipKin en la pantalla de inicio del dispositivo, en Android o iPhone."
+        },
+        "g_registrar": {
+          "t": "Registrar lectura",
+          "d": "El botón amarillo REGISTRAR, desde cualquier pantalla: elige el libro, di la página en que paraste (o suma +5, +10, +20, +50, o FIN DEL LIBRO), marca hoy, ayer u otro día, y guarda. El cronómetro mide el tiempo de lectura."
+        },
+        "g_menu": {
+          "t": "Menú",
+          "d": "La barra con Panel, Estante, Hoja de ruta y Mapa lleva a cada parte de la app. En el móvil, Más guarda Mural, Notas, Logros y Ajustes; en el ordenador están en el menú lateral."
+        },
+        "g_conta": {
+          "t": "Tu cuenta",
+          "d": "Toca tu nivel y nombre para abrir el menú de la cuenta: la barra de XP (puntos de este nivel y cuántos faltan), la racha de días, los puntos totales y el siguiente nivel, y los botones Mi perfil, Ajustes y Salir."
+        },
+        "g_estojo": {
+          "t": "Consola y estuche",
+          "d": "La mascota es opcional. Para esconder la consola, guárdala en el estuche; para recuperarla, toca el estuche."
+        },
+        "g_ajuda": {
+          "t": "Ayuda y recorrido",
+          "d": "El ? abre esta ayuda, siempre de la pantalla en que estás. El botón de abajo repite el recorrido completo por la app."
+        },
+        "c_capinha": {
+          "t": "Carcasa y encarte",
+          "d": "La hoja del cartucho muestra una carcasa de plástico morado en 3D: arrastra para girarla y ver el lomo y el escalón del dedo en el lado derecho. Pasa el ratón (o toca) por el medio del borde derecho, de frente o de lado, para abrir; abierta, el mismo punto la cierra. Con encarte (una de las artes) alternas entre Frente, Reverso y Abierta, o tocas la portada para darle la vuelta. Crear encarte, Cambiar el arte y Quitar el encarte cambian el arte; sin encarte, la carcasa queda abierta, sin portada."
+        },
+        "c_acoes": {
+          "t": "Seguir leyendo y Ver los libros",
+          "d": "Seguir leyendo abre el registro de lectura del libro en curso. Ver los libros baja hasta la lista. Editar hoja de ruta, Enviar cartucho y Poner en la consola completan la columna."
+        },
+        "c_livros": {
+          "t": "Libros de la hoja de ruta",
+          "d": "Debajo de la carcasa están las secciones con los libros, lo ya leído y la fecha prevista de término. Toca un libro para abrir su ficha."
+        },
+        "f_google": {
+          "t": "Entrar con Google",
+          "d": "Si la cuenta tiene e-mail, Google a su lado entra con el Google del mismo e-mail y lo une todo en la misma cuenta. Sin e-mail, añádelo primero."
+        },
+        "j_google": {
+          "t": "Google",
+          "d": "Une tu Google a esta cuenta (debe ser el Google del mismo e-mail) para entrar también con él. Está junto a Telegram."
+        },
+        "u_opcoes": {
+          "t": "Opciones: color",
+          "d": "Toca ⋯ en una cita para ver el texto y cambiar el color de la cinta (amarillo, verde, rosa o azul). El color también aparece escrito."
+        },
+        "u_apagar": {
+          "t": "Eliminar",
+          "d": "En ⋯, Eliminar cita pide confirmación: no se puede deshacer, y el botón solo se enciende después de 5 segundos. La cita sale de tu cuenta para siempre."
+        },
+        "u_fixa": {
+          "t": "Texto fijo",
+          "d": "La cita guarda la palabra del autor tal como se leyó, hasta 1.000 caracteres. No hay forma de editar el texto: si la lectura salió mal, bórrala y guárdala de nuevo (fotografía la página otra vez)."
+        },
+        "o_comp": {
+          "t": "Se puede compartir",
+          "d": "En la nota (y en ⋯ en la cita) el interruptor Se puede compartir marca el fragmento para ir en un cartucho. Solo vale hasta 280 caracteres y con libro; si no, el interruptor queda apagado y dice el motivo. No incluyas fechas, horas ni lugares. La primera vez aparece un aviso, que confirmas. Desmarcar solo vale para los próximos envíos: quien ya lo recibió conserva la copia."
+        },
+        "u_comp": {
+          "t": "Se puede compartir",
+          "d": "En la nota (y en ⋯ en la cita) el interruptor Se puede compartir marca el fragmento para ir en un cartucho. Solo vale hasta 280 caracteres y con libro; si no, el interruptor queda apagado y dice el motivo. No incluyas fechas, horas ni lugares. La primera vez aparece un aviso, que confirmas. Desmarcar solo vale para los próximos envíos: quien ya lo recibió conserva la copia."
+        },
+        "o_voz": {
+          "t": "Grabar con voz",
+          "d": "Toca Grabar con voz (el botón azul en la barra sobre el campo, junto a B, I y U), acepta la voz y la IA si aún no lo hiciste, y habla hasta un minuto; las barras se mueven con el volumen de tu voz y quedan quietas en pausa, y también si tu dispositivo tiene el movimiento reducido. Mientras grabas, el mismo botón pasa a Transcribir (termina la grabación y envía tu voz para convertirla en texto), y puedes pausar y cancelar. Un sonido corto y bajo marca el comienzo (ascendente, antes de que se abra el micrófono) y el final (descendente); no entran en la nota, y el interruptor Sonidos, en Ajustes, los desactiva (en el iPhone, el botón de silencio también). El audio va a Google solo para convertirse en texto; FlipKin no lo guarda y Google guarda registros hasta 55 días. Al tocar Transcribir, el botón se apaga y aparece \"Transcribiendo…\" con una rueda girando (con movimiento reducido, tres puntos quietos). Pasados unos 20 segundos, aparece \"Está tardando\" con el botón Cancelar, que deja de esperar sin perder la grabación: la tarjeta vuelve con Intentar de nuevo. Si falla pasar la voz a texto, Intentar de nuevo envía la misma grabación otra vez, sin grabar de nuevo. Cuando falla, la tarjeta muestra una línea pequeña \"Código: ...\" con el motivo (y, si el error nació en la propia app, el archivo y la línea, como \"app.js:1234\"); si sigue, dile ese código a quien cuida de FlipKin. Si prefieres, solo escribe en el campo."
+        },
+        "o_apagar": {
+          "t": "Eliminar nota",
+          "d": "Abre la nota y toca Eliminar nota, debajo de Guardar. Aparece un aviso: no se puede deshacer, y el botón Eliminar solo se enciende tras 5 segundos. Cancelar vuelve a la nota sin borrar nada. Una vez eliminada, la nota desaparece de todas las pantallas y de tu cuenta para siempre. Quien ya recibió un cartucho con ella conserva la copia."
+        },
+        "o_editor": {
+          "t": "Escribir con formato",
+          "d": "La nota muestra el efecto mientras escribes. Los botones B, I y U, en la franja de arriba del campo (Negrita, Cursiva y Subrayado) actúan donde está el cursor o en el texto seleccionado, y volver a tocar lo quita. También valen los atajos del teclado y el deshacer del aparato. Pegar trae solo el texto, sin formato. La nota se guarda como texto: **negrita**, *cursiva* y ++subrayado++, y esas marcas cuentan en los 4.000 caracteres. Donde se lee la nota fuera de la app (en Telegram o en una exportación) las marcas pueden aparecer alrededor del texto. Guardar solo se enciende cuando la nota tiene texto."
+        },
+        "u_foto": {
+          "t": "Paso 1: la foto",
+          "d": "Elige el libro y toca Tomar foto o Elegir de la galería. La lectura se hace en tu dispositivo, sin IA, y la foto no se guarda en ningún lugar. Si la página ya tiene un fragmento subrayado o seleccionado en el Kindle, ya viene marcado. Si la lectura sale mal, aparece un aviso: toca Tomar otra foto, con la página recta, de cerca y sin reflejos, o Probar con la IA (opcional). Antes de enviar, una pantalla avisa: solo el recorte del fragmento va a Google para ser leído, FlipKin no guarda la foto, Google guarda registros hasta 55 días sin entrenar con ella, y cada envío cuenta en el límite de 20 fotos por IA al día. Solo para mayores de edad y con tu aceptación de la IA. Cancelar vuelve sin enviar nada; si la IA no puede leer, la pantalla dice el motivo (límite del día, IA apagada, sin conexión…)."
+        },
+        "u_marcar": {
+          "t": "Paso 2: marcar",
+          "d": "Mantén el dedo sobre una palabra y arrastra: la marca avanza palabra por palabra; empezar en una palabra marcada la quita. Con el ratón, la palabra bajo el cursor se aclara antes de pulsar. Sin arrastrar: abre la Lista de palabras y toca la primera y la última palabra (con el teclado, las flechas avanzan y Shift con las flechas aumenta o reduce), o usa + y − al inicio y al final. Si el fragmento se lee mal, toca Marcar otro fragmento, Tomar otra foto o Probar con la IA (el aviso es el mismo del paso 1). Luego toca Revisar."
+        },
+        "u_conferir": {
+          "t": "Paso 3: revisar",
+          "d": "La caja muestra el texto leído, que no se puede editar. Las palabras en duda aparecen resaltadas y los ajustes automáticos (palabra cortada unida, versículos quitados, […]) quedan en un resumen que se abre al tocar. Si algo salió mal, toca Rehacer la marca o toma otra foto. Comprobar con la IA (opcional) envía solo el recorte del fragmento, después del aviso, y trae el texto que ella leyó en lugar de la lectura del aparato: compáralo con el libro, porque la IA también se equivoca, y usa Usar la lectura del aparato para deshacer. Elige el color del marcador (se puede cambiar después en el mural). Si está bien, indica la página, el capítulo o el porcentaje (opcional) y toca Terminar cita. El máximo es 1.000 caracteres: si pasa de eso, marca menos."
+        },
+        "n_progresso": {
+          "t": "Progreso",
+          "d": "La franja de arriba muestra los 3 pasos: Nombre, Libros y Revisar. El paso actual aparece resaltado. No se crea nada hasta el último paso; mientras tanto el borrador queda guardado en este dispositivo."
+        },
+        "n_secoes": {
+          "t": "Secciones",
+          "d": "Agrupa los libros en secciones, como \"Clásicos\". Las flechas ▲ y ▼ cambian el orden de lectura y, en el límite de una sección, llevan el libro a la sección vecina. \"Mover a…\" elige la sección directamente; Renombrar cambia el nombre; + Nueva sección crea otra."
+        },
+        "n_rascunho": {
+          "t": "Borrador",
+          "d": "Lo que rellenas queda guardado en este dispositivo. Al volver, FlipKin pregunta si quieres seguir donde lo dejaste o descartarlo. Salir con un borrador pide confirmación."
+        }
+      }
+    },
+    "cartucho_pg": {
+      "neste": "EN ESTA HOJA DE RUTA",
+      "continuar": "SEGUIR LEYENDO",
+      "ver_livros": "VER LOS LIBROS",
+      "colocar": "PONER EN LA CONSOLA",
+      "nota": "Enviar cartucho manda una copia de la hoja de ruta, sin tus lecturas, a otra persona."
+    },
+    "google": {
+      "entrar": "Entrar con Google",
+      "texto_juntar": "Para entrar también con Google, usa el Google del e-mail {email}: las cuentas se unen solas. Con otro e-mail, Google abriría otra cuenta.",
+      "texto_vinculado": "Puedes entrar con Google, en la misma cuenta.",
+      "texto_sem_email": "Para conectar Google, primero añade tu e-mail a la cuenta.",
+      "titulo": "GOOGLE"
+    },
+    "compartilhar_trecho": {
+      "rotulo": "Se puede compartir",
+      "fixo": "No incluyas fechas, horas ni lugares.",
+      "nao_longo": "Un fragmento de más de {max} caracteres no se puede compartir.",
+      "nao_sem_livro": "Falta el libro: solo un fragmento con libro y autor se puede compartir.",
+      "aviso_titulo": "¿Compartir este fragmento?",
+      "aviso_texto": "Marcado, puede ir incluido cuando envíes un cartucho a un amigo. Solo fragmentos de hasta {max} caracteres, siempre con el libro y el autor. Quien lo reciba guarda una copia: si luego lo desmarcas, la persona la conserva.",
+      "aviso_ok": "Entendido, compartir",
+      "marcou": "Marcado como compartible.",
+      "desmarcou": "Desmarcado. Vale para los próximos envíos; quien ya lo recibió conserva la copia."
+    },
+    "voz": {
+      "falar": "Grabar con voz",
+      "escrever": "Prefiero escribir",
+      "aviso": "El audio va a Google solo para convertirse en texto. FlipKin no guarda el audio; Google guarda registros hasta 55 días para detectar abusos, sin usarlos para entrenar.",
+      "aceite_titulo": "Para decir la nota",
+      "aceite_texto": "Falta tu consentimiento para la voz y la IA. Puedes retirarlo cuando quieras en Ajustes, y tus notas en texto siguen siendo tuyas.",
+      "aceitar": "Aceptar y grabar",
+      "gravando": "Grabando",
+      "pausado": "En pausa",
+      "pausar": "Pausar",
+      "continuar": "Continuar",
+      "pronto": "Listo",
+      "parar": "Transcribir",
+      "escrevendo": "Transcribiendo…",
+      "demorando": "Está tardando. Espera o cancela: tu voz sigue guardada.",
+      "erro_codigo": "Código: {motivo}",
+      "erro_codigo_lugar": "Código: {motivo} · {lugar}",
+      "preparando": "Abriendo el micrófono… Si el navegador lo pide, permite el micrófono.",
+      "tentar": "Intentar de nuevo",
+      "sem_conta": "Para decir la nota, entra con tu cuenta.",
+      "erro": {
+        "microfone": "El micrófono no está permitido. Permite el micrófono para este sitio en el navegador, o escribe la nota.",
+        "sem_suporte": "Este navegador no graba audio. Escribe la nota.",
+        "transcricao": "No pude convertir tu voz en texto ahora. Tu grabación sigue aquí: inténtalo de nuevo.",
+        "vazio": "No oí ninguna voz. Inténtalo de nuevo, más cerca del micrófono.",
+        "limite": "Llegaste al límite de {max} audios por día. Mañana hay más; por hoy, escribe la nota.",
+        "teto": "La voz descansa hasta que cambie el mes. Escribe la nota.",
+        "desligada": "La voz está apagada por ahora. Escribe la nota.",
+        "menor": "La nota por voz es solo para mayores de edad. Escribe la nota.",
+        "sessao": "Tu sesión venció. Entra de nuevo e inténtalo otra vez: tu grabación sigue aquí.",
+        "longa": "Tu voz se convirtió en un texto de más de {max} caracteres, el máximo de la nota. Graba en partes más cortas."
+      }
+    },
+    "cfoto": {
+      "passo": "Paso {n} de 3",
+      "t_foto": "Foto del fragmento",
+      "t_marcar": "Marca el fragmento",
+      "t_conferir": "Revisa la cita",
+      "foto_texto": "Toma una foto de la página, del Kindle o de la pantalla, o elige una de la galería. La lectura se hace en tu dispositivo y la foto no se guarda.",
+      "grifo_dica": "Si el fragmento ya está subrayado o seleccionado en el Kindle, ya viene marcado.",
+      "tirar": "Tomar foto",
+      "galeria": "Elegir de la galería",
+      "carregando": "Preparando la lectura…",
+      "lendo": "Leyendo la foto en el dispositivo… {pct}%",
+      "foto_alt": "Foto con las palabras leídas. Para marcar sin arrastrar, usa la lista de palabras.",
+      "marcar_dica": "Mantén el dedo sobre una palabra y arrastra para marcar. Empezar en una palabra marcada quita la marca.",
+      "achado": "La foto ya traía un fragmento marcado. Ajústalo si hace falta.",
+      "lista": "Lista de palabras",
+      "ver_foto": "Ver la foto",
+      "lista_dica": "Toca la primera y la última palabra del fragmento.",
+      "ajustar": "Ajustar los extremos del fragmento",
+      "mais_inicio": "+ al inicio",
+      "menos_inicio": "− al inicio",
+      "menos_fim": "− al final",
+      "mais_fim": "+ al final",
+      "marcadas": {
+        "um": "{n} palabra marcada",
+        "outros": "{n} palabras marcadas"
+      },
+      "nada": "Ninguna palabra marcada.",
+      "conferir": "Revisar",
+      "outra_foto": "Tomar otra foto",
+      "marcar_outro": "Marcar otro fragmento",
+      "caixa": "Texto del libro (no se puede editar)",
+      "duvida": "Las palabras resaltadas en naranja, con subrayado ondulado, quedaron en duda. Si alguna salió mal, rehaz la marca o toma otra foto.",
+      "duvida_uma": "Palabra en duda",
+      "ajustes": "Ajustes automáticos",
+      "ajuste_hifen": "Uní la palabra cortada al final de la línea: {palavras}.",
+      "ajuste_versiculo": {
+        "um": "Quité {n} número de versículo.",
+        "outros": "Quité {n} números de versículo."
+      },
+      "ajuste_corte": "Puse […] donde el fragmento corta la frase.",
+      "longa": "Pasa de {max} caracteres ({n}). Marca menos.",
+      "refazer": "Rehacer la marca",
+      "concluir": "Terminar cita",
+      "erro_ruim": "No pude leer bien este fragmento. Toma otra foto con la página recta, de cerca, con buena luz y sin reflejos.",
+      "erro_vazia": "No encontré texto en esta foto. Toma otra foto con la página recta, de cerca y con buena luz.",
+      "erro_leitor": "Este dispositivo no pudo iniciar la lectura. Inténtalo de nuevo o toma otra foto.",
+      "erro_imagem": "No pude abrir esta imagen. Elige otra foto.",
+      "lista_teclas": "Con el teclado, las flechas van de palabra en palabra y Shift con las flechas aumenta o reduce el fragmento.",
+      "erro_grande": "Esta foto es demasiado grande para leer. Toma otra foto o elige una más pequeña.",
+      "rot_mais_inicio": "Aumentar el fragmento al inicio",
+      "rot_menos_inicio": "Reducir el fragmento al inicio",
+      "rot_menos_fim": "Reducir el fragmento al final",
+      "rot_mais_fim": "Aumentar el fragmento al final",
+      "ajustes_n": {
+        "um": "{n} ajuste automático",
+        "outros": "{n} ajustes automáticos"
+      },
+      "t_ia": "Comprobar con la IA",
+      "tentar_ia": "Probar con la IA",
+      "conferir_ia": "Comprobar con la IA",
+      "ia_conta": "Cuenta en tu límite de {max} fotos por IA al día",
+      "ia_sem_conta": "Para usar la IA, entra con tu cuenta.",
+      "ia_aviso_titulo": "Antes de enviar la foto",
+      "ia_aviso_texto": "Enviaré a la IA solo el recorte de la foto alrededor del pasaje, para que lea el texto. Si el aparato ya leyó algún texto, puede ir también (hasta 1000 caracteres), como pista. FlipKin no guarda la foto ni el recorte en ningún sitio.",
+      "ia_aviso_google": "El recorte va a Google solo para ser leído. Google guarda registros hasta 55 días para detectar abusos y no usa la foto para entrenar.",
+      "ia_conta_texto": "Cada envío cuenta en tu límite de {max} fotos por IA al día, junto con las del bot.",
+      "ia_aviso_aceite": "Falta tu aceptación de la IA. Al enviar, aceptas; puedes retirarla cuando quieras en Ajustes.",
+      "ia_enviar": "Enviar el recorte",
+      "ia_aceitar_enviar": "Aceptar y enviar",
+      "ia_enviando": "La IA está leyendo el recorte…",
+      "ia_voltar": "Volver",
+      "ia_lido": "Texto leído por la IA. Compáralo con el libro antes de terminar: ella también puede equivocarse.",
+      "ia_voltar_leitura": "Usar la lectura del aparato",
+      "ia_erro": {
+        "desligada": "La lectura por IA está apagada por ahora. Puedes volver y seguir sin ella.",
+        "menor": "La lectura por IA es solo para mayores de edad. Puedes volver y seguir sin ella.",
+        "consentimento": "Falta tu aceptación de la IA. Toca Intentar de nuevo y acepta para enviar.",
+        "limite": "Llegaste al límite de {max} fotos por IA hoy. Mañana hay más; por hoy, sigue sin la IA.",
+        "teto": "La IA descansa hasta que cambie el mes. Puedes volver y seguir sin ella.",
+        "vazio": "La IA tampoco encontró texto en esta foto. Haz otra foto, con la página recta, de cerca y con buena luz.",
+        "longa": "El pasaje pasa de {max} caracteres, el máximo de la cita. Fotografía un trozo menor.",
+        "leitura": "La IA no pudo leer ahora. Inténtalo de nuevo o haz otra foto. Si falló, la foto no se contó en el límite.",
+        "rede": "Sin conexión ahora. La foto sigue aquí: inténtalo de nuevo.",
+        "sessao": "Tu sesión venció. Entra de nuevo e inténtalo otra vez."
+      }
+    }
+  },
+  "avulso": {
+    "uso": "Manda el título y, si quieres, la página: <code>/avulso Sapiens 50</code>. Para un libro que ya leíste: <code>/jali Ensayos</code>. Para la lista de deseos: <code>/quero Meditaciones</code>.",
+    "tirar_vazio": "Dime cuál quitar de la lista: <code>/quero quitar Meditaciones</code>",
+    "criado_lendo": "📖 <b>{titulo}</b> entró en tus libros, en la página {pagina}.",
+    "criado_lendo_zero": "📖 <b>{titulo}</b> entró en tus libros. Manda la página cuando empieces a leer.",
+    "criado_lido": "✅ <b>{titulo}</b> entró en tu historial como leído.",
+    "pergunta_ano": "Si quieres, dime en qué año lo leíste (por ejemplo, 2019). O ignóralo: ya cuenta como leído.",
+    "ano_gravado": "📅 Anotado: <b>{titulo}</b>, leído en {ano}.",
+    "ano_invalido": "Ese año no vale. Envía un año entre 1900 y el actual, como 2019.",
+    "criado_quero": "⭐ <b>{titulo}</b> entró en tu lista de deseos.",
+    "existente": "<b>{titulo}</b> ya está en tus libros ({status}). No cambió nada.",
+    "comecou": "▶️ Empezaste <b>{titulo}</b>. Manda la página cuando pares.",
+    "leu_existente": "✅ <b>{titulo}</b> ya estaba en tus libros y quedó como leído.",
+    "ja_lido": "<b>{titulo}</b> ya está como leído.",
+    "pergunta_formato": "¿Cuál es el formato de <b>{titulo}</b>?",
+    "formato_fisico": "Físico",
+    "formato_digital": "Digital",
+    "formato_gravado": "📚 <b>{titulo}</b> · formato {formato}.",
+    "formato_invalido": "Elige Físico o Digital.",
+    "desejos_vazia": "⭐ Tu lista de deseos está vacía. Para sumar un libro: <code>/quero Meditaciones</code>",
+    "desejos_lista": "⭐ <b>Lista de deseos</b> ({total})",
+    "desejos_mais": "… y {n} más",
+    "desejo_tirado": "🗑 <b>{titulo}</b> salió de la lista de deseos.",
+    "desejo_nao_achei": "No encontré \"{consulta}\" en tu lista de deseos.",
+    "desejo_varios": "Encontré más de uno en la lista: {lista}. Dime cuál por el título completo."
+  },
+  "consultas": {
+    "avulsos_titulo": "📗 <b>Lecturas sueltas</b>{registradas}",
+    "avulsos_registradas": " · {paginas} registradas",
+    "avulsos_vazio": "Aún no hay lecturas sueltas. Empieza con <code>/avulso Sapiens 50</code>.",
+    "avulsos_item": "{marca} <b>{titulo}</b> · {progresso}",
+    "avulsos_progresso": "{pct} (pág. {pagina} de {total})",
+    "avulsos_progresso_simples": "pág. {pagina}",
+    "avulsos_mais": "… y {n} más",
+    "avulsos_desejos": "📋 <b>Lista de deseos:</b> {livros} (míralos con /quero)",
+    "est_titulo": "📈 <b>Estadísticas</b>",
+    "est_roteiro": "<b>Plan de lectura</b>",
+    "est_roteiro_barra": "{barra} {pct}",
+    "est_paginas": "📄 {paginas} leídas",
+    "est_livros": "📚 {lidos} de {total} libros terminados · {lendo} en curso",
+    "est_marcados": "⏸ En pausa: {pausados} · 🚪 Abandonados: {abandonados}",
+    "est_sem_roteiro": "Aún no tienes un plan de lectura. Arma uno en la plataforma.",
+    "est_ritmo": "<b>Ritmo</b>",
+    "est_media": "⏱ {ritmo} (últimos 30 días)",
+    "est_mes": "🗓 {paginas} este mes",
+    "est_dias": "📅 {dias} con lectura en los últimos 30",
+    "est_habito": "<b>Hábito</b>",
+    "est_seq": "🔥 Racha actual: {dias}",
+    "est_seq_maior": "🏆 Mayor racha: {dias}",
+    "est_melhor_dia": "🥇 Mejor día: {paginas} el {data}",
+    "est_melhor_dia_vazio": "🥇 Mejor día: —",
+    "est_melhor_semana": "🥇 Mejor semana: {paginas} (semana del {data})",
+    "est_melhor_semana_vazio": "🥇 Mejor semana: —",
+    "est_previsao_titulo": "<b>Previsión y meta</b>",
+    "est_previsao": "🏁 Fin previsto: {data}",
+    "est_previsao_vazia": "🏁 Fin previsto: lee unos días para que lo calcule",
+    "est_faltam": "⏳ Faltan ~{tempo} de lectura en el plan",
+    "est_meta": "🎯 Meta {data}: {situacao}",
+    "est_sem_meta": "🎯 Sin fecha de meta. Defínela con <code>/meta 30/06/2027</code>",
+    "est_nota_media": "⭐ Promedio de tus notas: {nota} ({livros})",
+    "est_anotacoes": "📝 {n} guardadas",
+    "est_citacoes": "💬 {n} en el muro",
+    "est_avulsas": "📗 {paginas} fuera del plan",
+    "aposentado": "Ese comando era del bot antiguo y ya no existe aquí."
+  },
+  "jornada": {
+    "fases": {
+      "ovo": "Huevo",
+      "larvinha": "Larvita",
+      "lagarta": "Oruga lectora",
+      "casulo": "Capullo",
+      "mariposa": "Polilla",
+      "sabia": "Polilla sabia",
+      "campea": "Polilla atlas"
+    },
+    "fase_titulo": "🐛 <b>La fase de tu mascota</b>",
+    "fase_linha": "{barra} {pct} del plan",
+    "fase_metamorfose": "🦋 Próxima metamorfosis en <b>{paginas}</b>.",
+    "fase_listra": "➕ Próxima raya en <b>{paginas}</b>.",
+    "fase_final": "Fase final. ¡Plan devorado! 🏆",
+    "fase_lista": "<i>Fases: Larvita 0% · Oruga lectora 20% · Capullo 40% · Polilla 60% · Polilla sabia 80% · Polilla atlas 100%</i>",
+    "fase_nota": "<i>Cada raya vale 4% del plan (unas {paginas}).</i>",
+    "fase_desligada": "📚 <b>{pct} del plan</b>\n\n💤 Tu mascota está en modo foco. Para volver: <code>/pet liga</code>",
+    "sem_roteiro": "Aún no tienes un plan de lectura. Arma uno en la plataforma.",
+    "mapa_titulo": "🛂 <b>Pasaporte</b>",
+    "mapa_paises": "🛂 {n} de {total} países",
+    "mapa_continentes": "🌎 {n} de {total} continentes",
+    "mapa_seculos": "⏳ {n} de {total} siglos",
+    "mapa_anos": "📅 Obras de {de} a {ate}",
+    "mapa_lista": "✅ {lista}",
+    "mapa_vazio": "Aún no hay sellos. Termina un libro del plan para ganar el primero.",
+    "pet_titulo": "🐾 <b>Tu mascota</b> · {fase}",
+    "pet_medidor": "{nome}: {barra}",
+    "pet_nome": "tu mascota",
+    "pet_titulo_nome": "🐾 <b>{nome}</b> · {fase}"
+  },
+  "desafio": {
+    "titulo": "⚡ <b>Desafío de la semana</b>",
+    "periodo": "{de} a {ate}",
+    "meta": "Meta: <b>{paginas}</b>",
+    "barra": "{barra} {lidas} de {meta}",
+    "vencido": "✅ ¡Superado! Todo lo que venga ahora es ganancia.",
+    "faltam": "Faltan <b>{paginas}</b> en {dias} ({por_dia} por día).",
+    "regra": "La meta es un 10% por encima de tu promedio de las últimas 4 semanas (mínimo {minimo}).",
+    "total": "Desafíos superados hasta hoy: {n}.",
+    "venceu": "⚡ <b>¡Desafío de la semana superado!</b> {lidas} de {meta}. 💪"
+  },
+  "conquistas": {
+    "titulo": "🏆 <b>CUADRO DE LOGROS</b> · {ganhas} de {total}",
+    "regra": "<i>Cuenta solo lo que leas de ahora en adelante; lo leído antes no vale para los logros.</i>",
+    "gerais": "<b>Generales</b> · valen para cualquier itinerario",
+    "jornada": "<b>Del viaje</b> · de este itinerario",
+    "secreta": "logro secreto",
+    "dica": "<i>Para ver cómo ganar uno: /conquista nombre</i>",
+    "nao_achei": "No encontré ese logro. Mira el cuadro con /conquistas.",
+    "secreta_dica": "❔ Ese es un logro secreto. ¡Sigue leyendo y aparecerá!",
+    "ganha_em": "✅ Ganado el {data}.",
+    "progresso": "🔒 Progreso: {atual} de {meta}.",
+    "ainda_nao": "🔒 Todavía no.",
+    "nova": "🏆 <b>¡Logro desbloqueado!</b>\n{emoji} <b>{nome}</b> · <i>{desc}</i>",
+    "mais": "…y {n} más en el cuadro: /conquistas",
+    "data_curta": "{d}/{m}",
+    "categorias": {
+      "ritmo": "Ritmo",
+      "constancia": "Constancia",
+      "volume": "Volumen",
+      "horarios": "Horarios",
+      "superacao": "Superación",
+      "habitos": "Hábitos de lector",
+      "jogos": "Juegos",
+      "jornada": "Del viaje"
+    },
+    "itens": {
+      "inspirado": {
+        "nome": "Lector inspirado",
+        "desc": "100 páginas en 2 días"
+      },
+      "sprint": {
+        "nome": "Sprint",
+        "desc": "50 páginas en un solo registro"
+      },
+      "dia50": {
+        "nome": "Aliento",
+        "desc": "50 páginas en un día"
+      },
+      "dia100": {
+        "nome": "Banquete",
+        "desc": "100 páginas en un día"
+      },
+      "semana300": {
+        "nome": "Maratón",
+        "desc": "300 páginas en una semana"
+      },
+      "mes1000": {
+        "nome": "Marea alta",
+        "desc": "1.000 páginas en un mes"
+      },
+      "primeira": {
+        "nome": "Primera página",
+        "desc": "El primer registro de lectura"
+      },
+      "seq7": {
+        "nome": "Una semana sin fallar",
+        "desc": "7 días seguidos leyendo"
+      },
+      "habito21": {
+        "nome": "Hábito creado",
+        "desc": "21 días seguidos leyendo"
+      },
+      "seq30": {
+        "nome": "Mes de hierro",
+        "desc": "30 días seguidos leyendo"
+      },
+      "seq100": {
+        "nome": "Centenario",
+        "desc": "100 días seguidos leyendo"
+      },
+      "devagar25": {
+        "nome": "Despacio y siempre",
+        "desc": "Leer en 25 días de un mismo mes"
+      },
+      "fds4": {
+        "nome": "Fin de semana literario",
+        "desc": "Leer sábado y domingo en 4 fines de semana seguidos"
+      },
+      "pag1000": {
+        "nome": "Mil páginas",
+        "desc": "1.000 páginas en total"
+      },
+      "pag5000": {
+        "nome": "Montaña de papel",
+        "desc": "5.000 páginas en total"
+      },
+      "pag10000": {
+        "nome": "Biblioteca ambulante",
+        "desc": "10.000 páginas en total"
+      },
+      "livro1": {
+        "nome": "Primer libro",
+        "desc": "Terminar un libro"
+      },
+      "livro5": {
+        "nome": "Estante de cinco",
+        "desc": "Terminar 5 libros"
+      },
+      "livro10": {
+        "nome": "Biblioteca de diez",
+        "desc": "Terminar 10 libros"
+      },
+      "livro20": {
+        "nome": "Media estantería",
+        "desc": "Terminar 20 libros"
+      },
+      "madrugador": {
+        "nome": "Madrugador",
+        "desc": "Registrar una lectura entre las 5 y las 7 h"
+      },
+      "coruja": {
+        "nome": "Búho",
+        "desc": "Registrar una lectura entre medianoche y las 5 h"
+      },
+      "almoco": {
+        "nome": "Hora del almuerzo",
+        "desc": "Leer entre las 12 y las 14 h en 5 días diferentes"
+      },
+      "fenix": {
+        "nome": "Fénix",
+        "desc": "Volver a leer tras 7 días o más parado"
+      },
+      "voltaporcima": {
+        "nome": "Remontada",
+        "desc": "Leer más páginas que el mes anterior"
+      },
+      "relampago": {
+        "nome": "Devorado al instante",
+        "desc": "Terminar un libro en hasta 3 comidas (días de lectura)"
+      },
+      "elefante": {
+        "nome": "Paciencia de elefante",
+        "desc": "Terminar un libro después de 60 días en el plato"
+      },
+      "escriba": {
+        "nome": "Escriba",
+        "desc": "Guardar 10 notas"
+      },
+      "colecionador": {
+        "nome": "Coleccionista",
+        "desc": "Guardar 10 citas"
+      },
+      "cacador": {
+        "nome": "Cazador de subrayados",
+        "desc": "10 citas por foto del Kindle"
+      },
+      "critico": {
+        "nome": "Crítico",
+        "desc": "Valorar 5 libros"
+      },
+      "cronometro": {
+        "nome": "Contra el reloj",
+        "desc": "Cronometrar una lectura"
+      },
+      "cronometro10": {
+        "nome": "Cronometrista",
+        "desc": "Cronometrar 10 lecturas"
+      },
+      "desafio": {
+        "nome": "Desafiante",
+        "desc": "Superar un desafío semanal"
+      },
+      "desafio3": {
+        "nome": "Tricampeón",
+        "desc": "Superar 3 desafíos semanales"
+      },
+      "calhamaco": {
+        "nome": "Mamotreto",
+        "desc": "Terminar un libro de 500 páginas o más"
+      },
+      "russa": {
+        "nome": "Alma rusa",
+        "desc": "Terminar 3 libros de autores rusos"
+      },
+      "secao": {
+        "nome": "Sección cerrada",
+        "desc": "Completar una sección del itinerario"
+      },
+      "explorador": {
+        "nome": "Explorador",
+        "desc": "Leer un libro fuera del itinerario"
+      },
+      "paises5": {
+        "nome": "Pasaporte sellado",
+        "desc": "Leer autores de 5 países"
+      },
+      "paises10": {
+        "nome": "Ciudadano del mundo",
+        "desc": "Leer autores de 10 países"
+      },
+      "continentes": {
+        "nome": "Cuatro rincones",
+        "desc": "Leer todos los continentes del itinerario"
+      },
+      "seculos5": {
+        "nome": "Viajero del tiempo",
+        "desc": "Leer libros de 5 siglos diferentes"
+      },
+      "antigo": {
+        "nome": "Arqueólogo",
+        "desc": "Leer un libro escrito antes de Cristo"
+      }
+    },
+    "varias": "🏆 <b>¡{n} logros desbloqueados!</b>",
+    "varias_item": "{emoji} <b>{nome}</b>"
+  },
+  "retro": {
+    "titulo": "🎞 <b>RETROSPECTIVA · {periodo}</b>",
+    "ate_agora": "{quando} hasta ahora",
+    "vazio": "Ninguna lectura registrada en el período. ¿Volvemos a empezar? 📖",
+    "paginas": "📄 <b>{paginas}</b> en {dias}",
+    "variacao": " ({seta} {pct}% respecto al período anterior)",
+    "melhor_dia": "🥇 Mejor día: {paginas} el {data}",
+    "terminados": "📚 Terminados: {lista}",
+    "avulso": " (suelto)",
+    "favorito": "⭐ Favorito: <b>{titulo}</b> ({nota})",
+    "mais_lido": "📖 Libro más leído: <b>{titulo}</b> ({paginas})",
+    "autor": "✍️ Autor del año: <b>{autor}</b> ({paginas})",
+    "turno": {
+      "madrugada": "🕰 Registras más lecturas de madrugada.",
+      "manha": "🕰 Registras más lecturas por la mañana.",
+      "tarde": "🕰 Registras más lecturas por la tarde.",
+      "noite": "🕰 Registras más lecturas por la noche."
+    },
+    "notas": {
+      "um": "{n} nota",
+      "outros": "{n} notas"
+    },
+    "citacoes": {
+      "um": "{n} cita",
+      "outros": "{n} citas"
+    },
+    "notas_citacoes": "📝 {notas} · 💬 {citacoes}",
+    "conquistas": "🏆 Logros: {lista}",
+    "equivale_guerra": "📏 <i>Eso equivale a {x}× Guerra y paz, o a una pila de papel de {pilha}.</i>",
+    "equivale_principe": "📏 <i>Eso equivale a {x}× El principito, o a una pila de papel de {pilha}.</i>",
+    "pilha_cm": "{n} cm",
+    "pilha_mm": "{n} mm"
+  },
+  "pratos": {
+    "titulo": "🍽 <b>CUADERNO DE PLATOS DE LA MASCOTA</b>",
+    "limpos": {
+      "um": "{n} plato limpio",
+      "outros": "{n} platos limpios"
+    },
+    "deixados": {
+      "um": "{n} dejado en el plato",
+      "outros": "{n} dejados en el plato"
+    },
+    "refeicoes": {
+      "um": "{n} comida",
+      "outros": "{n} comidas"
+    },
+    "prato_dia": "🍽 Plato del día: <b>{titulo}</b>\nQueda en el plato <code>{barra}</code> {restam}/{total} · {refeicoes}",
+    "rapida": "⚡ Devorado más rápido: <b>{titulo}</b> ({refeicoes})",
+    "longa": "🐢 Saboreado con más calma: <b>{titulo}</b> ({refeicoes})",
+    "devorados": "<b>Ya devorados</b>",
+    "devorado": "• {titulo} · {refeicoes}",
+    "devorado_nota": " · ⭐ {nota}",
+    "devorados_mais": "…y {n} más",
+    "cardapio": "<b>El menú del itinerario</b>",
+    "secao": "{ordem}. {secao}\n<code>{icones}</code> {lidos}/{total}",
+    "legenda": "<i>● plato limpio · ◐ en el plato · ○ en el menú · × dejado en el plato</i>"
+  },
+  "curiosidade": {
+    "titulo": "🔍 <b>Curiosidad</b>",
+    "poucos": "Todavía hay pocos datos para curiosidades. ¡Lee unos días más y vuelve a preguntar!",
+    "rapido": "⚡ Tu libro más rápido fue <b>{titulo}</b>: {dias} de principio a fin.",
+    "semana": "📅 Lees un {pct}% más {dia} que el promedio de los días.",
+    "dias_semana": {
+      "d0": "los domingos",
+      "d1": "los lunes",
+      "d2": "los martes",
+      "d3": "los miércoles",
+      "d4": "los jueves",
+      "d5": "los viernes",
+      "d6": "los sábados"
+    },
+    "sessao": "🥇 Tu mayor sesión de lectura fueron {paginas} de <b>{titulo}</b>, el {data}.",
+    "pilha": "📏 Apiladas, las {paginas} que has leído medirían {cm} cm de altura.",
+    "media": "📊 En los días que lees, lees {paginas} al día en promedio.",
+    "palavra": "🔤 La palabra que más aparece en tus notas y citas es \"{palavra}\" ({vezes})."
+  },
+  "lembrete_envio": {
+    "neutro": "📖 <b>Todavía no hay lectura hoy.</b>",
+    "pet_fome": "🐛 <b>Tu mascota tiene hambre.</b> Todavía no hay lectura hoy.",
+    "pet_fome_nome": "🐛 <b>{nome} tiene hambre.</b> Todavía no hay lectura hoy.",
+    "sugestao": "¿Qué tal unas páginas de <b>{titulo}</b>?",
+    "sequencia": "Tu racha es de {dias}. No la dejes caer.",
+    "desafio": "⚡ Faltan {paginas} para el desafío de la semana."
+  },
+  "voz": {
+    "so_audio": "🎙 <b>{nome}</b> solo conversa por <b>audio</b>. Mantén el micrófono y empieza llamándolo por su nombre.",
+    "vazio": "🎙 No oí nada en ese audio. Mantén el micrófono, habla e inténtalo de nuevo.",
+    "indisponivel": "🎙 La conversación por voz todavía no está activada aquí. El texto sigue valiendo.",
+    "teto": "🎙 La conversación por voz descansa hasta el próximo mes. El texto sigue valiendo.",
+    "longo": "🎙 Ese audio es demasiado largo (máximo {segundos} s). Envía uno más corto.",
+    "erro": "🎙 No pude escuchar ahora. Inténtalo de nuevo en un momento."
+  },
+  "pergunta": {
+    "uso": "Pregunta sobre tus notas y citas: <code>/pergunta ¿qué anoté sobre el final?</code>",
+    "longa": "La pregunta es demasiado larga: usa hasta 300 caracteres.",
+    "indisponivel": "Todavía no puedo responder preguntas aquí. Tus notas siguen guardadas: <code>/notas</code>.",
+    "sem_nada": "Aún no tienes notas ni citas para consultar. Agrega una con <code>/nota</code> o <code>/citacao</code>.",
+    "erro": "No pude responder ahora. Inténtalo de nuevo en un rato."
+  },
+  "consentimento": {
+    "uso": "Usa <code>/aceptar voz</code>, <code>/aceptar ia</code>, <code>/aceptar memoria</code> o <code>/aceptar todo</code>. Para desactivar: <code>/revocar voz</code>, <code>/revocar ia</code>, <code>/revocar memoria</code> o <code>/revocar todo</code>. Para ver lo que está activo: <code>/privacidad</code>.",
+    "recursos": {
+      "voz": "voz",
+      "ia": "preguntas con IA",
+      "memoria": "memoria de la mascota"
+    },
+    "titulo": "🔒 <b>Tus funciones opcionales</b>",
+    "linha_ativo": "✅ {recurso} · activada desde {data}",
+    "linha_desligado": "⛔ {recurso} · desactivada",
+    "rodape": "Cada una solo se activa con tu consentimiento (<code>/aceptar voz</code>) y puedes retirarlo cuando quieras (<code>/revocar voz</code>), sin dar motivo. Retirar borra lo que la función guardó; tu cuenta y tus lecturas se quedan.",
+    "politica": "Leer la política de privacidad",
+    "termos": "Leer los términos de uso",
+    "aceitou": "✅ Activada: <b>{recurso}</b>. Para retirarla cuando quieras: <code>/revocar</code> y el nombre.",
+    "ja_aceito": "✅ <b>{recurso}</b> ya estaba activada.",
+    "menor": "Esta función solo vale para mayores de 18 años.",
+    "retirou": "✅ Retirada: <b>{recurso}</b>. Ya no se envía nada por esta función.",
+    "apagou_conversas": "🗑 Borré {n} líneas de la conversación de la mascota.",
+    "apagou_notas": "🗑 Borré {n} notas de voz.",
+    "apagou_memoria": "🗑 Borré la memoria de la mascota.",
+    "telegram_guarda": "Telegram guarda sus propias copias de tus mensajes: borrar aquí no borra allí.",
+    "botao": "Acepto",
+    "botao_continuar": "Acepto y continuar",
+    "botao_agora_nao": "Ahora no",
+    "recusou_ia": "Todo bien. No leí la foto y nada salió de aquí. Si cambias de idea, manda la foto otra vez y toca Acepto, o usa <code>/aceptar ia</code>.",
+    "recusou_voz": "Todo bien. No escuché el audio y nada salió de aquí. Si cambias de idea, mándalo otra vez y toca Acepto, o usa <code>/aceptar voz</code>.",
+    "aviso_voz": "🎙 <b>Conversación por voz</b>\nPara escuchar y responder, tu audio y la respuesta de la mascota se envían a <b>Google (Gemini)</b>. Solo guardo el texto de la conversación, hasta 90 días; el audio no se guarda. Telegram guarda sus propias copias.\n¿Quieres activarla? Toca <b>Acepto</b> o envía <code>/aceptar voz</code>. Retírala cuando quieras con <code>/revocar voz</code>.",
+    "aviso_ia": "🤖 <b>Preguntas con IA</b>\nPara responder, el texto de tu pregunta o de las frases sueltas que escribas (como “paré en la 150 de Stoner”), tus notas y citas, y las fotos de página o de pasaje que envíes, se envían a <b>Google (Gemini)</b>. No guardo la pregunta, la respuesta ni la foto. Telegram guarda sus propias copias.\n¿Quieres activarla? Toca <b>Acepto</b> o envía <code>/aceptar ia</code>. Retírala cuando quieras con <code>/revocar ia</code>.",
+    "inicio_titulo": "🔒 <b>Antes de empezar</b>\nEstas funciones son opcionales y solo se activan con tu consentimiento. Toca los botones; puedes retirarlo cuando quieras.",
+    "inicio_voz": "🎙 <b>Voz</b>: tu audio y la respuesta de la mascota van a Google (Gemini). Guardo solo el texto, hasta 90 días.",
+    "inicio_ia": "🤖 <b>Preguntas con IA</b>: tu pregunta o frase suelta, notas, citas y fotos de página van a Google (Gemini). No guardo la pregunta, la respuesta ni la foto.",
+    "inicio_memoria": "🧠 <b>Memoria de la mascota</b>: la mascota guarda un resumen de las conversaciones para recordarlas después.",
+    "inicio_rodape": "Telegram guarda sus propias copias de los mensajes. Retira cuando quieras en /privacidad.",
+    "botao_voz": "🎙 Activar la voz",
+    "botao_ia": "🤖 Activar preguntas con IA",
+    "botao_memoria": "🧠 Activar la memoria de la mascota",
+    "botao_ver": "🔒 Ver lo que está activo",
+    "aceitou_tudo": "✅ Activados: <b>voz</b>, <b>preguntas con IA</b> y <b>memoria de la mascota</b>. Esto es lo que aceptaste:",
+    "retirar_tudo_dica": "Para desactivarlos cuando quieras: <code>/revocar todo</code> (o uno por uno).",
+    "retirou_tudo": "✅ Revocados: <b>voz</b>, <b>preguntas con IA</b> y <b>memoria de la mascota</b>. No se envía nada más por estas funciones."
+  },
+  "resumo": {
+    "titulo": "🗓 <b>RESUMEN DE LA SEMANA</b>",
+    "paginas": "📄 {paginas} en {dias}",
+    "variacao": " ({seta} {pct}% respecto a la semana anterior)",
+    "terminados": "🎉 Terminados: {lista}",
+    "roteiro": "📚 Plan: {pct}",
+    "sequencia": "🔥 Racha: {dias}",
+    "previsao": "🏁 Previsión: {data}",
+    "desafio_vencido": "⚡ Desafío cumplido: {lidas} de {meta}. 💪",
+    "desafio_perdido": "⚡ Desafío: {lidas} de {meta}. Esta vez no.",
+    "fecho_parada": "Semana tranquila. ¿Y si retomas mañana con 10 páginas?",
+    "fecho_bom": "Buen ritmo. ¡Sigue así!",
+    "fecho_neutro": "¡Buena semana de lectura!"
+  },
+  "andamento": {
+    "ouvindo": "🎧 Escuchando tu audio…",
+    "procurando": "🔎 Buscando en tus notas…",
+    "baixando_foto": "📥 Descargando la foto…",
+    "pensando": "💭 Armando la respuesta…",
+    "voz": "🎙️ Grabando la voz de la mascota…",
+    "ficha": "📖 Buscando la ficha del libro…",
+    "entendendo": "🧠 Entendiendo lo que pediste…"
+  },
+  "automatico": {
+    "folga_saldo": " Saldo: {saldo}.",
+    "aniv_faz": "🎂 Hoy {autor} cumple {anos} años.{contexto}",
+    "aniv_faria": "🎂 Hoy {autor} cumpliría {anos} años.{contexto}",
+    "aniv_morte": "🕯 Hace {anos} años moría {autor}.{contexto}",
+    "ctx_lendo": " ¡Y estás leyendo <b>{titulo}</b>!",
+    "ctx_lido": " Ya leíste <b>{titulo}</b>.",
+    "ctx_roteiro": " Está en tu itinerario: <b>{titulo}</b> (n.º {num}).",
+    "ctx_tenho": " Tienes <b>{titulo}</b> en tu estante.",
+    "lembranca_nota": "🕰 <b>{quando}</b>, leyendo <i>{livro}</i>, anotaste:\n\n<i>{texto}</i>",
+    "lembranca_cit": "🕰 <b>{quando}</b>, leyendo <i>{livro}</i>, destacaste:\n\n<i>“{texto}”</i>",
+    "lembranca_nota_sem": "🕰 <b>{quando}</b> anotaste:\n\n<i>{texto}</i>",
+    "lembranca_cit_sem": "🕰 <b>{quando}</b> destacaste:\n\n<i>“{texto}”</i>",
+    "ha_dias": {
+      "um": "Hace {n} día",
+      "outros": "Hace {n} días"
+    },
+    "ha_semanas": {
+      "um": "Hace {n} semana",
+      "outros": "Hace {n} semanas"
+    },
+    "ha_meses": {
+      "um": "Hace {n} mes",
+      "outros": "Hace {n} meses"
+    },
+    "ha_anos": {
+      "um": "Hace {n} año",
+      "outros": "Hace {n} años"
+    },
+    "fio_titulo": "🧵 <b>Hilo de la semana</b>",
+    "fio_nota": "<i>{texto}</i>\n— {livro}",
+    "fio_cit": "<i>“{texto}”</i>\n— {livro}"
+  },
+  "avisos": {
+    "titulo": "🔔 <b>Avisos automáticos</b>",
+    "rodape": "Toca un botón para activarlo o desactivarlo. El recordatorio de la noche es <code>/lembrete</code>.",
+    "uso": "Usa <code>/avisos</code> y toca el botón del aviso que quieres activar o desactivar.",
+    "ligado": "✅ {nome}: activado.",
+    "desligado": "⏸ {nome}: desactivado.",
+    "linha_on": "✅ {nome}",
+    "linha_off": "⏸ {nome} (desactivado)",
+    "tela_on": "✅ {nome}",
+    "tela_off": "⏸ {nome}",
+    "nome": {
+      "resumo": "Resumen de la semana (domingo por la noche)",
+      "retro": "Resumen del mes y del año (día 1)",
+      "folga": "Día libre usado solo (9h)",
+      "aniversario": "Cumpleaños de autores (9h)",
+      "lembranca": "Recuerdo de una nota o cita (mié y sáb)",
+      "fio": "Hilo de la semana (viernes por la noche)"
+    },
+    "curto": {
+      "resumo": "Resumen semanal",
+      "retro": "Resumen",
+      "folga": "Día libre auto",
+      "aniversario": "Cumpleaños",
+      "lembranca": "Recuerdos",
+      "fio": "Hilo"
+    }
+  },
+  "foto": {
+    "olhando": "🔎 Mirando la foto…",
+    "nao_reconheci": "No reconocí la foto. Entiendo la <b>pantalla del Kindle con un pasaje subrayado</b> (se vuelve cita), con la <b>página o el porcentaje</b> (registra la lectura) o la <b>portada de un libro</b> (te ofrezco guardarlo en tu lista de deseos). Para una cita también puedes escribir: <code>/citacao texto</code>.",
+    "so_posicao": "Veo la pantalla del Kindle, pero solo con la posición (Loc), que no puede volverse página. Toca el pie hasta que aparezca \"Página\" o el porcentaje, o envía el número de la página.",
+    "indisponivel": "Las fotos aún no están activadas aquí. Para una cita, escribe: <code>/citacao texto</code>.",
+    "erro": "No pude leer la foto ahora. Inténtalo en un momento, o escribe: <code>/citacao texto</code>.",
+    "grande": "Esa foto es demasiado grande. Envíala de nuevo como foto (no como archivo) o más pequeña.",
+    "nota_igual": "📷 Página {pagina}, leída en la foto.",
+    "nota_convertida": "📷 En el Kindle: página {de_pagina} de {de_total}. En tu edición: página {pagina} de {paginas}.",
+    "nota_pct": "📷 En el Kindle: {pct}%. En tu edición: página {pagina} de {paginas}.",
+    "limite": "Ya enviaste {n} fotos hoy, que es el límite diario. Mañana hay más. Para una cita, escribe: <code>/citacao texto</code>.",
+    "capa_candidato": "📚 ¿Es este libro?\n\n<b>{titulo}</b>{linha}{resumo}\n\n¿Qué quieres hacer?",
+    "capa_resumo": "\n\n🤖 <i>{texto}</i>\n(Resumen de la IA; puede equivocarse.)",
+    "capa_quero": "¡Lo quiero!",
+    "capa_lendo": "Lo estoy leyendo",
+    "capa_jali": "Ya lo leí",
+    "capa_outro": "No es este libro",
+    "capa_cancelar": "Cancelar",
+    "capa_acabou": "No encontré más candidatos. Para guardarlo, envía: <code>/quero título del libro</code>",
+    "capa_cancelada": "Listo, no guardé nada."
+  }
+}
