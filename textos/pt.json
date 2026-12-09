@@ -1248,7 +1248,14 @@
       "sons_texto": "Sons do app, como o da capinha ao abrir e fechar. Desligue se preferir silêncio. O console tem o botão dele.",
       "sons_on": "Ligados",
       "sons_off": "Desligados",
-      "fonte_banco_adm": "Dados da sua conta ({banco})."
+      "fonte_banco_adm": "Dados da sua conta ({banco}).",
+      "assistente": {
+        "t": "Assistente do primeiro acesso",
+        "d": "Você encerrou o assistente antes do fim. Se quiser, continue de onde parou (roteiro, meta e Telegram) ou marque como concluído.",
+        "continuar": "Continuar o assistente",
+        "concluir": "Marcar como concluído",
+        "concluido": "Assistente marcado como concluído."
+      }
     },
     "registro": {
       "botao": "LI HOJE",
@@ -1607,6 +1614,15 @@
           "t": "O que você montou",
           "d": "Um resumo do que ficou pronto e do que ficou para depois. Tudo isso continua disponível no menu, a qualquer hora."
         }
+      },
+      "espera_aviso": "O assistente vai esperar (passo {n} de {total}). Para voltar, toque no botão Assistente, na parte de baixo da tela.",
+      "cancelado_aviso": "Assistente encerrado. Em Ajustes você pode continuar de onde parou ou marcar como concluído.",
+      "destaque": {
+        "t": "O assistente está esperando você",
+        "d": "Faltam alguns passos para terminar de preparar a sua conta (passo {n} de {total}). Cancelar encerra o assistente; você o retoma em Ajustes.",
+        "escolha": "Escolha Continuar ou Cancelar.",
+        "continuar": "Continuar",
+        "cancelar": "Cancelar"
       }
     },
     "cad": {
@@ -1652,7 +1668,7 @@
       "apelido_usar": "Usar o nome {nome}",
       "apelido_sera_conferido": "Será conferido ao criar a conta.",
       "apelido_sem_conferir": "Não consegui conferir esse nome agora. Tente Continuar de novo ou apague o campo para escolher depois.",
-      "comecar": "Começar",
+      "comecar": "Criar minha conta",
       "ou": "ou",
       "email_ajuda": "Você recebe um link por e-mail. Toque nele para entrar; se for a primeira vez, a conta é criada na hora.",
       "entrar_titulo": "Entrar no FlipKin",
@@ -1660,7 +1676,20 @@
       "google_criar": "Criar conta com o Google",
       "criar_conta": "Criar conta",
       "ja_tenho": "Já tenho conta · Entrar",
-      "receber_link_criar": "Enviar link para criar minha conta"
+      "receber_link_criar": "Enviar link para criar minha conta",
+      "carregando": {
+        "rotulo": "Criando sua conta",
+        "pet_t": "Seu console está a caminho",
+        "pet_d": "O console está sendo adquirido e disponibilizado. O ovo já está de olho nele, quase sem piscar.",
+        "leitura_t": "Arrumando a sua estante",
+        "leitura_d": "A estante está sendo arrumada, livro por livro, para você começar com tudo no lugar.",
+        "demora": "Está demorando mais que o normal. Fique por aqui: ainda estamos trabalhando nisso.",
+        "erro_t": "Não deu para criar a conta agora",
+        "erro_d": "Nada foi perdido. Confira a conexão e tente de novo.",
+        "erro_sessao": "A sua sessão acabou antes do fim. Recarregue a página e entre de novo.",
+        "tentar": "Tentar de novo",
+        "recarregar": "Recarregar a página"
+      }
     },
     "banco": {
       "falhou": "Não consegui ler a sua conta agora. Mostrando os últimos dados deste aparelho.",
@@ -2398,6 +2427,10 @@
         "a_aviso": {
           "t": "Continuar ou sair",
           "d": "Continuar libera o uso; Sair só encerra a sessão neste aparelho, sem apagar sua conta nem seus dados salvos. Ao voltar, o aviso aparece de novo."
+        },
+        "j_assistente": {
+          "t": "Assistente do primeiro acesso",
+          "d": "Aparece só se você cancelou o assistente de boas-vindas sem terminar. Continuar volta ao passo em que parou; Marcar como concluído some com este cartão (roteiro, meta e Telegram continuam disponíveis aqui nos Ajustes)."
         }
       }
     },

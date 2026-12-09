@@ -1248,7 +1248,14 @@
       "sons_texto": "App sounds, like the case opening and closing. Turn off if you prefer silence. The console has its own button.",
       "sons_on": "On",
       "sons_off": "Off",
-      "fonte_banco_adm": "Your account data ({banco})."
+      "fonte_banco_adm": "Your account data ({banco}).",
+      "assistente": {
+        "t": "First-time assistant",
+        "d": "You closed the assistant before the end. If you want, continue where you left off (reading list, goal and Telegram) or mark it as done.",
+        "continuar": "Continue the assistant",
+        "concluir": "Mark as done",
+        "concluido": "Assistant marked as done."
+      }
     },
     "registro": {
       "botao": "READ TODAY",
@@ -1607,6 +1614,15 @@
           "t": "What you set up",
           "d": "A summary of what is ready and what was left for later. All of it stays available in the menu any time."
         }
+      },
+      "espera_aviso": "The assistant will wait (step {n} of {total}). To go back, tap the Assistant button at the bottom of the screen.",
+      "cancelado_aviso": "Assistant closed. In Settings you can continue where you left off or mark it as done.",
+      "destaque": {
+        "t": "The assistant is waiting for you",
+        "d": "A few steps are left to finish setting up your account (step {n} of {total}). Cancel closes the assistant; you can resume it in Settings.",
+        "escolha": "Choose Continue or Cancel.",
+        "continuar": "Continue",
+        "cancelar": "Cancel"
       }
     },
     "cad": {
@@ -1652,7 +1668,7 @@
       "apelido_usar": "Use the name {nome}",
       "apelido_sera_conferido": "It will be checked when the account is created.",
       "apelido_sem_conferir": "I could not check this name right now. Try Continue again or clear the field to choose later.",
-      "comecar": "Start",
+      "comecar": "Create my account",
       "ou": "or",
       "email_ajuda": "You get a link by email. Tap it to sign in; if it is your first time, your account is created right away.",
       "entrar_titulo": "Sign in to FlipKin",
@@ -1660,7 +1676,20 @@
       "google_criar": "Create account with Google",
       "criar_conta": "Create account",
       "ja_tenho": "I already have an account · Sign in",
-      "receber_link_criar": "Email me a link to create my account"
+      "receber_link_criar": "Email me a link to create my account",
+      "carregando": {
+        "rotulo": "Creating your account",
+        "pet_t": "Your console is on its way",
+        "pet_d": "The console is being acquired and made available. The egg has its eye on it, barely blinking.",
+        "leitura_t": "Tidying your bookshelf",
+        "leitura_d": "The shelf is being tidied, book by book, so you start with everything in place.",
+        "demora": "This is taking longer than usual. Stay here: we are still working on it.",
+        "erro_t": "We could not create the account right now",
+        "erro_d": "Nothing was lost. Check your connection and try again.",
+        "erro_sessao": "Your session ended before we finished. Reload the page and sign in again.",
+        "tentar": "Try again",
+        "recarregar": "Reload the page"
+      }
     },
     "banco": {
       "falhou": "Could not reach your account. Showing the last data on this device.",
@@ -2398,6 +2427,10 @@
         "a_aviso": {
           "t": "Continue or sign out",
           "d": "Continue lets you keep using the app; Sign out only ends the session on this device, without deleting your account or your saved data. When you return, the notice shows again."
+        },
+        "j_assistente": {
+          "t": "First-time assistant",
+          "d": "Shows only if you cancelled the welcome assistant before finishing. Continue goes back to the step where you stopped; Mark as done removes this card (reading list, goal and Telegram are still available here in Settings)."
         }
       }
     },
