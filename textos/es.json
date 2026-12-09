@@ -1923,6 +1923,8 @@
       "voz_d": "Hablas con la mascota y ella responde hablando. Tu audio y su respuesta van a Google (Gemini).",
       "memoria_t": "Memoria de la mascota",
       "memoria_d": "La mascota guarda un resumen de las conversaciones para recordarlas después.",
+      "pet_dados_t": "Una mascota que conoce tus lecturas",
+      "pet_dados_d": "La mascota responde según tus libros, metas y logros. Estos datos van a Google (Gemini).",
       "ligado": "Activada",
       "desligado": "Apagada",
       "ligado_desde": "Activada desde {data}",
@@ -1936,14 +1938,23 @@
       "ia_texto": "Para completar la ficha de los libros y responder, se envían a Google (Gemini): el título y el autor de los libros, el texto de tus preguntas y frases sueltas (como “paré en la 150 de Stoner”), tus notas y citas, y las fotos de página o de pasaje que envíes. No guardamos la pregunta, la respuesta ni la foto.",
       "voz_texto": "Para escuchar y responder, tu audio y la respuesta de la mascota se envían a Google (Gemini). Solo guardamos el texto de la conversación, hasta 90 días; el audio no se guarda.",
       "memoria_texto": "La mascota guarda un resumen de las conversaciones para recordarlas después. El resumen queda en tu cuenta y solo tú lo ves.",
+      "pet_dados_l1": "Va a Google (Gemini): tus libros, metas y logros.",
+      "pet_dados_l2": "Solo para mayores de 18 años.",
+      "pet_dados_l3": "Lo desactivas cuando quieras en Ajustes.",
+      "pet_dados_adiado": "Bien, preguntamos más tarde.",
+      "ver_enviado": "Ver qué se envía",
+      "ligando": "Activando…",
+      "pet_dados_texto": "Para que la mascota responda sobre ti, se envían a Google (Gemini), que puede procesar fuera de Brasil: tu nombre visible, tus libros, plan de lectura, progreso, metas, lista de deseos, logros, y algunas notas y citas del libro de la conversación (cada una cortada a 280 caracteres). Nunca enviamos tu correo, datos de amigos ni contraseñas. Solo para mayores de 18 años. Puedes desactivarlo cuando quieras en Ajustes.",
       "rodape_telegram": "Si usas Telegram, él guarda sus propias copias de tus mensajes: apagar aquí no las borra allá.",
       "aceito": "Acepto y activar",
       "agora_nao": "Ahora no",
+      "ativar": "Activar",
       "desligar": "Apagar",
       "manter": "Mantener activada",
       "apaga_ia": "Apagar no borra nada tuyo: no se guarda ninguna pregunta, respuesta ni foto. Las fichas vuelven a usar solo Google Books y Open Library.",
       "apaga_voz": "Apagar borra las frases de la conversación con la mascota y las notas de voz guardadas. Tu cuenta y tus lecturas se quedan.",
       "apaga_memoria": "Apagar borra la memoria de la mascota. Tu cuenta y tus lecturas se quedan.",
+      "apaga_pet_dados": "Al desactivar, la mascota deja de recibir tus libros, metas y notas y vuelve a responder sin conocer tus lecturas. No se borra nada tuyo. Puedes activarlo de nuevo cuando quieras.",
       "ligou": "Activada: {recurso}.",
       "desligou": "Apagada: {recurso}."
     },
@@ -2107,6 +2118,10 @@
         "p_pet": {
           "t": "La mascota es opcional",
           "d": "Sin la consola, la app funciona igual. Si quieres la mascota, abre la consola desde la invitación del panel o desde los Ajustes."
+        },
+        "p_pet_dados": {
+          "t": "Una mascota que conoce tus lecturas",
+          "d": "Aparece en el panel mientras no respondas. Activar enciende la función con un toque y registra la fecha del consentimiento; Ahora no vuelve a preguntar tras 5 días la primera vez y 30 días después (solo en este dispositivo). Ver qué se envía abre el texto completo. Los menores de 18 años no la ven. Para desactivarla después, usa Ajustes."
         },
         "e_busca": {
           "t": "Buscar",
@@ -2302,7 +2317,7 @@
         },
         "j_recursos": {
           "t": "Funciones opcionales",
-          "d": "Cada interruptor activa o apaga una función: preguntas con IA, conversación por voz y memoria de la mascota. Al tocar se abre un texto que dice qué sale de la app y a dónde va; solo se activa después de tu consentimiento. Apagar vale al instante y borra lo que la función había guardado."
+          "d": "Cada interruptor activa o apaga una función: preguntas con IA, conversación por voz, memoria de la mascota y mascota que conoce tus lecturas. Al tocar se abre un texto que dice qué sale de la app y a dónde va; solo se activa después de tu consentimiento. Apagar vale al instante y, donde la función guardaba algo, lo borra."
         },
         "j_animacoes": {
           "t": "Animaciones",

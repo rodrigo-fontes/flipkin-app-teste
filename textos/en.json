@@ -1923,6 +1923,8 @@
       "voz_d": "You talk to the pet and it talks back. Your audio and its reply go to Google (Gemini).",
       "memoria_t": "Pet memory",
       "memoria_d": "The pet keeps a summary of your chats to remember them later.",
+      "pet_dados_t": "A pet that knows your reading",
+      "pet_dados_d": "The pet answers using your books, goals and achievements. This data goes to Google (Gemini).",
       "ligado": "On",
       "desligado": "Off",
       "ligado_desde": "On since {data}",
@@ -1936,14 +1938,23 @@
       "ia_texto": "To fill in book sheets and answer, these are sent to Google (Gemini): the title and author of books, the text of your questions and loose sentences (like “I stopped at page 150 of Stoner”), your notes and quotes, and the page or passage photos you send. We do not keep the question, the answer or the photo.",
       "voz_texto": "To listen and answer, your audio and the pet’s reply are sent to Google (Gemini). We only keep the text of the conversation, for up to 90 days; the audio is not kept.",
       "memoria_texto": "The pet keeps a summary of your chats to remember them later. The summary stays in your account and only you see it.",
+      "pet_dados_l1": "Goes to Google (Gemini): your books, goals and achievements.",
+      "pet_dados_l2": "Only for people aged 18 or over.",
+      "pet_dados_l3": "Turn it off any time in Settings.",
+      "pet_dados_adiado": "OK, we will ask again later.",
+      "ver_enviado": "See what is sent",
+      "ligando": "Turning on…",
+      "pet_dados_texto": "So the pet can answer about you, the following is sent to Google (Gemini), which may process it outside Brazil: your display name, your books, reading plan, progress, goals, wish list, achievements, and some notes and quotes from the book in the conversation (each cut to 280 characters). We never send your email, friends' data or passwords. Only for people aged 18 or over. You can turn it off any time in Settings.",
       "rodape_telegram": "If you use Telegram, it keeps its own copies of your messages: turning this off here does not delete them there.",
       "aceito": "I agree, turn on",
       "agora_nao": "Not now",
+      "ativar": "Turn on",
       "desligar": "Turn off",
       "manter": "Keep on",
       "apaga_ia": "Turning it off deletes nothing of yours: no question, answer or photo is kept. Book sheets go back to using only Google Books and Open Library.",
       "apaga_voz": "Turning it off deletes the pet chat lines and the voice notes that were kept. Your account and readings stay.",
       "apaga_memoria": "Turning it off deletes the pet’s memory. Your account and readings stay.",
+      "apaga_pet_dados": "Turning it off stops the pet from receiving your books, goals and notes, and it goes back to answering without knowing your reading. Nothing of yours is deleted. You can turn it on again any time.",
       "ligou": "On: {recurso}.",
       "desligou": "Off: {recurso}."
     },
@@ -2107,6 +2118,10 @@
         "p_pet": {
           "t": "The pet is optional",
           "d": "Without the console the app works just the same. If you want the pet, open the console from the dashboard invitation or from Settings."
+        },
+        "p_pet_dados": {
+          "t": "A pet that knows your reading",
+          "d": "Shows on the dashboard until you answer. Turn on enables the feature with one tap and records the date of your consent; Not now asks again after 5 days the first time and 30 days after that (this device only). See what is sent opens the full text. People under 18 never see it. To turn it off later, use Settings."
         },
         "e_busca": {
           "t": "Search",
@@ -2302,7 +2317,7 @@
         },
         "j_recursos": {
           "t": "Optional features",
-          "d": "Each switch turns a feature on or off: AI questions, voice chat and pet memory. Tapping opens a text saying what leaves the app and where it goes; it only turns on after you agree. Turning off takes effect at once and deletes what the feature had kept."
+          "d": "Each switch turns a feature on or off: AI questions, voice chat, pet memory and a pet that knows your reading. Tapping opens a text saying what leaves the app and to whom; it only turns on after your consent. Turning off takes effect at once and, where the feature had saved something, deletes it."
         },
         "j_animacoes": {
           "t": "Animations",

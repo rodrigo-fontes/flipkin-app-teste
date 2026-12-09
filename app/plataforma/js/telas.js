@@ -1,23 +1,23 @@
 // FlipKin · as telas do app (desenho do design "landing conceito 2"). Cada função recebe o estado e devolve HTML.
 // Os cliques usam data-acao="nome" (e data-arg), tratados em app.js. Todo texto vem de textos/ por t().
-import { situacaoConsole, chaveChip, estadoChip } from './console_carga.mjs?v=cd898d3';
-import { mundoSvg, paisDoFuso } from './mapa.mjs?v=cd898d3';
-import * as D from './dados.js?v=cd898d3';
-import { CODIGOS_PAIS, nomePaisDe, bandeiraDe, codigoDePais } from './paises.mjs?v=cd898d3';
-import { TELAS as AJUDA_TELAS, GLOBAIS as AJUDA_GLOBAIS } from './ajuda.mjs?v=cd898d3';
-import { t, num, data, diasDaSemana, localeAtual } from './textos.js?v=cd898d3';
-import { animacoesLigadas } from './animacoes.mjs?v=cd898d3';
-import { sonsLigados } from './sons.mjs?v=cd898d3';
-import { esc } from './ui.js?v=cd898d3';
-import { logoHtml } from '../marca/logo.mjs?v=cd898d3';
-import * as R from './roteiro_rascunho.mjs?v=cd898d3';
-import { LUGAR_OK } from './falha_codigo.mjs?v=cd898d3';
-import { notaHtml, htmlDoCampo, lerMd, TETO_NOTA } from './editor.mjs?v=cd898d3';
-import { ESPECIES } from '../../pets/especies.mjs?v=cd898d3';
-import { cartucho } from '../../cartucho/rotulo.mjs?v=cd898d3';
-import { ESTILOS, arteSvg, encarteFrente, encarteVerso } from '../../cartucho/capinha.mjs?v=cd898d3';
-import { matizDoPlastico, lombadaHtml } from '../../cartucho/pecas.mjs?v=cd898d3';
-import { VERSAO_APP } from './versoes.mjs?v=cd898d3';
+import { situacaoConsole, chaveChip, estadoChip } from './console_carga.mjs?v=2b71382';
+import { mundoSvg, paisDoFuso } from './mapa.mjs?v=2b71382';
+import * as D from './dados.js?v=2b71382';
+import { CODIGOS_PAIS, nomePaisDe, bandeiraDe, codigoDePais } from './paises.mjs?v=2b71382';
+import { TELAS as AJUDA_TELAS, GLOBAIS as AJUDA_GLOBAIS } from './ajuda.mjs?v=2b71382';
+import { t, num, data, diasDaSemana, localeAtual } from './textos.js?v=2b71382';
+import { animacoesLigadas } from './animacoes.mjs?v=2b71382';
+import { sonsLigados } from './sons.mjs?v=2b71382';
+import { esc } from './ui.js?v=2b71382';
+import { logoHtml } from '../marca/logo.mjs?v=2b71382';
+import * as R from './roteiro_rascunho.mjs?v=2b71382';
+import { LUGAR_OK } from './falha_codigo.mjs?v=2b71382';
+import { notaHtml, htmlDoCampo, lerMd, TETO_NOTA } from './editor.mjs?v=2b71382';
+import { ESPECIES } from '../../pets/especies.mjs?v=2b71382';
+import { cartucho } from '../../cartucho/rotulo.mjs?v=2b71382';
+import { ESTILOS, arteSvg, encarteFrente, encarteVerso } from '../../cartucho/capinha.mjs?v=2b71382';
+import { matizDoPlastico, lombadaHtml } from '../../cartucho/pecas.mjs?v=2b71382';
+import { VERSAO_APP } from './versoes.mjs?v=2b71382';
 
 // Forma da tela: 'web' (computador, a versão completa) ou 'celular' (o essencial). app.js decide pela largura.
 export let forma = 'celular';
@@ -35,7 +35,7 @@ export function usarPainel(p) { painelDono = p && typeof p === 'object' ? p : nu
 // Aceites dos recursos opcionais (#689): null = ainda lendo; false = não consegui ler; objeto = { recursos: { ia|voz|memoria: { ativo, dado_em, precisa_renovar } }, menor }.
 let aceites = null;
 export function usarAceites(a) { aceites = a === false ? false : a && typeof a === 'object' && a.recursos ? a : null; }
-export const RECURSOS_OPCIONAIS = ['ia', 'voz', 'memoria'];
+export const RECURSOS_OPCIONAIS = ['ia', 'voz', 'memoria', 'pet_dados'];
 export const aceiteLido = () => !!(aceites && aceites.recursos);
 export const aceiteEstado = (k) => (aceites && aceites.recursos && aceites.recursos[k]) || {};
 export const aceiteMenor = () => !!(aceites && aceites.menor);
@@ -49,7 +49,24 @@ export function avisoAceite(k) {
   if (!aceiteLido() || aceiteMenor() || aceiteEstado(k).ativo === true) return '';
   return `<button type="button" class="convite-ia" data-acao="aceite_ir" data-arg="${esc(k)}" aria-label="${esc(t('app.recursos.pedir_ia_aria'))}">${esc(t('app.recursos.pedir_ia'))}<span class="seta">${SETA_PIXEL}</span></button>`;
 }
-const ICONE_RECURSO = { ia: 'chama', voz: 'sino', memoria: 'console' };
+// Cartão do aceite do pet com dados da conta (#1190): aparece no painel para adulto que ainda não respondeu (nem ligou nem desligou),
+// com "Ativar" (um toque, aceite afirmativo registrado com a data) e "Agora não" (pergunta de novo só depois de alguns dias).
+let petDadosAdiado = false;
+export function usarPetDadosAdiado(v) { petDadosAdiado = !!v; }
+export function cartaoPetDados() {
+  // Só desenha depois de ler os aceites (aceiteLido), para o cartão não aparecer e sumir com salto de layout.
+  if (!aceiteLido() || aceiteMenor() || petDadosAdiado) return '';
+  const r = aceiteEstado('pet_dados');
+  if (r.ativo === true || r.dado_em || r.retirado_em) return '';
+  const linha = (i, k) => `<li>${icone(i, '#c9c2ff')}<span>${esc(t('app.recursos.pet_dados_' + k))}</span></li>`;
+  return `<section class="cartao" id="cartaoPetDados" aria-labelledby="petDadosT"><p class="rot" id="petDadosT">${esc(t('app.recursos.pet_dados_t'))}</p><p class="fraco">${esc(t('app.recursos.pet_dados_d'))}</p>
+    <ul class="pd-lista">${linha('globo', 'l1')}${linha('pessoa', 'l2')}${linha('ajustes', 'l3')}</ul>
+    <button type="button" class="pd-ver" data-acao="aceite_abrir" data-arg="pet_dados">${esc(t('app.recursos.ver_enviado'))}</button>
+    <button type="button" class="pd-ver" data-acao="aceite_ir" data-arg="pet_dados">${esc(t('app.abas.ajustes'))}</button>
+    <button class="btn cheio" id="petDadosLigar" data-acao="pet_dados_ativar">${esc(t('app.recursos.ativar'))}</button>
+    <button class="btn ghost cheio" data-acao="pet_dados_depois">${esc(t('app.recursos.agora_nao'))}</button></section>`;
+}
+const ICONE_RECURSO = { ia: 'chama', voz: 'sino', memoria: 'console', pet_dados: 'console' };
 function cartaoRecursos() {
   const corpo = aceites === false ? `<p class="fraco">${esc(t('app.recursos.erro_ler'))}</p>`
     : !aceites ? `<p class="fraco">${esc(t('app.recursos.carregando'))}</p>`
@@ -440,7 +457,7 @@ export function painel(E, recebidos = 0) {
   const pct = Math.round((p.pct || 0) * 100), av = D.avulsosNoPresente(E), sem = (p.semana || [0, 0, 0, 0, 0, 0, 0]).map((v, i) => v + av.semana[i]), hojePag = (p.hojePaginas || 0) + av.hoje, max = Math.max(1, ...sem), dias = diasDaSemana(E.hoje);
   const pet = D.petLigado(E), esp = especie(r.cartucho.especie);
   const faltaPag = Math.max(0, (p.paginasRoteiro || 0) - (p.lidas || 0)), faltaLiv = Math.max(0, (p.livrosTotal || 0) - (p.livrosLidos || 0));
-  return topo(E, t('app.painel.titulo'), nomeRoteiro(r)) + `<div class="miolo painel"><div class="par">
+  return topo(E, t('app.painel.titulo'), nomeRoteiro(r)) + `<div class="miolo painel">${cartaoPetDados()}<div class="par">
     <section class="cartao heroi linha" style="gap:16px"><svg class="anel" width="112" height="112" viewBox="0 0 92 92" role="img" aria-label="${esc(t('app.painel.pct_roteiro', { pct }))}"><circle cx="46" cy="46" r="38" stroke="rgba(255,255,255,0.12)" stroke-width="11" fill="none"/><circle cx="46" cy="46" r="38" stroke="#ffd23f" stroke-width="11" fill="none" stroke-dasharray="${(2.388 * pct).toFixed(1)} 999" transform="rotate(-90 46 46)"/><text x="46" y="53" text-anchor="middle" font-family="Russo One" font-size="21" fill="#fff">${pct}%</text></svg>
       <div><p class="rot">${esc(t('app.painel.roteiro'))}</p><p class="forte">${esc(t('app.painel.livros_de', { lidos: num(p.livrosLidos), total: num(p.livrosTotal) }))}</p>
       <p class="fraco">${esc(t('app.painel.paginas_de', { lidas: num(p.lidas), total: num(p.paginasRoteiro) }))}</p>
