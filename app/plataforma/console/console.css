@@ -411,8 +411,12 @@ nav.abas button[aria-selected=true]{color:#a83117!important}
 .fita-info span{font-size:12px;font-weight:700;color:#e9dfc8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .fita-linha .rot{text-decoration:none}
 .fita-ctl{display:flex;gap:4px;justify-self:end}
-.fita-bt{width:30px;height:30px;border-radius:50%;border:0;background:rgba(255,255,255,.08);cursor:pointer;display:grid;place-items:center;padding:0}
+.fita-bt{position:relative;width:30px;height:30px;border-radius:50%;border:0;background:rgba(255,255,255,.08);cursor:pointer;display:grid;place-items:center;padding:0}
 .fita-bt svg{width:16px;height:16px;fill:none;stroke:#e9dfc8;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;transition:rotate .2s}
+.fita-bt::after{content:"";position:absolute;inset:-7px}   /* área de toque de 44 px (iPhone) sem aumentar o botão: 30 + 7 + 7 na altura */
+/* largura: 30 + 12 do lado externo + 2 do lado que toca o outro botão (gap 4px) = 44 px, e as duas áreas não se sobrepõem */
+#fMais::after{inset:-7px -2px -7px -12px}
+#fFecha::after{inset:-7px -12px -7px -2px}
 .fita-bt:active{background:rgba(255,255,255,.18)}
 .fita:not(.compacta) #fMais svg{rotate:180deg}
 /* compacto (padrão): uma linha só, com os botões de tocar, o progresso e os controles; o texto aparece ao expandir */

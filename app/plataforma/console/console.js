@@ -689,19 +689,21 @@ const FASE_FALA = { ovo: 'Ovo', larvinha: 'Larvinha', lagarta: 'Lagarta leitora'
 const VOZ_FASE = { 'bebê': 'ovo', 'criança': 'larvinha', 'adolescente': 'lagarta', 'jovem adulta': 'casulo', 'adulta': 'mariposa', 'adulta sábia': 'sabia', 'idosa': 'campea' };
 const faseDaFala = (f) => tr(FASE_FALA[f.fase] || FASE_FALA[VOZ_FASE[f.estagio]] || (s && s.faseNome) || 'Traça');
 const quandoTxt = (q) => { const d = new Date(q); return d.toLocaleDateString(loc(), { day: '2-digit', month: '2-digit' }) + ' ' + d.toLocaleTimeString(loc(), { hour: '2-digit', minute: '2-digit' }); };
+// #1153: a mesma fala pode chegar com o instante escrito de outro jeito (Z, +00:00, milissegundos): compara o instante, não o texto.
+const mesmaFala = (a, b) => !!a && !!b && (a === b || (Date.parse(a) === Date.parse(b) && !Number.isNaN(Date.parse(a))));
 function atualizarFita() {
   document.getElementById('sFalar').hidden = !(temAcesso() && navigator.mediaDevices && window.MediaRecorder);
   const f = dados && dados.ultimaFala, pg = dados && dados.ultimaPergunta, el = document.getElementById('fita');
-  const mostrar = !!(f && f.quando && temAcesso()) && guarda.ler('fitaFechada') !== f.quando;   // "esconder" vale até chegar outra fala
+  const mostrar = !!(f && f.quando && temAcesso()) && !mesmaFala(guarda.ler('fitaFechada'), f.quando);   // "esconder" vale até chegar outra fala
   const reabrir = document.getElementById('fReabrir'); reabrir.hidden = !(f && f.quando && temAcesso()) || mostrar;   // escondida: um botão discreto traz de volta
   if (el.hidden === mostrar) { el.hidden = !mostrar; requestAnimationFrame(() => { try { caber(); } catch (e) { /* ainda montando */ } }); }
   if (!mostrar) return;
-  const ouvida = guarda.ler('falaVista') === f.quando || (falaAudio && falaQuando === f.quando && !falaAudio.paused);   // a fala só aparece depois de ouvida (surpresa)
+  const ouvida = mesmaFala(guarda.ler('falaVista'), f.quando) || (falaAudio && mesmaFala(falaQuando, f.quando) && !falaAudio.paused);   // a fala só aparece depois de ouvida (surpresa)
   document.getElementById('fInfo').textContent = faseDaFala(f) + ' · ' + quandoTxt(f.quando) + ' · ' + (ouvida ? '“' + (f.texto || '') + '”' : tr('nova! toque ▶ para ouvir'));
-  document.getElementById('fNova').hidden = guarda.ler('falaVista') === f.quando;
+  document.getElementById('fNova').hidden = mesmaFala(guarda.ler('falaVista'), f.quando);
   const temEnv = !!((pg && pg.quando) || envBlob), eL = document.getElementById('eLinha');
   if (eL.hidden === temEnv) { eL.hidden = !temEnv; requestAnimationFrame(() => { try { caber(); } catch (e) { /* ainda montando */ } }); }
-  preBaixar('1', f.quando, 'fPlay', guarda.ler('falaVista') === f.quando);
+  preBaixar('1', f.quando, 'fPlay', mesmaFala(guarda.ler('falaVista'), f.quando));
   if (pg && pg.quando && !envBlob) preBaixar('enviado', pg.quando, 'ePlay', true);
   if (temEnv) document.getElementById('eInfo').textContent = tr('você · ') + quandoTxt((pg && pg.quando) || f.quando) + ' · “' + ((pg && pg.texto) || f.pergunta || '') + '”';
 }
