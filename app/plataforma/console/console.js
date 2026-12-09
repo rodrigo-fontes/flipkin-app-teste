@@ -1118,7 +1118,7 @@ async function paraWav(blob) {
   const { blobParaWav } = await import('../js/audio_wav.mjs');
   return blobParaWav(blob, { diag, exigirVoz: true });
 }
-async function jsonComPrazo(url, opcoes, ms = 45000) {
+async function jsonComPrazo(url, opcoes, ms = 65000) {   // ouvir (até 25 s) + voz (15 s e, se demorar, o sucessor, até 25 s) cabem aqui (#1137)
   const ctrl = opcoes.signal ? null : new AbortController();
   const limite = ctrl && setTimeout(() => ctrl.abort(), ms);
   try {
