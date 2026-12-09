@@ -1070,10 +1070,10 @@ async function comecarGravar() {
   const t0 = Date.now(); diag('aperta FALAR', { sessao: navigator.audioSession ? navigator.audioSession.type : '-' });
   // O bip toca na hora, com a sessão em automático e o contexto ligado no toque; o microfone só abre quando ele acaba (#1145).
   sessaoAudio('auto'); somGravador('grava');
-  bFalar.classList.add('gravando');
+  bFalar.classList.add('sintonizando');                           // #1159: ainda NÃO está gravando; 'gravando' só quando o microfone captar de verdade
   balao.classList.remove('on'); posBalao();
   ondaHist = []; gravaEl.classList.remove('cancelar'); gravaEl.classList.add('abrindo'); gravaEl.hidden = false; posGrava();
-  gravaTempo.textContent = tr('abrindo…'); document.getElementById('gravaDica').textContent = tr('Abrindo o microfone…');
+  gravaTempo.textContent = ''; document.getElementById('gravaDica').textContent = tr('Sintonizando o rádio…');
   try {
     // #1145: no iPhone, trocar a sessão para "play-and-record" no mesmo instante corta o bipe (ele sairia mudo ou pela metade).
     // Por isso a sessão e o microfone só vêm DEPOIS de o som de início acabar (assim ele também não entra na gravação).
@@ -1090,14 +1090,14 @@ async function comecarGravar() {
       ctxAudio();
       analisador = audio.createAnalyser(); analisador.fftSize = 512; audio.createMediaStreamSource(stream).connect(analisador);
     } catch (e) { analisador = null; }
-    gravador.start(); inicioGrav = Date.now(); conversando = true; diag('gravando', { abrir_ms: inicioGrav - t0, tipo: gravador.mimeType || '' });
+    gravador.start(); inicioGrav = Date.now(); conversando = true; bFalar.classList.remove('sintonizando'); bFalar.classList.add('gravando'); diag('gravando', { abrir_ms: inicioGrav - t0, tipo: gravador.mimeType || '' });
     gravaEl.classList.remove('abrindo');
     document.getElementById('gravaDica').textContent = modoToque ? tr('Fale agora · toque de novo para enviar') : tr('Fale agora · solte para enviar · arraste para o lado para cancelar');
     try { if (navigator.vibrate) navigator.vibrate(15); } catch (e) { /* sem vibração */ }
     cancelAnimationFrame(ondaRaf); desenharOnda();
     limiteGrav = setTimeout(pararGravar, 30000);                  // no máximo 30 segundos
   } catch (e) {
-    pedindoGravar = false; sessaoAudio('auto'); gravador = null; bFalar.classList.remove('gravando'); diag('erro microfone', { nome: (e && e.name) || '', msg: String((e && e.message) || '').slice(0, 100) }); gravaEl.hidden = true; gravaEl.classList.remove('abrindo');
+    pedindoGravar = false; sessaoAudio('auto'); gravador = null; bFalar.classList.remove('gravando', 'sintonizando'); diag('erro microfone', { nome: (e && e.name) || '', msg: String((e && e.message) || '').slice(0, 100) }); gravaEl.hidden = true; gravaEl.classList.remove('abrindo');
     aviso(e && e.name === 'NotAllowedError' ? tr('O microfone está bloqueado para o app. Libere em Ajustes › Apps › Safari › Microfone e abra o app de novo.')
       : tr('Não consegui ligar o microfone agora (') + ((e && e.name) || tr('erro')) + tr('). Feche e abra o app.'), 12);
   }
@@ -1105,7 +1105,7 @@ async function comecarGravar() {
 function pararGravar(cancelar) {
   clearTimeout(limiteGrav);
   if (!gravador) {                                                // soltou durante o bip de início
-    if (pedindoGravar) { pedindoGravar = false; bFalar.classList.remove('gravando'); gravaEl.hidden = true; gravaEl.classList.remove('abrindo'); }
+    if (pedindoGravar) { pedindoGravar = false; bFalar.classList.remove('gravando', 'sintonizando'); gravaEl.hidden = true; gravaEl.classList.remove('abrindo'); }
     return;
   }
   bFalar.classList.remove('gravando'); diag('solta', { gravou_ms: Date.now() - inicioGrav, cancelar: !!cancelar });
