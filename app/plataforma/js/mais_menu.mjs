@@ -1,14 +1,14 @@
-import { t, num } from './textos.js?v=a60547b';
-import { esc } from './ui.js?v=a60547b';
+import { t, num } from './textos.js?v=eda0f83';
+import { esc } from './ui.js?v=eda0f83';
 
 function cartao({ destino, titulo, resumo, cor, icone, progresso = '', selo = '' }) {
-  return `<div class="mais-cartao cartao${progresso ? ' mais-destaque' : ''}" style="--mais-cor:${cor}">
-    <button type="button" class="mais-destino" data-acao="sub" data-arg="${destino}">
+  return `<div class="mais-cartao cartao${progresso ? ' mais-destaque' : ''}" style="--mais-cor:${esc(cor)}">
+    <button type="button" class="mais-destino" data-acao="sub" data-arg="${esc(destino)}">
       <span class="mais-icone">${icone(destino, cor)}</span>
       <span class="mais-texto"><b>${esc(titulo)}</b><small>${esc(resumo)}</small></span>
       ${selo}
     </button>
-    <button type="button" class="mais-ajuda" data-acao="ajuda" data-arg="x_${destino}" aria-label="${esc(t('app.ajuda.titulo_ajuda', { tela: titulo }))}"><span aria-hidden="true">?</span></button>
+    <button type="button" class="mais-ajuda" data-acao="ajuda" data-arg="x_${esc(destino)}" aria-label="${esc(t('app.ajuda.titulo_ajuda', { tela: titulo }))}"><span aria-hidden="true">?</span></button>
     ${progresso}
   </div>`;
 }
