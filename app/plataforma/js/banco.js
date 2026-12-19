@@ -2,10 +2,10 @@
 // (estado_plataforma, versão 2) e muda o console. A chave é a mesma do link do app de hoje (o t= do link do app de hoje),
 // vai só no cabeçalho x-flipkin-chave e fica guardada neste aparelho. Sem chave, o app segue com os dados de exemplo.
 // doBanco() é pura: converte a resposta do banco no estado das telas (o mesmo formato de exemplo.mjs).
-import { lerVinculosWing } from './vinculos-wing.mjs?v=e5d6fdf';
-import { PAGINA_FOTO } from './exemplo.mjs?v=e5d6fdf';
-import { codigoDePais } from './paises.mjs?v=e5d6fdf';
-import { codigoDeFalha } from './falha_codigo.mjs?v=e5d6fdf';
+import { lerVinculosWing } from './vinculos-wing.mjs?v=a53949b';
+import { PAGINA_FOTO } from './exemplo.mjs?v=a53949b';
+import { codigoDePais } from './paises.mjs?v=a53949b';
+import { codigoDeFalha } from './falha_codigo.mjs?v=a53949b';
 
 export const BANCOS = {
   teste: 'https://fxtesfbvuxdpbacgnihy.supabase.co/functions/v1/plataforma',
@@ -154,6 +154,8 @@ export const consentimentosDoBanco = (acesso, buscar = globalThis.fetch) => pedi
 export const adiarPetDados = (acesso, buscar = globalThis.fetch) => pedir(acesso, { acao: 'pet_dados_adiar' }, buscar).then((d) => d.resultado);
 export const mudarConsentimento = (acesso, recurso, acao, buscar = globalThis.fetch) => pedir(acesso, { acao: 'consentir', valor: { recurso, acao } }, buscar).then((d) => d.resultado);
 // acao: pausar | retomar | abandonar | terminar | comecar
+// Livro terminado no Reader (#1957): `chamarAcao(acesso, acao, valor)` serve à camada de conclusao_reader.mjs; resolve com o resultado do servidor.
+export const chamarAcao = (acesso, acao, valor, buscar = globalThis.fetch) => pedir(acesso, { acao, valor }, buscar).then((d) => d.resultado);
 export const mudarLivro = (acesso, livro, acao, buscar = globalThis.fetch) => pedir(acesso, { acao: 'livro', valor: { livro, acao } }, buscar).then((d) => d.resultado);
 
 // Anotações e roteiros (#135). Mesmo formato: o resultado como o banco deu ({ ok: true, ... } ou { erro }).
@@ -276,6 +278,7 @@ export function doBanco(b) {
     catalogo: [], paginaFoto: PAGINA_FOTO.slice(),
   };
   // Inventário e revisão do Wing pertencem à sessão atual, sem cópia no cache local.
+  Object.defineProperty(estado, 'conclusoes_reader', { value: Array.isArray(b.conclusoes_reader) ? b.conclusoes_reader : [], writable: true });   // #1957: término no Reader (também fora do cache local)
   return Object.defineProperty(estado, 'vinculosWing', { value: lerVinculosWing(b.vinculos_wing), writable: true });
 }
 
