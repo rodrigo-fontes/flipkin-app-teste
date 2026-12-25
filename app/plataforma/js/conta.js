@@ -2,7 +2,7 @@
 // token de uso único no fragmento do endereço (#entrar=…), o app o troca por uma sessão (função `conta`) e a guarda só neste
 // aparelho. O bot e o app se ligam por um botão: o app pede um código curto (função `vinculo`) e abre o Telegram com ele.
 // Tudo aqui é puro: o `fetch` e o armazenamento entram como argumento, para testar sem rede.
-import { BANCOS } from './banco.js?v=cb098da';
+import { BANCOS } from './banco.js?v=577db80';
 
 const SESSAO = 'teste:flipkin.sessao', QUAL = 'teste:flipkin.banco', VINCULAR = 'teste:flipkin.vincular';
 const LINGUAS = ['pt', 'en', 'es'];
@@ -277,4 +277,4 @@ export function abrirTelegram({ app, url }, { doc = globalThis.document, win = g
   return limpar;
 }
 export const telegramLigado = (acesso, buscar = globalThis.fetch, armazem = globalThis.localStorage) => comSessao(acesso, 'vinculo', { acao: 'ligado' }, buscar, armazem).then((d) => d.ligado === true);
-export const desligarTelegram = (acesso, buscar = globalThis.fetch, armazem = globalThis.localStorage) => comSessao(acesso, 'vinculo', { acao: 'desligar' }, buscar, armazem).then(() => true);
+export const desligarTelegram = (acesso, buscar = globalThis.fetch, armazem = globalThis.localStorage) => comSessao(acesso, 'vinculo', { acao: 'desligar' }, buscar, armazem);
