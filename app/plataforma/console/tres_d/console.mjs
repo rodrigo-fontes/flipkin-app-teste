@@ -4,10 +4,18 @@ const vertice = `#version 300 es
 layout(location=0) in vec3 ponto; layout(location=1) in vec4 normalPeca;
 layout(location=2) in vec4 tinta; layout(location=3) in vec2 pixel;
 layout(location=4) in vec2 curso; // Deslocamento da peça sob pressão, em vigésimos de unidade.
+uniform vec4 aa;
 uniform int voz; uniform vec4 giro, quadro, estado, painel, lugar[9]; // Tampa, pressão e caixas da frente em unidades do modelo.
 out vec3 normal; out vec4 cor; out vec2 uv;
 void main(){
   vec3 p=ponto*.01; float id=normalPeca.w; cor=tinta; if(id==-7.) cor.a=-1.;
+  if(id==14.) {
+    float a=aa.z, b=aa.w*aa.x;
+    mat3 rot=mat3(cos(a),sin(a)*sin(b),-sin(a)*cos(b),0.,cos(b),sin(b),sin(a),-cos(a)*sin(b),cos(a)*cos(b));
+    p=rot*ponto; normal=rot*normalPeca.xyz;
+    normal.xy=mat2(aa.x,-aa.y,aa.y,aa.x)*normal.xy;
+    uv=pixel; gl_Position=vec4(p.x*1.98,p.y*.546,-p.z*.4,1.); return;
+  }
   if(id==13.) cor.a=max(.008,cor.a*sin(3.14159*max(0.,estado.x)));
   if(id==1.) {
     float t=estado.x; p.xy=(p.xy-vec2(0.,126.))*(1.+.04*smoothstep(.5,1.,t))+vec2(0.,126.);
@@ -41,13 +49,124 @@ void main(){
     vec2 q=abs(uv-vec2(1.3,-2.3)); q=vec2(max(q.x,q.y),min(q.x,q.y))-vec2(35.,9.);
     saida=vec4(.035,.03,.12,.78*(1.-smoothstep(0.,9.,length(max(q,0.)))));return;
   }
-  if(cor.a>.005) {saida=cor;return;} // Sombras assadas nos vértices.
-  if(cor.a>0.) {saida=texture(atlas,uv);return;}
+  bool capa=cor.a==.5;
+  if(!capa && cor.a>.005) {saida=cor;return;} // Sombras assadas nos vértices.
+  if(!capa && cor.a>0.) {saida=texture(atlas,uv);return;}
   vec3 n=normalize(normal); float luz=max(dot(n,normalize(vec3(-.46,.76,.65))),0.);
   float brilho=pow(max(dot(n,normalize(vec3(-.27,.44,1.))),0.),43.);
   float grao=fract(52.982*fract(dot(gl_FragCoord.xy,vec2(.06711,.00584))));
-  saida=vec4(cor.rgb*(.68+.46*luz+.035*grao)+.25*brilho+.085*max(n.x,0.),1.);
+  saida=vec4((capa ? texture(atlas,uv).rgb : cor.rgb)*(.68+.46*luz+.035*grao)+.25*brilho+.085*max(n.x,0.),1.);
 }`;
+// #2746 · Perfil de revolução da AA, do contato negativo ao botão positivo.
+// A emenda é um ressalto no invólucro. O anel preto isola o botão da borda.
+function malhaAA() {
+  const metal = [ .78,.79,.83,0 ], escuro = [.14,.14,.18,0], ouro = [1,.72,.16,0];
+  const capa = [1,1,1,.5], dados = [];
+  const perfil = [
+    [0,-1.79],[.32,-1.79,metal],[.35,-1.76,metal],[.45,-1.76,escuro],
+    [.485,-1.74,metal],[.5,-1.71,metal],[.5,-1.63,metal],[.49,-1.62,escuro],
+    [.5,-1.6,escuro],[.5,-1.26,escuro],[.502,-1.23,ouro],[.502,-1.19,ouro],
+    [.5,-1.18,escuro],[.5,1.15,capa],[.503,1.16,ouro],[.503,1.26,ouro],
+    [.5,1.28,escuro],[.5,1.61,escuro],[.495,1.63,escuro],[.49,1.65,metal],
+    [.47,1.67,metal],[.43,1.68,metal],[.38,1.68,ouro],[.36,1.66,escuro],
+    [.21,1.66,escuro],[.19,1.68,metal],[.18,1.78,metal],[.16,1.8,metal],[0,1.8,metal],
+  ];
+  for (let j=1; j<perfil.length; j++) {
+    const [r,y] = perfil[j-1], [s,h,cor] = perfil[j];
+    function ponto(i, raio, altura) {
+      const a = (i/80-.5)*Math.PI*2, x = Math.sin(a), z = Math.cos(a);
+      const costura = cor === capa && i === 54;
+      const k = raio + (costura ? .009 : 0);
+      dados.push(k*x,altura,k*z,(h-y)*x,r-s,(h-y)*z,14,
+        ...(costura ? [.66,.17,.1,0] : cor), i/80,(1.15-altura)/2.33);
+    }
+    for (let i=0; i<80; i++) {
+      ponto(i,r,y); ponto(i+1,r,y); ponto(i,s,h);
+      ponto(i,s,h); ponto(i+1,r,y); ponto(i+1,s,h);
+    }
+  }
+  return new Float32Array(dados);
+}
+
+// Uma VAO e uma textura para as quatro pilhas no contexto do console. A projeção
+// vai para o próprio alvo da pilha, acompanhando a animação nativa, inclusive Pular.
+function prepararAA(gl, programa, agendar) {
+  const vao = gl.createVertexArray(), malha = malhaAA(), posicao = gl.getUniformLocation(programa,'aa');
+  gl.bindVertexArray(vao);
+  gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());
+  gl.bufferData(gl.ARRAY_BUFFER,malha,gl.STATIC_DRAW);
+  for (const [i,n,inicio] of [[0,3,0],[1,4,3],[2,4,7],[3,2,11]]) {
+    gl.enableVertexAttribArray(i); gl.vertexAttribPointer(i,n,gl.FLOAT,false,52,inicio*4);
+  }
+  gl.bindVertexArray(null);
+  const atlas = gl.getParameter(gl.TEXTURE_BINDING_2D), rotulo = gl.createTexture();
+  const papel = Object.assign(document.createElement('canvas'),{width:1024,height:768});
+  const c = papel.getContext('2d');
+  c.fillStyle='#ec563a'; c.fillRect(0,0,1024,768);
+  c.textAlign='center'; c.fillStyle='#fff8e6'; c.font='900 106px sans-serif';
+  c.fillText('AA',512,108);
+  c.fillStyle='#81261e'; c.fillRect(0,139,1024,7);
+  c.translate(512,446); c.rotate(-Math.PI/2);
+  c.font='900 146px sans-serif'; c.fillStyle='#70241f'; c.fillText('FlipKin',-4,54,543);
+  c.fillStyle='white'; c.fillText('FlipKin',0,47,543);
+  gl.bindTexture(gl.TEXTURE_2D,rotulo);
+  gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,papel);
+  gl.generateMipmap(gl.TEXTURE_2D); gl.bindTexture(gl.TEXTURE_2D,atlas);
+  const estilo = document.createElement('style');
+  estilo.textContent = `
+    .aa:has(>.corpo-aa){background:none;box-shadow:1px 2px 4px #09061baa}
+    .compart .aa:has(>.corpo-aa){box-shadow:0 1px 3px #09061bad}
+    .aa:has(>.corpo-aa)::before,.aa:has(>.corpo-aa)>:is(.rot,.base){display:none}
+    .aa>.corpo-aa{position:absolute;left:0;top:-4%;width:100%;height:104%;pointer-events:none;image-rendering:auto}
+  `;
+  document.head.append(estilo);
+  const mudanca = new MutationObserver(registros => {
+    if (registros.some(r => [...r.addedNodes,...r.removedNodes].some(n =>
+      n.matches?.('.aa,.pular-pilhas,.mesa,.compart') || n.querySelector?.('.aa')))) agendar();
+  });
+  mudanca.observe(document.body,{childList:true,subtree:true});
+  // O movimento pertence ao Web Animations do app. Só redesenhar o console
+  // enquanto a pilha muda de ângulo, não nas esperas entre os encaixes.
+  let vigia;
+  function acompanhar() {
+    vigia = 0;
+    if (!document.querySelector('.pular-pilhas')) return;
+    if (document.getAnimations().some(a => a.effect?.target?.matches?.('.aa') && a.playState === 'running')) agendar();
+    vigia = requestAnimationFrame(acompanhar);
+  }
+  const ultimos = new WeakMap();
+  function pintar() {
+    const h = Math.min(512,gl.canvas.height), w = Math.min(Math.round(h/3.6),gl.canvas.width);
+    for (const pilha of document.querySelectorAll('.mesa .aa,.compart .aa')) {
+      const voo = pilha.getAnimations().find(a => a.playState === 'running');
+      const progresso = voo?.effect.getComputedTiming().progress || 0;
+      const arco = Math.sin(Math.PI*progresso);
+      const transform = getComputedStyle(pilha).transform;
+      const m = new DOMMatrix(transform === 'none' ? undefined : transform);
+      const chave = [m.a,m.b,arco,w,h].join();
+      if (ultimos.get(pilha) === chave) continue;
+      ultimos.set(pilha,chave);
+      const tela = pilha.querySelector('.corpo-aa') || pilha.appendChild(document.createElement('canvas'));
+      tela.className='corpo-aa'; tela.setAttribute('aria-hidden','true');
+      if (tela.width !== w || tela.height !== h) { tela.width=w; tela.height=h; }
+      gl.bindVertexArray(vao); gl.bindTexture(gl.TEXTURE_2D,rotulo);
+      gl.viewport(0,0,w,h); gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+      gl.uniform4f(posicao,m.a,m.b,arco*.42,.15+arco*.23);
+      gl.drawArrays(gl.TRIANGLES,0,malha.length/13);
+      const ctx = tela.getContext('2d');
+      ctx.globalCompositeOperation='copy';
+      ctx.drawImage(gl.canvas,0,gl.canvas.height-h,w,h,0,0,w,h);
+      gl.bindVertexArray(null); gl.bindTexture(gl.TEXTURE_2D,atlas);
+    }
+    if (!vigia && document.querySelector('.pular-pilhas')) vigia = requestAnimationFrame(acompanhar);
+  }
+  pintar.fechar = () => {
+    cancelAnimationFrame(vigia); mudanca.disconnect(); estilo.remove();
+    document.querySelectorAll('.aa>.corpo-aa').forEach(el => el.remove());
+  };
+  return pintar;
+}
+
 async function preparar(canvas, agendar, falar) {
   const gl = canvas.getContext('webgl2', { antialias: true, premultipliedAlpha: false });
   if (!gl) throw Error('WebGL2');
@@ -81,7 +200,9 @@ async function preparar(canvas, agendar, falar) {
   const [giro, quadro, estado, painel, lugar, voz] = ['giro', 'quadro', 'estado', 'painel', 'lugar[0]', 'voz'].map(n => gl.getUniformLocation(programa, n));
   // A estante substitui o SVG na troca. Só esta região do atlas muda.
   let ultimo;
-  return (x, y, zoom, dy, pecas, caixas, pressao, inclinacao, casco, area) => {
+  const pilhas = prepararAA(gl, programa, agendar);
+  const cena = (x, y, zoom, dy, pecas, caixas, pressao, inclinacao, casco, area) => {
+    pilhas();
     const svg = document.querySelector('#cartucho .rotulo svg');
     if (svg && svg !== ultimo) {
       const arte = new Image(); ultimo = svg;
@@ -102,13 +223,15 @@ async function preparar(canvas, agendar, falar) {
     gl.drawElements(gl.TRIANGLES, (dados.byteLength - fim) / 4, gl.UNSIGNED_INT, 0);
     if (gl.isContextLost() || gl.getError()) throw Error('WebGL');
   };
+  cena.fechar = pilhas.fechar;
+  return cena;
 }
 export async function montar(caber, toque, abrir, ocupado) {
   const el = id => document.getElementById(id), criar = tag => document.createElement(tag);
   const jogo = el('game'), costas = el('costas'), canvas = criar('canvas'), painel = criar('dialog');
   const barra = painel.appendChild(criar('div')), tem = classe => jogo.classList.contains(classe);
   canvas.setAttribute('aria-hidden', 'true'); painel.id = 'inspecao';
-  const liberar = () => canvas.getContext('webgl2')?.getExtension('WEBGL_lose_context')?.loseContext();
+  const liberar = () => { desenhar?.fechar(); canvas.getContext('webgl2')?.getExtension('WEBGL_lose_context')?.loseContext(); };
   let desenhar;
   try { desenhar = await preparar(canvas, agendar, el('sFalar')); } catch (erro) { liberar(); throw erro; }
   if (ocupado() || !abrir.isConnected) return liberar();
